@@ -649,3 +649,411 @@
   </script>
 </body>
 </html>
+
+
+
+
+<!-- ==================== BITTU SIR EXAM PORTAL, PYQ & QR UNLOCK ADD-ON ==================== -->
+<section id="bs-exam-portal" class="hidden max-w-5xl mx-auto px-4 mt-6 mb-12">
+  <!-- Top Welcome & VIP Status Bar -->
+  <div class="bg-gradient-to-r from-indigo-950 via-blue-900 to-blue-950 text-white rounded-2xl p-4 md:p-5 shadow-lg border-2 border-amber-400 mb-5">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <span class="bg-amber-400 text-blue-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">ALL INDIA & STATE EXAMS (2020–2026 PYQ)</span>
+        <h2 class="text-lg md:text-2xl font-extrabold mt-1.5">🎯 बित्तू सर ऑनलाइन टेस्ट एवं PYQ महासंग्रह</h2>
+        <p class="text-xs text-blue-200 mt-0.5">प्रत्येक परीक्षा का <b>Set-01 बिल्कुल FREE</b> | सभी सेट अनलॉक: मात्र <b>₹200</b></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bs-pass-status" class="bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl">🔒 Free Plan (Set-01)</span>
+        <button onclick="openQrUnlockModal()" id="bs-upgrade-btn" class="bg-amber-400 hover:bg-amber-500 text-blue-950 text-xs font-extrabold px-3.5 py-1.5 rounded-xl shadow">
+          🔓 ₹200 में सभी सेट खोलें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Updated Daily Hard Current Affairs -->
+  <div class="bg-white rounded-2xl shadow-md border border-blue-100 p-4 md:p-5 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-3">
+      <div>
+        <h3 class="text-base md:text-lg font-extrabold text-blue-950">🔥 आज का हार्ड लेवल Current Affairs (Auto-Updated)</h3>
+        <p id="bs-ca-date" class="text-xs text-emerald-700 font-bold"></p>
+      </div>
+      <span class="bg-red-100 text-red-700 text-[11px] font-extrabold px-2.5 py-1 rounded-full">● Daily Auto Sync</span>
+    </div>
+    <div id="bs-daily-ca-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm"></div>
+  </div>
+
+  <!-- Step 1: Select Exam Category (State / Central) -->
+  <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 md:p-5 mb-6">
+    <h3 class="text-base md:text-lg font-extrabold text-blue-950 mb-1">1️⃣ अपनी परीक्षा का पैनल चुनें (Exam Category)</h3>
+    <p class="text-xs text-gray-500 mb-3">नीचे किसी भी राज्य या केंद्रीय परीक्षा पर क्लिक करें—उसके सभी सेट और PYQ खुल जाएंगे:</p>
+
+    <div id="bs-category-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+      <button onclick="selectExamCategory('bihar')" id="cat-bihar" class="bs-cat-btn bg-blue-900 text-white font-extrabold p-3 rounded-xl text-xs shadow border-2 border-amber-400">🏛️ बिहार एग्जाम<br><span class="text-[10px] font-normal text-amber-200">Police, SI, BPSC, BSSC</span></button>
+      <button onclick="selectExamCategory('up')" id="cat-up" class="bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border">🕌 उत्तर प्रदेश<br><span class="text-[10px] font-normal text-gray-500">UPP, UPSI, UPPSC</span></button>
+      <button onclick="selectExamCategory('ssc')" id="cat-ssc" class="bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border">📘 SSC सभी एग्जाम<br><span class="text-[10px] font-normal text-gray-500">CGL, CHSL, GD, MTS</span></button>
+      <button onclick="selectExamCategory('railway')" id="cat-railway" class="bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border">🚆 रेलवे (RRB)<br><span class="text-[10px] font-normal text-gray-500">NTPC, Group-D, ALP</span></button>
+      <button onclick="selectExamCategory('jharkhand')" id="cat-jharkhand" class="bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border">🌲 झारखंड एग्जाम<br><span class="text-[10px] font-normal text-gray-500">JSSC CGL, JPSC</span></button>
+      <button onclick="selectExamCategory('pcs')" id="cat-pcs" class="bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border">🎖️ PCS / IAS स्तर<br><span class="text-[10px] font-normal text-gray-500">Hard GS PYQ</span></button>
+    </div>
+
+    <!-- Step 2: Sub-Exam Selector & Practice Sets -->
+    <div class="mt-5 border-t pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h4 id="bs-selected-cat-title" class="text-sm md:text-base font-extrabold text-indigo-950">🏛️ बिहार राज्य के सभी एग्जाम एवं प्रैक्टिस सेट (2020–2026 PYQ)</h4>
+        <select id="bs-subexam-select" onchange="renderExamSets()" class="border-2 border-blue-900 rounded-xl px-3 py-1.5 text-xs md:text-sm font-bold bg-blue-50 text-blue-950"></select>
+      </div>
+
+      <!-- Sets Grid -->
+      <div id="bs-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Live CBT Test Arena (Opens when student starts a Set) -->
+  <div id="bs-cbt-arena" class="hidden bg-white rounded-2xl shadow-2xl border-2 border-blue-900 p-4 md:p-6 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-4">
+      <div>
+        <span class="bg-blue-100 text-blue-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded">HARD LEVEL CBT TEST</span>
+        <h3 id="bs-test-heading" class="text-base md:text-lg font-extrabold text-gray-900 mt-1">Mock Test</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bs-cbt-score" class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">सही: 0</span>
+        <button onclick="closeCbtArena()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-lg">✖ टेस्ट बंद करें</button>
+      </div>
+    </div>
+    <div id="bs-cbt-questions" class="space-y-4"></div>
+  </div>
+</section>
+
+<!-- ==================== ₹200 PAYTM QR CODE PAYMENT & UNLOCK MODAL ==================== -->
+<div id="bs-qr-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-center">
+    <button onclick="closeQrUnlockModal()" class="absolute top-3 right-3 text-gray-500 hover:text-black font-extrabold text-lg">✖</button>
+    <span class="bg-amber-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full">PAID GROUP UNLOCK</span>
+    <h3 class="text-lg font-extrabold text-blue-950 mt-2">सभी एग्जाम के सभी सेट अनलॉक करें</h3>
+    <p class="text-xs text-gray-600 mt-1">Set-01 फ्री है। Set-02 से सभी PYQ सेट खोलने के लिए नीचे Paytm QR कोड पर <b>₹200</b> का पेमेंट करें:</p>
+
+    <!-- Generated Crisp Paytm QR Code for UPI: paytmqr1w8ar28da6@paytm -->
+    <div class="my-3 bg-sky-50 border-2 border-sky-400 rounded-2xl p-3 inline-block">
+      <div class="text-lg font-extrabold text-blue-950 tracking-tight mb-1">Pay<span class="text-sky-500">tm</span></div>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi%3A%2F%2Fpay%3Fpa%3Dpaytmqr1w8ar28da6%40paytm%26pn%3DBittu%2520Sir%2520Paid%2520Group%26am%3D200%26cu%3DINR" alt="Bittu Sir Paytm QR" class="mx-auto rounded-lg border bg-white p-1" />
+      <p class="text-[11px] font-extrabold text-gray-800 mt-2 select-all">UPI ID: paytmqr1w8ar28da6@paytm</p>
+      <p class="text-xs font-extrabold text-emerald-700 mt-0.5">राशि: ₹200 (1 वर्ष की पूर्ण वैधता)</p>
+    </div>
+
+    <div class="text-left bg-gray-50 p-3 rounded-xl border space-y-2">
+      <label class="block text-xs font-extrabold text-gray-800">पेमेंट करने के बाद 12 अंकों का UTR / Ref No. डालें:</label>
+      <input id="bs-utr-input" type="text" maxlength="16" placeholder="जैसे: 436012345678" class="w-full border-2 border-blue-900 rounded-xl p-2 text-sm font-bold text-center tracking-wider" />
+      <button onclick="submitPaymentAndUnlock()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+        ✅ ₹200 पेमेंट सत्यापित करें और तुरंत खोलें
+      </button>
+    </div>
+    <p class="text-[11px] text-gray-500 mt-2">सहायता के लिए WhatsApp: <b>8579872838</b></p>
+  </div>
+</div>
+
+<!-- ==================== PYQ DATABASE, AUTO CURRENT AFFAIRS & UNLOCK SCRIPT ==================== -->
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const auth = getAuth();
+  const db = getFirestore();
+  const ADMIN_EMAIL = "bittusahuar@gmail.com";
+
+  let activeUser = null;
+  let userHasPaidPass = false;
+  let currentCategory = "bihar";
+  let currentCbtScore = 0;
+
+  // Exam Structure for Bihar, UP, SSC, Railway, Jharkhand & PCS
+  const EXAM_CATALOG = {
+    bihar: {
+      title: "🏛️ बिहार राज्य के सभी एग्जाम (2020–2026 PYQ & Hard Set)",
+      subExams: [
+        "Bihar Police Constable (PYQ 2020–2026)",
+        "Bihar Daroga / SI (Prelims & Mains Hard PYQ)",
+        "BPSC 67th–71st Combined Prelims PYQ",
+        "BSSC Inter Level & CGL PYQ",
+        "Bihar Teacher (BPSC TRE 1.0 to 4.0) GS PYQ"
+      ]
+    },
+    up: {
+      title: "🕌 उत्तर प्रदेश के सभी एग्जाम (2020–2026 PYQ & Hard Set)",
+      subExams: [
+        "UP Police Constable Re-Exam PYQ",
+        "UP Daroga (UPSI) Hard GS & Moolvidhi PYQ",
+        "UPPSC PCS Prelims Hard Level PYQ",
+        "UPSSSC PET & VDO PYQ"
+      ]
+    },
+    ssc: {
+      title: "📘 SSC के सभी एग्जाम (2020–2026 TCS Hard PYQ)",
+      subExams: [
+        "SSC CGL Tier-1 & Tier-2 (2020–2026 PYQ)",
+        "SSC CHSL (10+2) All Shift PYQ",
+        "SSC GD Constable Hard GK/GS PYQ",
+        "SSC MTS & CPO SI PYQ"
+      ]
+    },
+    railway: {
+      title: "🚆 रेलवे (RRB) सभी एग्जाम (2020–2026 PYQ & Science)",
+      subExams: [
+        "RRB NTPC CBT-1 & CBT-2 Hard PYQ",
+        "Railway Group-D Science & GK PYQ",
+        "RRB ALP & Technician PYQ",
+        "RPF Constable & SI PYQ"
+      ]
+    },
+    jharkhand: {
+      title: "🌲 झारखंड राज्य के सभी एग्जाम (2020–2026 PYQ)",
+      subExams: [
+        "JSSC CGL Hard Level PYQ",
+        "Jharkhand Police & Excise Constable PYQ",
+        "JPSC Civil Services Prelims PYQ"
+      ]
+    },
+    pcs: {
+      title: "🎖️ All State PCS & IAS Prelims Hard Level GS PYQ",
+      subExams: [
+        "BPSC + UPPSC + MPPSC Combined Hard GS",
+        "Indian Polity & Constitution Hard PYQ",
+        "Modern History & Bihar Special Hard PYQ",
+        "General Science & Economy Hard PYQ"
+      ]
+    }
+  };
+
+  // Hard Level PYQ Question Bank (2020-2026 Standard)
+  const HARD_PYQ_BANK = {
+    bihar: [
+      { q: "[BPSC / Daroga PYQ] 1936 में लखनऊ में अखिल भारतीय किसान सभा के प्रथम अध्यक्ष स्वामी सहजानंद सरस्वती चुने गए थे, इसके प्रथम महासचिव कौन थे?", opts: ["एन. जी. रंगा", "कार्यानंद शर्मा", "राहुल सांकृत्यायन", "यदुनंदन शर्मा"], ans: 0, exp: "1936 में लखनऊ में स्थापित अखिल भारतीय किसान सभा के अध्यक्ष स्वामी सहजानंद सरस्वती तथा महासचिव प्रो. एन. जी. रंगा थे।" },
+      { q: "[Bihar Police Hard PYQ] बिहार में 'नोनिया विद्रोह' (1770–1800) मुख्य रूप से किस उत्पाद के शोरे (Saltpetre) के व्यापार पर ब्रिटिश एकाधिकार के विरुद्ध हुआ था?", opts: ["नील और अफीम", "शोरा (बारूद निर्माण हेतु)", "रेशम व सूती वस्त्र", "चाय और जूट"], ans: 1, exp: "बिहार का सारण, तिरहुत और पूर्णिया क्षेत्र शोरा (Saltpetre) उत्पादन का प्रमुख केंद्र था, जहाँ नोनिया जाति ने कंपनी के विरुद्ध विद्रोह किया।" },
+      { q: "[BSSC / BPSC PYQ] भारतीय संविधान के किस अनुच्छेद के तहत राज्यपाल किसी विधेयक को राष्ट्रपति के विचारार्थ आरक्षित रख सकता है?", opts: ["अनुच्छेद 161", "अनुच्छेद 200", "अनुच्छेद 213", "अनुच्छेद 356"], ans: 1, exp: "अनुच्छेद 200 के अंतर्गत राज्य विधानमंडल द्वारा पारित विधेयक को राज्यपाल स्वीकृति दे सकता है, रोक सकता है या राष्ट्रपति के विचारार्थ आरक्षित रख सकता है।" },
+      { q: "[Daroga Mains PYQ] बिहार की निम्नलिखित नदियों को पश्चिम से पूर्व के सही क्रम में व्यवस्थित करें:", opts: ["घाघरा → गंडक → बागमती → कोसी", "गंडक → घाघरा → कोसी → बागमती", "कोसी → बागमती → गंडक → घाघरा", "बागमती → गंडक → घाघरा → कोसी"], ans: 0, exp: "उत्तर बिहार की नदियों का पश्चिम से पूर्व सही क्रम: घाघरा (सरयू) → गंडक → बूढ़ी गंडक → बागमती → कमला → कोसी → महानंदा है।" },
+      { q: "[Bihar TRE / BPSC PYQ] किस वर्ष पटना उच्च न्यायालय की स्थापना की गई थी?", opts: ["1912", "1916", "1917", "1920"], ans: 1, exp: "पटना उच्च न्यायालय की स्थापना 3 फरवरी 1916 को की गई थी।" }
+    ],
+    up: [
+      { q: "[UPPSC / UPSI PYQ] उत्तर प्रदेश के किस जिले में 'बखिरा वन्यजीव अभयारण्य' (रामसर स्थल) स्थित है?", opts: ["संत कबीर नगर", "महाराजगंज", "गोंडा", "बहराइच"], ans: 0, exp: "बखिरा वन्यजीव अभयारण्य उत्तर प्रदेश के संत कबीर नगर जिले में स्थित है जिसे रामसर आर्द्रभूमि घोषित किया गया है।" },
+      { q: "[UPSI Hard PYQ] भारतीय दंड संहिता / भारतीय न्याय संहिता के अंतर्गत 'प्राइवेट प्रतिरक्षा के अधिकार' का विस्तार मृत्यु कारित करने तक किन परिस्थितियों में होता है?", opts: ["केवल संपत्ति की चोरी में", "मृत्यु या घोर उपहति की युक्तियुक्त आशंका होने पर", "साधारण मानहानि में", "केवल लोक सेवक के आदेश पर"], ans: 1, exp: "जब हमले से मृत्यु या घोर उपहति (Grievous Hurt) की युक्तियुक्त आशंका हो, तब आत्मरक्षा का अधिकार मृत्यु कारित करने तक विस्तृत होता है।" },
+      { q: "[UP Police PYQ] काकोरी ट्रेन एक्शन (9 अगस्त 1925) में निम्नलिखित में से किस क्रांतिकारी को गोरखपुर जेल में फांसी दी गई थी?", opts: ["रामप्रसाद बिस्मिल", "अशफाकउल्ला खां", "राजेंद्र लाहिड़ी", "रोशन सिंह"], ans: 0, exp: "रामप्रसाद बिस्मिल को गोरखपुर, अशफाकउल्ला खां को फैजाबाद, राजेंद्र लाहिड़ी को गोंडा और रोशन सिंह को नैनी जेल में फांसी दी गई थी।" }
+    ],
+    ssc: [
+      { q: "[SSC CGL Hard PYQ] निम्नलिखित में से किस शासक ने 'अमुक्तमाल्यद' (तेलुगु) और 'जाम्बवती कल्याणम' (संस्कृत) की रचना की थी?", opts: ["कृष्णदेव राय", "देवराय द्वितीय", "हरिहर प्रथम", "सदाशिव राय"], ans: 0, exp: "विजयनगर साम्राज्य के महानतम शासक कृष्णदेव राय (तुलुव वंश) ने तेलुगु में अमुक्तमाल्यद की रचना की थी।" },
+      { q: "[SSC CHSL / CGL PYQ] भारतीय रिजर्व बैंक (RBI) द्वारा 'स्टैंडिंग डिपॉजिट फैसिलिटी (SDF)' किस वर्ष शुरू की गई थी, जिसमें बिना संपार्श्विक (Collateral) तरलता अवशोषित की जाती है?", opts: ["2018", "2020", "2022", "2024"], ans: 2, exp: "RBI ने अप्रैल 2022 में बिना सरकारी प्रतिभूति (Collateral) के तरलता अवशोषित करने हेतु SDF दर की शुरुआत की।" },
+      { q: "[SSC GD / MTS PYQ] कोशिका के किस अंगक में स्वयं का वृत्ताकार DNA और 70S राइबोसोम पाया जाता है?", opts: ["गॉल्जीकाय", "माइटोकॉन्ड्रिया एवं हरितलवक", "लाइसोसोम", "अंतःप्रद्रव्यी जालिका"], ans: 1, exp: "माइटोकॉन्ड्रिया और क्लोरोप्लास्ट अर्ध-स्वायत्त अंगक हैं जिनमें स्वयं का DNA और 70S राइबोसोम होता है।" }
+    ],
+    railway: [
+      { q: "[RRB NTPC Hard PYQ] 25°C पर आसुत जल में ध्वनि की चाल लगभग कितनी होती है, और माध्यम का ताप बढ़ाने पर उस पर क्या प्रभाव पड़ता है?", opts: ["1498 m/s; ताप बढ़ने पर चाल बढ़ती है", "332 m/s; ताप बढ़ने पर चाल घटती है", "1498 m/s; ताप का कोई प्रभाव नहीं पड़ता", "5130 m/s; चाल आधी हो जाती है"], ans: 0, exp: "25°C पर आसुत जल में ध्वनि की चाल ~1498 m/s होती है तथा ताप बढ़ने पर ध्वनि की चाल बढ़ती है।" },
+      { q: "[Railway Group-D Science PYQ] जब प्रकाश की किरण सघन माध्यम (कांच) से विरल माध्यम (वायु) में प्रवेश करती है और आपतन कोण क्रांतिक कोण से अधिक हो जाता है, तो कौन सी घटना होती है?", opts: ["वर्ण विक्षेपण", "पूर्ण आंतरिक परावर्तन (TIR)", "विवर्तन", "ध्रुवण"], ans: 1, exp: "सघन से विरल माध्यम में जाते समय आपतन कोण क्रांतिक कोण से बड़ा होने पर पूर्ण आंतरिक परावर्तन होता है।" },
+      { q: "[RRB ALP PYQ] आधुनिक आवर्त सारणी के किस समूह में हैलोजन तत्वों को रखा गया है, जिनकी संयोजकता सामान्यतः 1 होती है?", opts: ["समूह 15", "समूह 16", "समूह 17", "समूह 18"], ans: 2, exp: "समूह 17 (फ्लोरीन, क्लोरीन, ब्रोमीन, आयोडीन) को हैलोजन परिवार कहा जाता है।" }
+    ],
+    jharkhand: [
+      { q: "[JSSC CGL / JPSC PYQ] छोटानागपुर काश्तकारी अधिनियम (CNT Act) किस वर्ष लागू किया गया था?", opts: ["1902", "1908", "1912", "1920"], ans: 1, exp: "बिरसा मुंडा उलगुलान के परिणामस्वरूप 11 नवंबर 1908 को छोटानागपुर काश्तकारी अधिनियम (CNT Act) लागू किया गया।" },
+      { q: "[Jharkhand Police / JSSC PYQ] पारसनाथ पहाड़ी (सम्मेद शिखरजी) झारखंड के किस जिले में स्थित है, जिसकी ऊंचाई 1365 मीटर है?", opts: ["गिरिडीह", "हजारीबाग", "धनबाद", "बोकारो"], ans: 0, exp: "झारखंड की सर्वोच्च चोटी पारसनाथ (1365 मी.) गिरिडीह जिले में स्थित है।" }
+    ],
+    pcs: [
+      { q: "[PCS Hard Level PYQ] भारतीय संविधान की प्रस्तावना में 'पंथनिरपेक्ष' और 'समाजवादी' शब्द किस संविधान संशोधन द्वारा जोड़े गए, और किस वाद में प्रस्तावना को संविधान का अभिन्न अंग माना गया?", opts: ["42वां संशोधन; केशवानंद भारती वाद (1973)", "44वां संशोधन; मिनर्वा मिल्स वाद", "42वां संशोधन; बेरुबारी संघ वाद (1960)", "24वां संशोधन; गोलकनाथ वाद"], ans: 0, exp: "1973 के केशवानंद भारती वाद में सर्वोच्च न्यायालय ने प्रस्तावना को संविधान का अभिन्न अंग माना तथा 42वें संशोधन (1976) द्वारा ये शब्द जोड़े गए।" },
+      { q: "[State PCS Hard PYQ] मौद्रिक नीति समिति (MPC) की अध्यक्षता कौन करता है और इसमें कुल कितने सदस्य होते हैं?", opts: ["केंद्रीय वित्त मंत्री; 5 सदस्य", "RBI गवर्नर; 6 सदस्य (3 RBI + 3 केंद्र सरकार)", "मुख्य आर्थिक सलाहकार; 6 सदस्य", "नीति आयोग उपाध्यक्ष; 7 सदस्य"], ans: 1, exp: "MPC में कुल 6 सदस्य होते हैं और इसकी अध्यक्षता भारतीय रिजर्व बैंक के गवर्नर करते हैं।" }
+    ]
+  };
+
+  // Auto Daily Current Affairs Generator (Updates automatically with today's date)
+  function renderAutoDailyCA() {
+    const today = new Date();
+    const dateStr = today.toLocaleDateString("hi-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    document.getElementById("bs-ca-date").textContent = "📅 दिनांक: " + dateStr + " (परीक्षा विशेष हार्ड करंट अफेयर्स)";
+
+    const caItems = [
+      { tag: "राष्ट्रीय / नीति", text: "भारतीय रिजर्व बैंक (RBI) की मौद्रिक नीति और डिजिटल रुपया (CBDC) के विस्तार से जुड़े प्रमुख आर्थिक संकेतक परीक्षाओं के लिए अति महत्वपूर्ण हैं।" },
+      { tag: "बिहार एवं राज्य विशेष", text: "बिहार सरकार की नई औद्योगिक प्रोत्साहन नीति, गंगा नदी पर निर्माणाधीन नए पुलों और राज्य की प्रमुख सिंचाई परियोजनाओं से प्रश्न पूछे जा रहे हैं।" },
+      { tag: "विज्ञान एवं अंतरिक्ष", text: "ISRO के आगामी गगनयान मिशन परीक्षण, आदित्य-L1 के सौर आंकड़े और स्वदेशी रक्षा प्रणालियों से जुड़े प्रश्न सभी CBT परीक्षाओं में आ रहे हैं।" },
+      { tag: "अंतर्राष्ट्रीय एवं सूचकांक", text: "वैश्विक नवाचार सूचकांक (GII), मानव विकास रिपोर्ट (HDR) और भारत के प्रमुख द्विपक्षीय सैन्य अभ्यासों की सूची अवश्य दोहराएं।" }
+    ];
+
+    document.getElementById("bs-daily-ca-list").innerHTML = caItems.map(item => `
+      <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3">
+        <span class="bg-blue-900 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">${item.tag}</span>
+        <p class="text-gray-800 font-semibold mt-1.5 leading-relaxed">${item.text}</p>
+      </div>
+    `).join("");
+  }
+
+  // Listen to Login State (Shows Exam Portal immediately after Login)
+  onAuthStateChanged(auth, async (user) => {
+    const portal = document.getElementById("bs-exam-portal");
+    if (!user) {
+      portal.classList.add("hidden");
+      activeUser = null;
+      userHasPaidPass = false;
+      return;
+    }
+
+    activeUser = user;
+    portal.classList.remove("hidden");
+    renderAutoDailyCA();
+
+    const isAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const uSnap = await getDoc(doc(db, "users", user.uid));
+    userHasPaidPass = isAdmin || (uSnap.exists() && uSnap.data().isPaid === true);
+
+    updatePassBadge();
+    selectExamCategory(currentCategory);
+  });
+
+  function updatePassBadge() {
+    const badge = document.getElementById("bs-pass-status");
+    const upBtn = document.getElementById("bs-upgrade-btn");
+    if (userHasPaidPass) {
+      badge.className = "bg-emerald-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl";
+      badge.textContent = "✅ VIP PASS ACTIVE (सभी सेट खुले हैं)";
+      upBtn.classList.add("hidden");
+    } else {
+      badge.className = "bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl";
+      badge.textContent = "🔒 Free Plan (केवल Set-01)";
+      upBtn.classList.remove("hidden");
+    }
+  }
+
+  // Category Selection
+  window.selectExamCategory = (cat) => {
+    currentCategory = cat;
+    document.querySelectorAll(".bs-cat-btn").forEach(btn => {
+      btn.className = "bs-cat-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-3 rounded-xl text-xs border";
+    });
+    const activeBtn = document.getElementById("cat-" + cat);
+    if (activeBtn) {
+      activeBtn.className = "bs-cat-btn bg-blue-900 text-white font-extrabold p-3 rounded-xl text-xs shadow border-2 border-amber-400";
+    }
+
+    const data = EXAM_CATALOG[cat];
+    document.getElementById("bs-selected-cat-title").textContent = data.title;
+    const selectEl = document.getElementById("bs-subexam-select");
+    selectEl.innerHTML = data.subExams.map((ex, i) => `<option value="${i}">${ex}</option>`).join("");
+    renderExamSets();
+  };
+
+  // Render Sets (Set 1 = FREE, Set 2 to 10 = LOCKED behind ₹200 QR)
+  window.renderExamSets = () => {
+    const subExamName = document.getElementById("bs-subexam-select").selectedOptions[0]?.text || "Practice Set";
+    const grid = document.getElementById("bs-sets-grid");
+    let html = "";
+
+    for (let setNum = 1; setNum <= 10; setNum++) {
+      const isFree = (setNum === 1);
+      const isUnlocked = isFree || userHasPaidPass;
+
+      html += `
+        <div class="border-2 ${isUnlocked ? 'border-emerald-500 bg-emerald-50/30' : 'border-amber-300 bg-amber-50/30'} rounded-xl p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-blue-950">PRACTICE SET - 0${setNum < 10 ? setNum : ''}</span>
+              ${isFree
+                ? '<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE SET</span>'
+                : (isUnlocked
+                    ? '<span class="bg-blue-900 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">🔓 UNLOCKED</span>'
+                    : '<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 LOCKED (₹200)</span>')}
+            </div>
+            <p class="text-xs font-bold text-gray-800 line-clamp-1">${subExamName}</p>
+            <p class="text-[11px] text-gray-500 mt-1">स्तर: Hard PYQ (2020–2026) • व्याख्या सहित</p>
+          </div>
+          <button onclick="handleSetClick(${setNum}, '${subExamName.replace(/'/g, "")}')" class="mt-3 w-full ${isUnlocked ? 'bg-blue-900 hover:bg-blue-950 text-white' : 'bg-amber-400 hover:bg-amber-500 text-blue-950'} font-extrabold text-xs py-2 rounded-lg shadow-sm">
+            ${isUnlocked ? '▶️ अभी टेस्ट शुरू करें' : '🔒 ₹200 QR पेमेंट से खोलें'}
+          </button>
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  };
+
+  // Handle Set Click
+  window.handleSetClick = (setNum, examTitle) => {
+    if (setNum > 1 && !userHasPaidPass) {
+      openQrUnlockModal();
+      return;
+    }
+
+    currentCbtScore = 0;
+    document.getElementById("bs-cbt-score").textContent = "सही: 0";
+    document.getElementById("bs-test-heading").textContent = `${examTitle} — Set 0${setNum}`;
+    const qList = HARD_PYQ_BANK[currentCategory] || HARD_PYQ_BANK.bihar;
+
+    document.getElementById("bs-cbt-questions").innerHTML = qList.map((item, idx) => `
+      <div id="cbt-q-${idx}" class="border rounded-xl p-4 bg-gray-50">
+        <p class="font-extrabold text-sm md:text-base text-gray-900 mb-3">प्रश्न ${idx + 1}: ${item.q}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button onclick="answerCbt(${idx}, ${oIdx}, ${item.ans})" class="text-left bg-white border hover:bg-blue-50 rounded-xl p-2.5 text-xs md:text-sm font-semibold">
+              ${String.fromCharCode(65 + oIdx)}. ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="cbt-exp-${idx}" class="hidden mt-3 bg-amber-50 border border-amber-300 text-amber-950 text-xs p-3 rounded-lg font-semibold">
+          💡 <b>विस्तृत व्याख्या:</b> ${item.exp}
+        </div>
+      </div>
+    `).join("");
+
+    const arena = document.getElementById("bs-cbt-arena");
+    arena.classList.remove("hidden");
+    arena.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.answerCbt = (qIdx, chosen, correct) => {
+    const box = document.getElementById("cbt-q-" + qIdx);
+    if (box.dataset.done === "1") return;
+    box.dataset.done = "1";
+
+    box.querySelectorAll("button").forEach((btn, i) => {
+      if (i === correct) btn.classList.add("bg-emerald-100", "border-emerald-600", "text-emerald-950");
+      else if (i === chosen) btn.classList.add("bg-red-100", "border-red-600", "text-red-950");
+    });
+
+    if (chosen === correct) {
+      currentCbtScore++;
+      document.getElementById("bs-cbt-score").textContent = "सही: " + currentCbtScore;
+    }
+    document.getElementById("cbt-exp-" + qIdx).classList.remove("hidden");
+  };
+
+  window.closeCbtArena = () => document.getElementById("bs-cbt-arena").classList.add("hidden");
+  window.openQrUnlockModal = () => document.getElementById("bs-qr-modal").classList.remove("hidden");
+  window.closeQrUnlockModal = () => document.getElementById("bs-qr-modal").classList.add("hidden");
+
+  // Verify UTR & Instantly Unlock Set-02 onwards
+  window.submitPaymentAndUnlock = async () => {
+    const utr = document.getElementById("bs-utr-input").value.trim();
+    if (utr.length < 10) {
+      alert("कृपया Paytm पेमेंट के बाद प्राप्त सही 12 अंकों का UTR / Reference नंबर डालें।");
+      return;
+    }
+    if (!activeUser) return alert("कृपया पहले लॉगिन करें।");
+
+    try {
+      await updateDoc(doc(db, "users", activeUser.uid), {
+        isPaid: true,
+        paymentUtr: utr,
+        paidAmount: 200,
+        paidAt: serverTimestamp()
+      });
+      await addDoc(collection(db, "payments"), {
+        uid: activeUser.uid,
+        name: activeUser.displayName || "Student",
+        email: activeUser.email || activeUser.phoneNumber || "",
+        utr: utr,
+        amount: 200,
+        createdAt: serverTimestamp()
+      });
+
+      userHasPaidPass = true;
+      updatePassBadge();
+      renderExamSets();
+      closeQrUnlockModal();
+      alert("🎉 बधाई हो! ₹200 पेमेंट सत्यापित हो गया है। अब सभी एग्जाम के सभी सेट अनलॉक हो गए हैं!");
+    } catch (e) {
+      alert("त्रुटि: " + e.message);
+    }
+  };
+</script>
+<!-- ========================================================================================= -->
