@@ -1057,3 +1057,47 @@
   };
 </script>
 <!-- ========================================================================================= -->
+
+
+<!-- ==================== BITTU SIR CHAPTER-WISE ALL SUBJECT HARD PYQ ADD-ON ==================== -->
+<section id="bs-chapterwise-portal" class="hidden max-w-5xl mx-auto px-4 mt-6 mb-14">
+  <div class="bg-white rounded-2xl shadow-xl border-2 border-indigo-900 p-4 md:p-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b-2 border-amber-400 pb-3 mb-4">
+      <div>
+        <span class="bg-indigo-900 text-amber-300 text-[11px] font-extrabold px-3 py-0.5 rounded-full">CHAPTER-WISE MASTER SERIES 2026</span>
+        <h2 class="text-lg md:text-2xl font-extrabold text-blue-950 mt-1.5">📖 सभी विषयों के चैप्टर-वाइज हार्ड लेवल PYQ सेट (विस्तृत व्याख्या सहित)</h2>
+        <p class="text-xs text-gray-600 mt-0.5">प्रत्येक विषय का <b>अध्याय-01 (Chapter-01) बिल्कुल FREE</b> है • आगे के सभी अध्याय <b>₹200 VIP Pass</b> से खुलेंगे</p>
+      </div>
+      <span class="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1.5 rounded-xl border border-emerald-400">
+        ✅ Chapter-01 Free All Subjects
+      </span>
+    </div>
+
+    <!-- Step 1: 9 Subjects Grid -->
+    <div class="mb-4">
+      <p class="text-xs font-extrabold text-gray-700 mb-2">1️⃣ विषय चुनें (Select Subject):</p>
+      <div id="bs-cw-subjects" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2">
+        <button onclick="selectCwSubject('history')" id="cw-sub-history" class="cw-sub-btn bg-blue-900 text-white font-extrabold p-2.5 rounded-xl text-xs border-2 border-amber-400 shadow">🏛️ इतिहास</button>
+        <button onclick="selectCwSubject('geography')" id="cw-sub-geography" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">🌍 भूगोल</button>
+        <button onclick="selectCwSubject('polity')" id="cw-sub-polity" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">⚖️ पॉलिटी</button>
+        <button onclick="selectCwSubject('economics')" id="cw-sub-economics" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">💰 इकोनॉमिक्स</button>
+        <button onclick="selectCwSubject('physics')" id="cw-sub-physics" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">⚛️ फिजिक्स</button>
+        <button onclick="selectCwSubject('chemistry')" id="cw-sub-chemistry" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">🧪 केमिस्ट्री</button>
+        <button onclick="selectCwSubject('biology')" id="cw-sub-biology" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">🧬 बायोलॉजी</button>
+        <button onclick="selectCwSubject('ca2026')" id="cw-sub-ca2026" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">📰 करंट 2026</button>
+        <button onclick="selectCwSubject('staticgk')" id="cw-sub-staticgk" class="cw-sub-btn bg-gray-100 hover:bg-blue-50 text-gray-800 font-extrabold p-2.5 rounded-xl text-xs border">📚 स्टैटिक GK</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Chapters Grid for Selected Subject -->
+    <div class="border-t pt-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="bs-cw-subject-heading" class="text-sm md:text-base font-extrabold text-indigo-950">🏛️ इतिहास (History) — अध्याय-वार प्रैक्टिस सेट</h3>
+        <span class="text-[11px] font-bold text-amber-700">कथन-कारण एवं कठिन PYQ पैटर्न</span>
+      </div>
+      <div id="bs-cw-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- Step 3: Chapter-Wise Test & Full Detailed Explanation Arena -->
+    <div id="bs-cw-test-box" class="hidden mt-6 bg-slate-50 border-2 border-blue-900 rounded-
