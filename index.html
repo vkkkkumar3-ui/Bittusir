@@ -1,3 +1,35 @@
+<!-- ==================== STRONG UTF-8 MOJIBAKE REPAIR & BILINGUAL ENGINE ==================== -->
+<script>
+  (function repairAllMojibake() {
+    function decodeMojibake(str) {
+      if (!/[àâðÃ]/.test(str)) return str;
+      try {
+        // UTF-8 को Latin-1 की तरह पढ़े जाने पर वापस असली UTF-8 में बदलना
+        const fixed = decodeURIComponent(escape(str));
+        return fixed;
+      } catch (e) {
+        return str;
+      }
+    }
+
+    function cleanDOM() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && /[àâðÃ]/.test(node.nodeValue)) {
+          node.nodeValue = decodeMojibake(node.nodeValue);
+        }
+      }
+      document.title = decodeMojibake(document.title);
+    }
+
+    cleanDOM();
+    setTimeout(cleanDOM, 600);
+    setTimeout(cleanDOM, 1800);
+  })();
+</script>
+<!-- ============================================================================================ -->
+
 <!-- ==================== UTF-8 AUTO-REPAIR & HINDI / ENGLISH LANGUAGE SWITCHER ==================== -->
 <div id="bs-lang-switcher" style="position:fixed;bottom:14px;left:14px;z-index:99999;display:flex;gap:6px;background:#0f172a;padding:6px 10px;border-radius:999px;border:2px solid #fbbf24;box-shadow:0 4px 12px rgba(0,0,0,0.4);">
   <button onclick="setSiteLanguage('hi')" id="lang-btn-hi" style="background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;border:none;cursor:pointer;">हिंदी</button>
