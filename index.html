@@ -1,3 +1,329 @@
+<!-- ==================== BITTU SIR FULL CBT MOCK TEST (100/150 Q), 5 FREE SETS & 1-YEAR QR UNLOCK ==================== -->
+<div id="bs-admin-dock" style="position:fixed;bottom:14px;right:14px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+  <span id="bs-dock-email" style="background:#0f172a;color:#fbbf24;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></span>
+  <button id="bs-dock-admin-btn" onclick="openMasterAdmin()" style="display:none;background:#dc2626;color:#ffffff;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;border:2px solid #fbbf24;box-shadow:0 4px 14px rgba(0,0,0,0.45);cursor:pointer;">
+    ⚙️ Admin Panel खोलें
+  </button>
+</div>
+
+<section id="bs-cbt-master-portal" class="hidden max-w-6xl mx-auto px-3 md:px-4 mt-6 mb-16">
+  <!-- Top Status Banner -->
+  <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-4 md:p-6 shadow-xl border-2 border-amber-400 mb-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full">ALL INDIA & BIHAR CBT TEST SERIES (100 SETS EACH)</span>
+        <h2 class="text-lg md:text-2xl font-extrabold mt-1.5">🎯 बित्तू सर फुल लेंथ CBT मॉक टेस्ट पोर्टल (100 एवं 150 प्रश्न)</h2>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">प्रत्येक परीक्षा के <b>Set-01 से Set-05 तक बिल्कुल FREE</b> • Set-06 से Set-100 तक <b>1 वर्ष (365 दिन)</b> के लिए अनलॉक: मात्र <b>₹200</b></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="bs-vip-validity-badge" class="bg-red-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">🔒 Free Plan (Set 1–5)</span>
+        <button id="bs-vip-buy-btn" onclick="openQrPassModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-2 rounded-xl shadow">
+          🔓 ₹200 में 1 साल के लिए सभी 100 सेट खोलें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Select Exam Group -->
+  <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 md:p-5 mb-6">
+    <h3 class="text-base md:text-lg font-extrabold text-blue-950 mb-3">1️⃣ परीक्षा वर्ग एवं परीक्षा का नाम चुनें (प्रत्येक में 100-100 सेट):</h3>
+
+    <!-- Group Tabs -->
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      <button onclick="switchExamGroup('bihar')" id="grp-bihar" class="bs-grp-btn bg-blue-950 text-amber-300 font-extrabold py-2.5 px-3 rounded-xl text-xs md:text-sm border-2 border-amber-400 shadow">🏛️ बिहार एग्जाम (100 सेट)</button>
+      <button onclick="switchExamGroup('ssc')" id="grp-ssc" class="bs-grp-btn bg-gray-100 text-gray-800 font-extrabold py-2.5 px-3 rounded-xl text-xs md:text-sm border">📘 SSC एग्जाम (100 सेट)</button>
+      <button onclick="switchExamGroup('railway')" id="grp-railway" class="bs-grp-btn bg-gray-100 text-gray-800 font-extrabold py-2.5 px-3 rounded-xl text-xs md:text-sm border">🚆 रेलवे एग्जाम (100 सेट)</button>
+    </div>
+
+    <!-- Sub-Exam Pills -->
+    <div id="bs-exam-pills" class="flex flex-wrap gap-2 pb-4 border-b"></div>
+
+    <!-- Selected Exam Info & Set Range Filter -->
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div>
+        <h4 id="bs-active-exam-title" class="text-base md:text-lg font-extrabold text-indigo-950">बिहार पुलिस सिपाही भर्ती (100 प्रश्न • 2 घंटे)</h4>
+        <p id="bs-active-exam-meta" class="text-xs text-emerald-700 font-bold">Set-01 से Set-05 तक FREE • Set-06 से Set-100 तक ₹200 (1 वर्ष वैधता)</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-xs font-bold text-gray-600">सेट रेंज:</label>
+        <select id="bs-set-range" onchange="renderHundredSets()" class="border-2 border-blue-900 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-blue-50 text-blue-950">
+          <option value="1">Set 01 – 20 (Set 1–5 FREE)</option>
+          <option value="21">Set 21 – 40 (VIP)</option>
+          <option value="41">Set 41 – 60 (VIP)</option>
+          <option value="61">Set 61 – 80 (VIP)</option>
+          <option value="81">Set 81 – 100 (VIP)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 100 Sets Grid -->
+    <div id="bs-hundred-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </div>
+
+  <!-- ==================== FULL CBT MOCK TEST EXAM SCREEN ==================== -->
+  <div id="bs-cbt-exam-screen" class="hidden fixed inset-0 bg-slate-100 z-[99990] overflow-y-auto">
+    <!-- Sticky Exam Top Bar -->
+    <div class="bg-blue-950 text-white px-4 py-3 sticky top-0 z-20 shadow-lg flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 id="cbt-exam-name" class="text-sm md:text-base font-extrabold text-amber-300">CBT Mock Test</h3>
+        <p id="cbt-exam-subinfo" class="text-[11px] text-blue-200">कुल प्रश्न: 100 | समय: 120 मिनट</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="bg-red-600 text-white px-3 py-1.5 rounded-xl font-extrabold text-xs md:text-sm tracking-wider shadow">
+          ⏱️ शेष समय: <span id="cbt-timer-display">02:00:00</span>
+        </div>
+        <button onclick="submitFullCbtTest()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-xl shadow">
+          ✅ Submit Test
+        </button>
+        <button onclick="exitCbtTest()" class="bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl">✖</button>
+      </div>
+    </div>
+
+    <!-- Exam Body: Question Area + Question Palette -->
+    <div class="max-w-6xl mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Left 2 Columns: Current Question Card -->
+      <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border p-4 md:p-6 flex flex-col justify-between min-h-[380px]">
+        <div>
+          <div class="flex items-center justify-between border-b pb-2.5 mb-4">
+            <span id="cbt-q-number" class="bg-blue-900 text-white text-xs font-extrabold px-3 py-1 rounded-lg">प्रश्न 1 / 100</span>
+            <span id="cbt-q-subject" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">सामान्य अध्ययन (Hard Level)</span>
+          </div>
+          <p id="cbt-q-text" class="text-sm md:text-base font-extrabold text-gray-900 whitespace-pre-line leading-relaxed mb-4"></p>
+          <div id="cbt-options-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-2">
+          <button onclick="prevCbtQuestion()" class="bg-gray-200 hover:bg-gray-300 text-gray-900 font-extrabold text-xs md:text-sm px-4 py-2 rounded-xl">⬅️ पिछला प्रश्न</button>
+          <button onclick="clearCbtChoice()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-3 py-2 rounded-xl">उत्तर हटाएं</button>
+          <button onclick="nextCbtQuestion()" class="bg-blue-900 hover:bg-blue-950 text-white font-extrabold text-xs md:text-sm px-5 py-2 rounded-xl">Save & Next ➡️</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Question Number Palette (1 to 100 / 150) -->
+      <div class="bg-white rounded-2xl shadow-md border p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-extrabold text-gray-800">प्रश्न पैलेट (किसी भी नंबर पर जाएं)</h4>
+          <span id="cbt-attempted-count" class="text-[11px] font-extrabold text-emerald-700">हल: 0</span>
+        </div>
+        <div class="flex gap-3 text-[10px] font-bold mb-3">
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-emerald-500 inline-block"></i> मार्क किया</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-gray-200 inline-block"></i> बाकी</span>
+        </div>
+        <div id="cbt-palette-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[340px] overflow-y-auto p-1"></div>
+        <button onclick="submitFullCbtTest()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+          📊 टेस्ट सबमिट करें और स्कोर देखें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FINAL SCORECARD & FULL SOLUTION MODAL ==================== -->
+  <div id="bs-result-modal" class="hidden fixed inset-0 bg-black/80 z-[99995] overflow-y-auto p-3 md:p-6">
+    <div class="bg-white rounded-2xl max-w-4xl mx-auto p-5 md:p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 class="text-lg md:text-xl font-extrabold text-blue-950">📊 आपका परीक्षा परिणाम (Scorecard & Solutions)</h3>
+        <button onclick="closeResultModal()" class="bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">✖ बंद करें</button>
+      </div>
+      <div id="bs-score-summary" class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-5 text-center"></div>
+      <h4 class="text-sm font-extrabold text-gray-800 mb-3">📘 सभी प्रश्नों के सही उत्तर एवं विस्तृत व्याख्या:</h4>
+      <div id="bs-detailed-solutions" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ₹200 PAYTM QR 1-YEAR UNLOCK MODAL ==================== -->
+<div id="bs-qr-pass-modal" class="hidden fixed inset-0 bg-black/80 z-[99998] flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-center">
+    <button onclick="closeQrPassModal()" class="absolute top-3 right-3 text-gray-500 hover:text-black font-extrabold text-lg">✖</button>
+    <span class="bg-amber-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full">1 YEAR ALL-ACCESS PASS</span>
+    <h3 class="text-lg font-extrabold text-blue-950 mt-2">Set-06 से Set-100 तक सभी सेट खोलें</h3>
+    <p class="text-xs text-gray-600 mt-1">प्रत्येक परीक्षा के 5 सेट फ्री हैं। नीचे Paytm QR कोड पर <b>₹200</b> पेमेंट करें—<b>पूरे 1 साल (365 दिन)</b> तक सभी परीक्षाओं के सभी 100-100 सेट खुले रहेंगे:</p>
+
+    <div class="my-3 bg-sky-50 border-2 border-sky-400 rounded-2xl p-3 inline-block">
+      <div class="text-lg font-extrabold text-blue-950 mb-1">Pay<span class="text-sky-500">tm</span></div>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi%3A%2F%2Fpay%3Fpa%3Dpaytmqr1w8ar28da6%40paytm%26pn%3DBittu%2520Sir%2520Paid%2520Group%26am%3D200%26cu%3DINR" alt="Paytm QR" class="mx-auto rounded-lg border bg-white p-1" />
+      <p class="text-[11px] font-extrabold text-gray-800 mt-2 select-all">UPI ID: paytmqr1w8ar28da6@paytm</p>
+      <p class="text-xs font-extrabold text-emerald-700 mt-0.5">शुल्क: ₹200 • वैधता: 1 वर्ष (365 दिन)</p>
+    </div>
+
+    <div class="text-left bg-gray-50 p-3 rounded-xl border space-y-2">
+      <label class="block text-xs font-extrabold text-gray-800">पेमेंट के बाद 12 अंकों का UTR / Ref No. डालें:</label>
+      <input id="bs-pass-utr" type="text" maxlength="16" placeholder="जैसे: 436098765432" class="w-full border-2 border-blue-900 rounded-xl p-2 text-sm font-bold text-center tracking-wider" />
+      <button onclick="activateOneYearPass()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+        ✅ ₹200 पेमेंट सत्यापित करें (1 साल के लिए खोलें)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MASTER CBT ENGINE SCRIPT ==================== -->
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const auth = getAuth();
+  const db = getFirestore();
+  const ADMIN_EMAIL = "bittusahuar@gmail.com";
+
+  let currentUser = null;
+  let hasActiveYearPass = false;
+  let activeGroup = "bihar";
+  let activeExamIdx = 0;
+
+  // CBT Test Runtime Variables
+  let cbtQuestions = [];
+  let userAnswers = {};
+  let currentQIdx = 0;
+  let timerInterval = null;
+  let secondsRemaining = 7200;
+
+  // Complete Exam Catalog (Bihar, SSC, Railway — 100 Sets Each, 100 or 150 Questions)
+  const EXAMS_BY_GROUP = {
+    bihar: [
+      { id: "bp", name: "बिहार पुलिस सिपाही", qCount: 100, mins: 120, neg: 0, syllabus: "इतिहास, भूगोल, पॉलिटी, विज्ञान, गणित, हिंदी, अंग्रेज़ी, बिहार GK एवं करंट 2026" },
+      { id: "bsi", name: "बिहार दरोगा (SI)", qCount: 100, mins: 120, neg: 0.2, syllabus: "कथन-कारण GS, इतिहास, भूगोल, राजव्यवस्था, विज्ञान, अर्थव्यवस्था एवं करंट अफेयर्स" },
+      { id: "bssc_inter", name: "बिहार SSC इंटर लेवल", qCount: 150, mins: 135, neg: 0.25, syllabus: "सामान्य अध्ययन (50), विज्ञान व गणित (50), मानसिक क्षमता एवं तार्किक तर्क (50)" },
+      { id: "bssc_cgl", name: "बिहार CGL (सचिवालय सहायक)", qCount: 150, mins: 135, neg: 0.25, syllabus: "उच्च स्तरीय सामान्य अध्ययन, सामान्य विज्ञान, गणित एवं रीजनिंग (150 प्रश्न)" }
+    ],
+    ssc: [
+      { id: "ssc_cgl", name: "SSC CGL (Tier-1 Hard)", qCount: 100, mins: 60, neg: 0.5, syllabus: "General Intelligence, General Awareness (TCS PYQ), Quantitative Aptitude, English" },
+      { id: "ssc_chsl", name: "SSC CHSL (10+2)", qCount: 100, mins: 60, neg: 0.5, syllabus: "Reasoning, Hard GK/Current Affairs, Maths, English Comprehension" },
+      { id: "ssc_mts", name: "SSC MTS / Havaldar", qCount: 100, mins: 90, neg: 0.25, syllabus: "General Awareness, Reasoning, Numerical Ability, English Language" },
+      { id: "ssc_cpo", name: "SSC CPO Sub-Inspector", qCount: 100, mins: 120, neg: 0.25, syllabus: "General Intelligence, General Knowledge, Quantitative Aptitude, English" },
+      { id: "ssc_debs", name: "SSC GD / DEBS Special", qCount: 100, mins: 60, neg: 0.25, syllabus: "सामान्य ज्ञान, सामान्य विज्ञान, गणित, रीजनिंग एवं हिंदी/अंग्रेज़ी" }
+    ],
+    railway: [
+      { id: "rrb_ntpc_grad", name: "RRB NTPC (Graduate)", qCount: 100, mins: 90, neg: 0.33, syllabus: "General Awareness (40), Mathematics (30), General Intelligence & Reasoning (30)" },
+      { id: "rrb_ntpc_ug", name: "RRB NTPC (Undergraduate 10+2)", qCount: 100, mins: 90, neg: 0.33, syllabus: "सामान्य जागरूकता, विज्ञान, अंकगणित एवं तर्कशक्ति (10+2 स्तर)" },
+      { id: "rrb_alp", name: "RRB ALP (Assistant Loco Pilot)", qCount: 100, mins: 90, neg: 0.33, syllabus: "General Science (Physics/Chem/Bio), Maths, Reasoning & Current Affairs" },
+      { id: "rrb_groupd", name: "Railway Group-D", qCount: 100, mins: 90, neg: 0.33, syllabus: "सामान्य विज्ञान (NCERT 10th), गणित, रीजनिंग एवं करंट अफेयर्स" }
+    ]
+  };
+
+  // Hard Level Seed Questions Pool (Used to build full 100 / 150 question sets)
+  const SEED_HARD_QUESTIONS = [
+    { sub: "इतिहास (Hard PYQ)", q: "निम्नलिखित कथनों पर विचार कीजिए:\n1. 1936 में लखनऊ में स्थापित अखिल भारतीय किसान सभा के प्रथम अध्यक्ष स्वामी सहजानंद सरस्वती थे।\n2. इसके प्रथम महासचिव प्रो. एन. जी. रंगा चुने गए थे।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?", opts: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"], ans: 2, exp: "अप्रैल 1936 में लखनऊ में अखिल भारतीय किसान सभा की स्थापना हुई, जिसके अध्यक्ष स्वामी सहजानंद सरस्वती तथा महासचिव एन. जी. रंगा थे।" },
+    { sub: "राजव्यवस्था (Hard PYQ)", q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत सर्वोच्च न्यायालय को अपने ही निर्णय या आदेश का पुनरावलोकन करने की शक्ति प्राप्त है?", opts: ["अनुच्छेद 131", "अनुच्छेद 137", "अनुच्छेद 141", "अनुच्छेद 143"], ans: 1, exp: "अनुच्छेद 137 के तहत सर्वोच्च न्यायालय को अपने द्वारा सुनाए गए किसी निर्णय या दिए गए आदेश का पुनरावलोकन करने की शक्ति प्राप्त है।" },
+    { sub: "भूगोल (Hard PYQ)", q: "प्रायद्वीपीय भारत की निम्नलिखित नदियों को उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:", opts: ["महानदी → गोदावरी → कृष्णा → कावेरी", "गोदावरी → महानदी → कृष्णा → कावेरी", "महानदी → कृष्णा → गोदावरी → कावेरी", "कावेरी → कृष्णा → गोदावरी → महानदी"], ans: 0, exp: "उत्तर से दक्षिण की ओर सही क्रम: महानदी (ओडिशा), गोदावरी (महाराष्ट्र-आंध्र), कृष्णा तथा सबसे दक्षिण में कावेरी नदी है।" },
+    { sub: "भौतिक विज्ञान (NCERT Hard)", q: "यदि किसी तार की लंबाई को खींचकर दोगुना कर दिया जाए और उसका आयतन नियत रहे, तो उसका नया विद्युत प्रतिरोध प्रारंभिक प्रतिरोध का कितना गुना हो जाएगा?", opts: ["2 गुना", "4 गुना", "आधा", "अपरिवर्तित रहेगा"], ans: 1, exp: "आयतन नियत रहने पर प्रतिरोध लंबाई के वर्ग (R ∝ L²) के समानुपाती होता है। अतः लंबाई दोगुनी होने पर प्रतिरोध 2² = 4 गुना हो जाएगा।" },
+    { sub: "रसायन विज्ञान (PYQ)", q: "आधुनिक आवर्त सारणी के किस समूह में उत्कृष्ट गैसें (Noble Gases) रखी गई हैं जिनकी इलेक्ट्रॉन बंधुता लगभग शून्य होती है?", opts: ["समूह 15", "समूह 16", "समूह 17", "समूह 18"], ans: 3, exp: "समूह 18 (हीलियम, नियॉन, आर्गन, क्रिप्टॉन, जीनॉन, रेडॉन) के तत्वों का अष्टक पूर्ण होता है अतः इन्हें उत्कृष्ट गैसें कहते हैं।" },
+    { sub: "जीव विज्ञान (PYQ)", q: "मानव हृदय में अशुद्ध (विऑक्सीजनित) रक्त शरीर के विभिन्न भागों से सर्वप्रथम किस कक्ष में प्रवेश करता है?", opts: ["दायाँ आलिंद", "बायाँ आलिंद", "दायाँ निलय", "बायाँ निलय"], ans: 0, exp: "महाशिराओं द्वारा शरीर का अशुद्ध रक्त सर्वप्रथम हृदय के दाएँ आलिंद में लाया जाता है।" },
+    { sub: "अर्थशास्त्र (Hard PYQ)", q: "जब भारतीय रिजर्व बैंक खुले बाजार की क्रियाओं के अंतर्गत सरकारी प्रतिभूतियों की बिक्री करता है, तो इसका बाजार की तरलता पर क्या प्रभाव पड़ता है?", opts: ["तरलता में कमी आती है", "तरलता में तीव्र वृद्धि होती है", "ब्याज दरें शून्य हो जाती हैं", "कोई प्रभाव नहीं पड़ता"], ans: 0, exp: "सरकारी प्रतिभूतियाँ बेचने पर बैंकों व जनता का नकद धन RBI के पास चला जाता है, जिससे बाजार में तरलता कम हो जाती है।" },
+    { sub: "करंट अफेयर्स 2026", q: "आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब किस देश ने जीता है तथा कर्मचारी भविष्य निधि संगठन (EPFO) की प्रस्तावित नई वेतन सीमा कितनी है?", opts: ["भारत; ₹25,000 प्रति माह", "ऑस्ट्रेलिया; ₹21,000 प्रति माह", "भारत; ₹20,000 प्रति माह", "दक्षिण अफ्रीका; ₹30,000 प्रति माह"], ans: 0, exp: "भारत ने आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब जीता है तथा EPFO की अनिवार्य वेतन सीमा ₹15,000 से बढ़ाकर ₹25,000 प्रति माह प्रस्तावित की गई है।" },
+    { sub: "बिहार विशेष (Hard PYQ)", q: "बिहार के किस जिले में सोमेश्वर की पहाड़ी स्थित है जो राज्य की सर्वोच्च चोटी (लगभग 874 मीटर) मानी जाती है?", opts: ["पश्चिमी चंपारण", "रोहतास", "कैमूर", "गया"], ans: 0, exp: "सोमेश्वर श्रेणी शिवालिक हिमालय का भाग है जो बिहार के पश्चिमी चंपारण जिले में स्थित है।" },
+    { sub: "गणित एवं तर्कशक्ति", q: "यदि किसी वस्तु को ₹720 में बेचने पर 20% की हानि होती है, तो 25% का लाभ अर्जित करने के लिए उस वस्तु का विक्रय मूल्य क्या होना चाहिए?", opts: ["₹1,125", "₹1,050", "₹1,200", "₹960"], ans: 0, exp: "20% हानि पर 80% = 720, अतः क्रय मूल्य (100%) = ₹900। अब 25% लाभ पर विक्रय मूल्य = 900 × 125/100 = ₹1,125।" }
+  ];
+
+  // Admin Helper
+  window.openMasterAdmin = () => {
+    const p = document.getElementById("adminPanel");
+    if (p) {
+      p.classList.remove("hidden");
+      p.scrollIntoView({ behavior: "smooth" });
+    } else {
+      alert("एडमिन पैनल सक्रिय है (bittusahuar@gmail.com)");
+    }
+  };
+
+  // Check Login & 1-Year Pass Expiry
+  onAuthStateChanged(auth, async (user) => {
+    const dockEmail = document.getElementById("bs-dock-email");
+    const dockBtn = document.getElementById("bs-dock-admin-btn");
+    const portal = document.getElementById("bs-cbt-master-portal");
+
+    if (!user) {
+      dockEmail.textContent = "";
+      dockBtn.style.display = "none";
+      portal.classList.add("hidden");
+      currentUser = null;
+      hasActiveYearPass = false;
+      return;
+    }
+
+    currentUser = user;
+    portal.classList.remove("hidden");
+    const em = (user.email || "").toLowerCase();
+    dockEmail.textContent = "Login: " + (user.email || user.phoneNumber || "Student");
+
+    const isAdmin = (em === ADMIN_EMAIL);
+    if (isAdmin) {
+      dockBtn.style.display = "inline-block";
+      const topBtn = document.getElementById("adminToggleBtn");
+      if (topBtn) topBtn.classList.remove("hidden");
+    } else {
+      dockBtn.style.display = "none";
+    }
+
+    // Verify 1-Year (365 Days) Pass Validity in Firestore
+    const uSnap = await getDoc(doc(db, "users", user.uid));
+    let validPass = isAdmin;
+    let expiryText = "";
+
+    if (!isAdmin && uSnap.exists()) {
+      const data = uSnap.data();
+      if (data.isPaid === true) {
+        if (data.passExpiresAt) {
+          const expMs = data.passExpiresAt.toMillis ? data.passExpiresAt.toMillis() : data.passExpiresAt;
+          if (Date.now() < expMs) {
+            validPass = true;
+            expiryText = new Date(expMs).toLocaleDateString("hi-IN");
+          }
+        } else {
+          validPass = true;
+          expiryText = "1 वर्ष सक्रिय";
+        }
+      }
+    }
+
+    hasActiveYearPass = validPass;
+    updateVipStatusUI(isAdmin, expiryText);
+    switchExamGroup(activeGroup);
+  });
+
+  function updateVipStatusUI(isAdmin, expiryText) {
+    const badge = document.getElementById("bs-vip-validity-badge");
+    const buyBtn = document.getElementById("bs-vip-buy-btn");
+    if (hasActiveYearPass) {
+      badge.className = "bg-emerald-500 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl";
+      badge.textContent = isAdmin ? "👑 ADMIN (सभी 100 सेट अनलॉक)" : `✅ 1-Year VIP Active (${expiryText} तक)`;
+      buyBtn.classList.add("hidden");
+    } else {
+      badge.className = "bg-red-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl";
+      badge.textContent = "🔒 Free Plan (Set 01–05 फ्री)";
+      buyBtn.classList.remove("hidden");
+    }
+  }
+
+  window.switchExamGroup = (grp) => {
+    activeGroup = grp;
+    activeExamIdx = 0;
+    document.querySelectorAll(".bs-grp-btn").forEach(b => {
+      b.className = "bs-grp-btn bg-gray-100 text-gray-800 font-extrabold py-2.5 px-3 rounded-xl text-xs md:text-sm border";
+    });
+    const activeB = document.getElementById("grp-" + grp);
+    if (activeB) activeB.className = "bs-grp-btn bg-blue-950 text-amber-300 font-extrabold py-2.5 px-3 rounded-xl text-xs md:text-sm border-2 border-amber-400 shadow";
+
+    renderExamPills();
+  };
+
+  function renderExamPills() {
+    const list = EXAMS_BY_GROUP[activeGroup];
+    document.getElementById("bs-exam-pills").innerHTML = list.map((ex, i) => `
+      <button onclick="selectSubExam(${i})" class="${i === activeExamIdx ? 'bg-indigo-900 text-white border-amber-400' : 'bg-blue-50 text-blue-950 border-blue-200 hover:bg-blue-100'} border-2 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
+        ${ex.name} (${ex.qCount} Q)
+      </button>
+    `).join("");
+
+    const cur = list[activeExamIdx];
+    document.getElementById("bs-active-exam-title").textContent = `${cur.name} — कुल 100 फुल मॉक टेस्ट (${cur.qCount} प्रश्न • ${cur.mins} मिनट)`;
+    document.getElementById("bs-active-exam-meta").textContent = `सिलेबस: ${cur.syllabus}`;
+    renderHundredSets();
+  }
+
+  window.selectSubExam = (idx) => {
+    
+
 <!-- ==================== ADMIN FORCE UNLOCK FOR BITTUSAHUAR@GMAIL.COM ==================== -->
 <script type="module">
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
