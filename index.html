@@ -1,3 +1,65 @@
+<!-- ==================== UTF-8 AUTO-REPAIR & HINDI / ENGLISH LANGUAGE SWITCHER ==================== -->
+<div id="bs-lang-switcher" style="position:fixed;bottom:14px;left:14px;z-index:99999;display:flex;gap:6px;background:#0f172a;padding:6px 10px;border-radius:999px;border:2px solid #fbbf24;box-shadow:0 4px 12px rgba(0,0,0,0.4);">
+  <button onclick="setSiteLanguage('hi')" id="lang-btn-hi" style="background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;border:none;cursor:pointer;">हिंदी</button>
+  <button onclick="setSiteLanguage('en')" id="lang-btn-en" style="background:transparent;color:#ffffff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;border:none;cursor:pointer;">English</button>
+</div>
+
+<script>
+  // 1. यदि सर्वर से UTF-8 एन्कोडिंग बिगड़ जाए (à¤¸à¤« जैसा दिखे), तो उसे तुरंत असली हिंदी में सुधारना
+  (function fixBrokenUtf8() {
+    if (!document.body.innerHTML.includes("à¤")) return;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walk.nextNode())) {
+      if (node.nodeValue && (node.nodeValue.includes("à¤") || node.nodeValue.includes("à¥") || node.nodeValue.includes("â") || node.nodeValue.includes("ðŸ"))) {
+        try {
+          const bytes = new Uint8Array([...node.nodeValue].map(c => c.charCodeAt(0) & 0xff));
+          const decoded = new TextDecoder("utf-8").decode(bytes);
+          if (!decoded.includes("")) node.nodeValue = decoded;
+        } catch (e) {}
+      }
+    }
+  })();
+
+  // 2. Hindi और English दोनों भाषाओं में बदलने का फीचर
+  window.setSiteLanguage = function(lang) {
+    const hiBtn = document.getElementById("lang-btn-hi");
+    const enBtn = document.getElementById("lang-btn-en");
+    if (lang === "en") {
+      enBtn.style.background = "#fbbf24"; enBtn.style.color = "#0f172a";
+      hiBtn.style.background = "transparent"; hiBtn.style.color = "#ffffff";
+      document.documentElement.lang = "en";
+      const mapEn = {
+        "Login / जुड़ें": "Login / Join",
+        "WhatsApp एडमिशन": "WhatsApp Admission",
+        "Current Affairs & GK": "Current Affairs & GK",
+        "PDF नोट्स": "PDF Notes",
+        "Live क्लास": "Live Classes",
+        "Daily क्विज़": "Daily Quiz",
+        "ताज़ा Current Affairs एवं Static GK": "Latest Current Affairs & Static GK",
+        "अभी कोई अपडेट नहीं है। Admin Panel से पहला अपडेट डालें!": "No updates yet. Post the first update from Admin Panel!"
+      };
+      replaceLabels(mapEn);
+    } else {
+      hiBtn.style.background = "#fbbf24"; hiBtn.style.color = "#0f172a";
+      enBtn.style.background = "transparent"; enBtn.style.color = "#ffffff";
+      document.documentElement.lang = "hi";
+      location.reload();
+    }
+  };
+
+  function replaceLabels(dict) {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walk.nextNode())) {
+      const txt = node.nodeValue.trim();
+      if (dict[txt]) node.nodeValue = node.nodeValue.replace(txt, dict[txt]);
+    }
+  }
+</script>
+<!-- =============================================================================================== -->
+
+
 <!-- ==================== BITTU SIR FULL CBT MOCK TEST (100/150 Q), 5 FREE SETS & 1-YEAR QR UNLOCK ==================== -->
 <div id="bs-admin-dock" style="position:fixed;bottom:14px;right:14px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
   <span id="bs-dock-email" style="background:#0f172a;color:#fbbf24;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></span>
