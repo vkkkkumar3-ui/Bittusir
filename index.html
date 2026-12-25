@@ -1,3 +1,20 @@
+<!-- ==================== ADMIN FORCE UNLOCK FOR BITTUSAHUAR@GMAIL.COM ==================== -->
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  const auth = getAuth();
+  onAuthStateChanged(auth, (user) => {
+    if (user && user.email && user.email.toLowerCase() === "bittusahuar@gmail.com") {
+      const btn = document.getElementById("adminToggleBtn");
+      const vip = document.getElementById("vipTag");
+      if (btn) btn.classList.remove("hidden");
+      if (vip) {
+        vip.classList.remove("hidden");
+        vip.textContent = "ADMIN";
+      }
+    }
+  });
+</script>
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
