@@ -1,1242 +1,380 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bittu Sir Test Series | Bihar Police, Daroga, SSC & Railway CBT Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f1f5f9; }
-    .nav-active { border-bottom: 3px solid #2563eb; color: #1e3a8a; font-weight: 800; background-color: #eff6ff; }
-    .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
-  </style>
-</head>
-<body class="text-slate-800 pb-20">
-
-  <!-- ==================== TOP APP BAR (TESTBOOK STYLE) ==================== -->
-  <header class="bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white sticky top-0 z-40 shadow-lg">
-    <div class="max-w-6xl mx-auto px-3 md:px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">BS</div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-base md:text-lg font-extrabold tracking-tight leading-none">BITTU SIR TEST SERIES</h1>
-            <span class="bg-emerald-500 text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded">PRO</span>
-          </div>
-          <p class="text-[11px] text-amber-300 mt-0.5">Bihar Police • Daroga • BSSC • SSC • Railway</p>
-        </div>
-      </div>
-
-      <!-- Right Controls: Language + Admin + Auth -->
-      <div class="flex items-center gap-1.5 md:gap-2">
-        <!-- Bilingual Toggle -->
-        <div class="flex bg-slate-800 border border-slate-600 rounded-lg p-0.5 text-[11px] font-extrabold">
-          <button onclick="switchLanguage('hi')" id="btn-lang-hi" class="bg-amber-400 text-slate-950 px-2 py-1 rounded-md">हिंदी</button>
-          <button onclick="switchLanguage('en')" id="btn-lang-en" class="text-slate-200 px-2 py-1 rounded-md">EN</button>
-        </div>
-
-        <!-- Admin Panel Button (ONLY bittusahuar@gmail.com) -->
-        <button id="headerAdminBtn" onclick="toggleAdminBox()" class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow border border-amber-300 animate-pulse">
-          ⚙️ Admin
-        </button>
-
-        <!-- Login Button -->
-        <button id="headerLoginBtn" onclick="openLoginModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow">
-          Login / जुड़ें
-        </button>
-
-        <!-- Logged User Pill -->
-        <div id="headerUserBox" class="hidden flex items-center gap-1.5 bg-blue-900/90 border border-blue-700 px-2.5 py-1 rounded-lg">
-          <span id="headerUserName" class="text-xs font-bold max-w-[85px] truncate">Student</span>
-          <span id="headerPassTag" class="bg-slate-700 text-amber-300 text-[10px] font-extrabold px-1.5 py-0.5 rounded">FREE</span>
-          <button onclick="handleLogout()" class="text-[11px] text-red-300 hover:text-white font-extrabold ml-1">Exit</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== HERO PASS BANNER ==================== -->
-  <section class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white border-b-4 border-amber-400">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
+<!-- ==================== DSSSB MTS ONLY (50 MOCK TESTS: 2 FREE + 48 QR LOCKED) ==================== -->
+<section id="dsssb-mts-exclusive-portal" class="max-w-6xl mx-auto px-3 md:px-4 mt-6 mb-14">
+  <div class="bg-white rounded-2xl shadow-xl border-2 border-blue-950 p-4 md:p-6">
+    <!-- Top Banner -->
+    <div class="bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white rounded-2xl p-4 md:p-5 border-2 border-amber-400 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">PASS PRO 2026</span>
-          <span id="passStatusText" class="text-xs text-emerald-300 font-bold">प्रत्येक परीक्षा के 5 सेट एवं सभी विषयों का अध्याय-01 बिल्कुल FREE</span>
-        </div>
-        <h2 id="heroHeading" class="text-lg md:text-xl font-extrabold mt-1">सफलता की गारंटी — 100+ फुल CBT मॉक टेस्ट, चैप्टर-वाइज PYQ और लाइव क्लास</h2>
-        <p class="text-xs text-blue-200 mt-0.5">1 वर्ष (365 दिन) ऑल-एक्सेस पास: मात्र <b class="text-amber-300">₹200</b> • सहायता: <b>8579872838</b></p>
+        <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full">DSSSB MTS SPECIAL TEST SERIES 2026</span>
+        <h2 class="text-lg md:text-2xl font-extrabold mt-1.5">🎯 DSSSB Multi-Tasking Staff (MTS) — 50 फुल मॉक टेस्ट</h2>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">सिलेबस: सामान्य जागरूकता, रीजनिंग, अंकगणित, हिंदी एवं अंग्रेज़ी (100 प्रश्न • 120 मिनट • -0.25 नेगेटिव मार्किंग)</p>
       </div>
-      <div class="flex flex-wrap gap-2 w-full md:w-auto">
-        <button id="heroBuyPassBtn" onclick="openQrModal()" class="flex-1 md:flex-none bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow">
-          🔓 ₹200 में 1 साल पास लें
+      <div class="flex flex-col items-start md:items-end gap-1.5">
+        <span id="dsssb-pass-badge" class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-lg">🟢 Mock Test 01 & 02 FREE</span>
+        <button id="dsssb-unlock-top-btn" onclick="openDsssbQrModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow">
+          🔓 ₹200 में सभी 50 टेस्ट खोलें
         </button>
-        <a href="https://t.me/Bittusir7" target="_blank" class="flex-1 md:flex-none text-center bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow">
-          ✈️ Telegram (@Bittusir7)
-        </a>
       </div>
     </div>
-  </section>
 
-  <!-- ==================== MAIN APP TABS (TESTBOOK NAVIGATION) ==================== -->
-  <nav class="bg-white shadow-sm sticky top-[56px] z-30 border-b">
-    <div class="max-w-6xl mx-auto grid grid-cols-4 text-center text-xs md:text-sm font-bold text-slate-600">
-      <button onclick="openMainTab('mocktests')" id="nav-mocktests" class="py-3 px-1 nav-active">🎯 Mock Tests<br><span class="text-[10px] font-normal">100 सेट प्रत्येक</span></button>
-      <button onclick="openMainTab('chapterwise')" id="nav-chapterwise" class="py-3 px-1">📖 Chapter PYQ<br><span class="text-[10px] font-normal">सभी 9 विषय</span></button>
-      <button onclick="openMainTab('dailyca')" id="nav-dailyca" class="py-3 px-1">🔥 Current 2026<br><span class="text-[10px] font-normal">डेली अपडेट</span></button>
-      <button onclick="openMainTab('noteslive')" id="nav-noteslive" class="py-3 px-1">📚 PDF & Live<br><span class="text-[10px] font-normal">नोट्स व क्लास</span></button>
+    <!-- Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b">
+      <div>
+        <h3 class="text-sm md:text-base font-extrabold text-blue-950">📋 सभी 50 DSSSB MTS प्रैक्टिस सेट चुनें:</h3>
+        <p class="text-xs text-slate-500">टेस्ट 01 और 02 मुफ्त हैं • टेस्ट 03 से 50 तक QR पेमेंट से अनलॉक होंगे</p>
+      </div>
+      <select id="dsssb-range-filter" onchange="renderDsssbFiftyTests()" class="border-2 border-blue-950 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-blue-50 text-blue-950">
+        <option value="1">Mock Test 01 – 25 (Test 01 & 02 FREE)</option>
+        <option value="26">Mock Test 26 – 50 (VIP Pass)</option>
+      </select>
     </div>
-  </nav>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="max-w-6xl mx-auto px-3 md:px-4 mt-5">
+    <!-- 50 Tests Grid -->
+    <div id="dsssb-tests-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </div>
+</section>
 
-    <!-- ==================== ADMIN CONTROL PANEL (ONLY FOR bittusahuar@gmail.com) ==================== -->
-    <section id="adminControlBox" class="hidden bg-white border-2 border-red-600 rounded-2xl p-4 md:p-6 mb-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <div>
-          <h3 class="text-base md:text-lg font-extrabold text-red-700">🔐 बित्तू सर मास्टर एडमिन कंट्रोल (bittusahuar@gmail.com)</h3>
-          <p class="text-xs text-slate-500">यहाँ से डाले गए पोस्ट, PDF, करंट अफेयर्स और छात्र पास तुरंत लाइव अपडेट होते हैं।</p>
+<!-- ==================== DSSSB MTS FULL CBT EXAM SCREEN ==================== -->
+<div id="dsssb-cbt-screen" class="hidden fixed inset-0 bg-slate-100 z-[99992] overflow-y-auto">
+  <div class="bg-slate-950 text-white px-3 md:px-5 py-3 sticky top-0 z-20 shadow-lg flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h3 id="dsssb-cbt-title" class="text-sm md:text-base font-extrabold text-amber-300">DSSSB MTS Mock Test</h3>
+      <p class="text-[11px] text-slate-300">कुल प्रश्न: 100 • समय: 120 मिनट • नेगेटिव मार्किंग: -0.25</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="bg-red-600 text-white px-3 py-1.5 rounded-xl font-extrabold text-xs md:text-sm tracking-wider">
+        ⏱️ <span id="dsssb-timer">02:00:00</span>
+      </div>
+      <button onclick="submitDsssbTest()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-xl shadow">
+        ✅ Submit Test
+      </button>
+      <button onclick="closeDsssbTest()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl">✖</button>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border p-4 md:p-6 flex flex-col justify-between min-h-[380px]">
+      <div>
+        <div class="flex items-center justify-between border-b pb-2.5 mb-4">
+          <span id="dsssb-q-num" class="bg-blue-950 text-white text-xs font-extrabold px-3 py-1 rounded-lg">प्रश्न 1 / 100</span>
+          <span id="dsssb-q-section" class="bg-amber-100 text-amber-950 text-xs font-extrabold px-2.5 py-1 rounded-lg">DSSSB MTS सिलेबस</span>
         </div>
-        <button onclick="toggleAdminBox()" class="bg-slate-200 hover:bg-slate-300 text-xs font-extrabold px-3 py-1.5 rounded-lg">बंद करें ✖</button>
+        <p id="dsssb-q-text" class="text-sm md:text-base font-extrabold text-slate-900 whitespace-pre-line leading-relaxed mb-4"></p>
+        <div id="dsssb-options-box" class="space-y-2.5"></div>
       </div>
 
-      <div class="flex flex-wrap gap-2 mb-4">
-        <button onclick="switchAdminSub('post')" class="bg-blue-950 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ करंट अफेयर्स / PDF / क्लास डालें</button>
-        <button onclick="switchAdminSub('customq')" class="bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ नया PYQ प्रश्न जोड़ें</button>
-        <button onclick="switchAdminSub('students')" class="bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">👥 छात्र & ₹200 UTR रिकॉर्ड</button>
+      <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-2">
+        <button onclick="stepDsssbQ(-1)" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold text-xs md:text-sm px-4 py-2 rounded-xl">⬅️ पिछला</button>
+        <button onclick="clearDsssbAns()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-3 py-2 rounded-xl">उत्तर हटाएं</button>
+        <button onclick="stepDsssbQ(1)" class="bg-blue-950 hover:bg-blue-900 text-white font-extrabold text-xs md:text-sm px-5 py-2 rounded-xl">Save & Next ➡️</button>
       </div>
+    </div>
 
-      <!-- Sub 1: Add CA / PDF / Live Class -->
-      <div id="admin-sub-post" class="bg-slate-50 p-4 rounded-xl border space-y-3">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-extrabold mb-1">श्रेणी चुनें</label>
-            <select id="admCategory" class="w-full border rounded-xl p-2.5 text-sm bg-white font-semibold">
-              <option value="ca">🔥 डेली करंट अफेयर्स 2026 / Static GK</option>
-              <option value="pdf">📚 PDF नोट्स (Google Drive लिंक)</option>
-              <option value="live">🎥 Live / YouTube क्लास लिंक</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold mb-1">एक्सेस स्तर</label>
-            <select id="admAccess" class="w-full border rounded-xl p-2.5 text-sm bg-white font-semibold">
-              <option value="free">🟢 FREE (सभी छात्रों के लिए खुला)</option>
-              <option value="paid">🔒 VIP PASS ONLY (₹200 पेड छात्रों के लिए)</option>
-            </select>
-          </div>
-        </div>
-        <input id="admTitle" type="text" placeholder="शीर्षक लिखें (जैसे: 25 दिसंबर 2026 टॉप करंट अफेयर्स या बिहार पुलिस सेट PDF)" class="w-full border rounded-xl p-2.5 text-sm" />
-        <textarea id="admDesc" rows="3" placeholder="विस्तृत वन-लाइनर नोट्स या क्लास की जानकारी लिखें..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
-        <input id="admLink" type="url" placeholder="PDF या YouTube लिंक पेस्ट करें (वैकल्पिक)" class="w-full border rounded-xl p-2.5 text-sm" />
-        <button onclick="adminPublishPost()" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-          🚀 वेबसाइट पर लाइव प्रकाशित करें
-        </button>
+    <div class="bg-white rounded-2xl shadow-md border p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="text-xs font-extrabold text-slate-800">प्रश्न पैलेट (1 से 100)</h4>
+        <span id="dsssb-marked-count" class="text-xs font-extrabold text-emerald-700">मार्क: 0 / 100</span>
       </div>
-
-      <!-- Sub 2: Add Custom PYQ Question -->
-      <div id="admin-sub-customq" class="hidden bg-slate-50 p-4 rounded-xl border space-y-3">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-extrabold mb-1">विषय चुनें</label>
-            <select id="admQSubject" class="w-full border rounded-xl p-2 text-sm bg-white font-semibold">
-              <option value="history">इतिहास (History)</option>
-              <option value="geography">भूगोल (Geography)</option>
-              <option value="polity">राजव्यवस्था (Polity)</option>
-              <option value="economics">अर्थशास्त्र (Economics)</option>
-              <option value="physics">भौतिक विज्ञान (Physics)</option>
-              <option value="chemistry">रसायन विज्ञान (Chemistry)</option>
-              <option value="biology">जीव विज्ञान (Biology)</option>
-              <option value="ca2026">करंट अफेयर्स 2026</option>
-              <option value="staticgk">स्टैटिक जीके</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold mb-1">सही विकल्प</label>
-            <select id="admQCorrect" class="w-full border rounded-xl p-2 text-sm bg-white font-semibold">
-              <option value="0">विकल्प A सही है</option>
-              <option value="1">विकल्प B सही है</option>
-              <option value="2">विकल्प C सही है</option>
-              <option value="3">विकल्प D सही है</option>
-            </select>
-          </div>
-        </div>
-        <textarea id="admQText" rows="2" placeholder="कठिन स्तर का प्रश्न लिखें..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <input id="admOpt0" type="text" placeholder="विकल्प A" class="border rounded-xl p-2 text-sm" />
-          <input id="admOpt1" type="text" placeholder="विकल्प B" class="border rounded-xl p-2 text-sm" />
-          <input id="admOpt2" type="text" placeholder="विकल्प C" class="border rounded-xl p-2 text-sm" />
-          <input id="admOpt3" type="text" placeholder="विकल्प D" class="border rounded-xl p-2 text-sm" />
-        </div>
-        <input id="admQExp" type="text" placeholder="विस्तृत व्याख्या लिखें..." class="w-full border rounded-xl p-2.5 text-sm" />
-        <button onclick="adminSaveQuestion()" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-          ✅ प्रश्न डेटाबेस में जोड़ें
-        </button>
-      </div>
-
-      <!-- Sub 3: Students & UTR Payments -->
-      <div id="admin-sub-students" class="hidden bg-slate-50 p-4 rounded-xl border">
-        <div class="flex items-center justify-between mb-3">
-          <h4 class="text-sm font-extrabold text-slate-800">पंजीकृत छात्र एवं ₹200 पेमेंट UTR विवरण</h4>
-          <button onclick="loadAdminUsers()" class="bg-blue-100 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-lg">🔄 रिफ्रेश</button>
-        </div>
-        <div id="adminStudentsList" class="space-y-2 max-h-72 overflow-y-auto text-xs">लोड हो रहा है...</div>
-      </div>
-    </section>
-
-    <!-- Login Gate Alert (Shown if not logged in) -->
-    <div id="loginNoticeBanner" class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="text-xs md:text-sm">
-        <p class="font-extrabold text-blue-950">👋 नमस्ते छात्र! सभी 100-100 मॉक टेस्ट, चैप्टर-वाइज PYQ और डेली करंट अफेयर्स खोलने के लिए लॉगिन करें:</p>
-        <p class="text-slate-600 mt-0.5">लॉगिन करते ही प्रत्येक परीक्षा के <b>5 सेट</b> और सभी विषयों के <b>चैप्टर-01</b> तुरंत मुफ्त खुल जाएंगे।</p>
-      </div>
-      <button onclick="openLoginModal()" class="bg-blue-950 hover:bg-blue-900 text-amber-300 font-extrabold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap shadow">
-        👤 अभी लॉगिन करें
+      <div id="dsssb-palette" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[330px] overflow-y-auto p-1"></div>
+      <button onclick="submitDsssbTest()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+        📊 टेस्ट सबमिट करें और स्कोर देखें
       </button>
     </div>
-
-    <!-- ==================== TAB 1: FULL MOCK TESTS (100 SETS EACH) ==================== -->
-    <section id="sec-mocktests" class="space-y-4">
-      <div class="bg-white rounded-2xl shadow-sm border p-4 md:p-5">
-        <h3 class="text-base md:text-lg font-extrabold text-blue-950 mb-3">1️⃣ परीक्षा वर्ग चुनें (Bihar • SSC • Railway)</h3>
-
-        <!-- 3 Main Exam Categories -->
-        <div class="grid grid-cols-3 gap-2 mb-4">
-          <button onclick="selectExamCategory('bihar')" id="catBtn-bihar" class="cat-tab bg-blue-950 text-amber-300 font-extrabold py-2.5 px-2 rounded-xl text-xs md:text-sm border-2 border-amber-400 shadow">🏛️ बिहार एग्जाम</button>
-          <button onclick="selectExamCategory('ssc')" id="catBtn-ssc" class="cat-tab bg-slate-100 text-slate-800 font-extrabold py-2.5 px-2 rounded-xl text-xs md:text-sm border">📘 SSC एग्जाम</button>
-          <button onclick="selectExamCategory('railway')" id="catBtn-railway" class="cat-tab bg-slate-100 text-slate-800 font-extrabold py-2.5 px-2 rounded-xl text-xs md:text-sm border">🚆 रेलवे एग्जाम</button>
-        </div>
-
-        <!-- Sub-Exam Selector Pills -->
-        <div id="subExamPillsBox" class="flex flex-wrap gap-2 pb-4 border-b"></div>
-
-        <!-- Selected Exam Details & Set Range -->
-        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h4 id="selectedExamHeading" class="text-base md:text-lg font-extrabold text-indigo-950">बिहार पुलिस सिपाही भर्ती</h4>
-            <p id="selectedExamDesc" class="text-xs text-slate-600 mt-0.5">100 प्रश्न • 120 मिनट • Set-01 से Set-05 FREE</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-600">सेट चुनें:</span>
-            <select id="setRangeSelector" onchange="renderMockSetCards()" class="border-2 border-blue-950 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-blue-50 text-blue-950">
-              <option value="1">Set 01 – 20 (Set 1–5 FREE)</option>
-              <option value="21">Set 21 – 40 (VIP Pass)</option>
-              <option value="41">Set 41 – 60 (VIP Pass)</option>
-              <option value="61">Set 61 – 80 (VIP Pass)</option>
-              <option value="81">Set 81 – 100 (VIP Pass)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Sets Cards Grid -->
-        <div id="mockSetCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: CHAPTER-WISE ALL 9 SUBJECTS PYQ ==================== -->
-    <section id="sec-chapterwise" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl shadow-sm border p-4 md:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-base md:text-lg font-extrabold text-blue-950">📖 विषय-वार एवं अध्याय-वार हार्ड लेवल PYQ (सभी 9 विषय)</h3>
-            <p class="text-xs text-slate-600">हर विषय का <b>अध्याय-01 बिल्कुल FREE</b> है • विस्तृत व्याख्या के साथ</p>
-          </div>
-          <span class="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-lg">Chapter-01 Free All Subjects</span>
-        </div>
-
-        <!-- 9 Subject Buttons -->
-        <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2 pb-4 border-b">
-          <button onclick="selectCwSubject('history')" id="subBtn-history" class="cw-tab bg-blue-950 text-amber-300 font-extrabold p-2 rounded-xl text-xs border-2 border-amber-400">🏛️ इतिहास</button>
-          <button onclick="selectCwSubject('geography')" id="subBtn-geography" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">🌍 भूगोल</button>
-          <button onclick="selectCwSubject('polity')" id="subBtn-polity" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">⚖️ पॉलिटी</button>
-          <button onclick="selectCwSubject('economics')" id="subBtn-economics" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">💰 इकोनॉमिक्स</button>
-          <button onclick="selectCwSubject('physics')" id="subBtn-physics" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">⚛️ फिजिक्स</button>
-          <button onclick="selectCwSubject('chemistry')" id="subBtn-chemistry" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">🧪 केमिस्ट्री</button>
-          <button onclick="selectCwSubject('biology')" id="subBtn-biology" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">🧬 बायोलॉजी</button>
-          <button onclick="selectCwSubject('ca2026')" id="subBtn-ca2026" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">📰 करंट 2026</button>
-          <button onclick="selectCwSubject('staticgk')" id="subBtn-staticgk" class="cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border">📚 स्टैटिक GK</button>
-        </div>
-
-        <h4 id="cwSubjectHeading" class="text-sm md:text-base font-extrabold text-indigo-950 mt-4 mb-3">🏛️ इतिहास — अध्याय-वार प्रैक्टिस सेट</h4>
-        <div id="cwChaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: AUTO-UPDATED DAILY CURRENT AFFAIRS 2026 ==================== -->
-    <section id="sec-dailyca" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl shadow-sm border p-4 md:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-4">
-          <div>
-            <h3 class="text-base md:text-lg font-extrabold text-blue-950">🔥 आज का डेली हार्ड Current Affairs & Static GK</h3>
-            <p id="todayDateLabel" class="text-xs text-emerald-700 font-extrabold mt-0.5"></p>
-          </div>
-          <span class="bg-red-100 text-red-700 text-xs font-extrabold px-3 py-1 rounded-full">● Auto-Updated Daily</span>
-        </div>
-
-        <!-- Built-in Auto Daily CA -->
-        <div id="autoDailyCaCards" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"></div>
-
-        <!-- Live Admin Posted CA -->
-        <h4 class="text-sm font-extrabold text-indigo-950 border-t pt-3 mb-2">📌 बित्तू सर द्वारा जोड़े गए विशेष करंट अफेयर्स:</h4>
-        <div id="adminCaPostsList" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: PDF NOTES & LIVE CLASSES ==================== -->
-    <section id="sec-noteslive" class="hidden space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl shadow-sm border p-4 md:p-5">
-          <h3 class="text-base font-extrabold text-blue-950 border-b pb-2.5 mb-3">📚 हाइलाइटेड PDF नोट्स</h3>
-          <div id="adminPdfList" class="space-y-3"></div>
-        </div>
-        <div class="bg-white rounded-2xl shadow-sm border p-4 md:p-5">
-          <h3 class="text-base font-extrabold text-blue-950 border-b pb-2.5 mb-3">🎥 लाइव एवं स्पेशल क्लास लिंक</h3>
-          <div id="adminLiveList" class="space-y-3"></div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FULL SCREEN CBT EXAM ARENA (TESTBOOK INTERFACE) ==================== -->
-  <div id="cbtFullArena" class="hidden fixed inset-0 bg-slate-100 z-50 overflow-y-auto">
-    <!-- Top Exam Header -->
-    <div class="bg-slate-950 text-white px-3 md:px-5 py-3 sticky top-0 z-20 shadow-lg flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h3 id="arenaTitle" class="text-sm md:text-base font-extrabold text-amber-300">CBT Mock Test</h3>
-        <p id="arenaSubInfo" class="text-[11px] text-slate-300">कुल प्रश्न: 100 • समय: 120 मिनट</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="bg-red-600 text-white px-3 py-1.5 rounded-xl font-extrabold text-xs md:text-sm tracking-wider">
-          ⏱️ <span id="arenaTimer">02:00:00</span>
-        </div>
-        <button onclick="finishAndSubmitTest()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-xl shadow">
-          ✅ Submit Test
-        </button>
-        <button onclick="quitTestArena()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl">✖</button>
-      </div>
-    </div>
-
-    <!-- Body Grid -->
-    <div class="max-w-6xl mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- Question Card -->
-      <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border p-4 md:p-6 flex flex-col justify-between min-h-[390px]">
-        <div>
-          <div class="flex items-center justify-between border-b pb-2.5 mb-4">
-            <span id="arenaQBadge" class="bg-blue-950 text-white text-xs font-extrabold px-3 py-1 rounded-lg">प्रश्न 1 / 100</span>
-            <span id="arenaQTopic" class="bg-amber-100 text-amber-950 text-xs font-extrabold px-2.5 py-1 rounded-lg">सामान्य अध्ययन</span>
-          </div>
-          <p id="arenaQText" class="text-sm md:text-base font-extrabold text-slate-900 whitespace-pre-line leading-relaxed mb-4"></p>
-          <div id="arenaOptionsBox" class="space-y-2.5"></div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-2">
-          <button onclick="moveQuestion(-1)" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold text-xs md:text-sm px-4 py-2 rounded-xl">⬅️ पिछला</button>
-          <button onclick="clearCurrentAnswer()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-3 py-2 rounded-xl">उत्तर हटाएं</button>
-          <button onclick="moveQuestion(1)" class="bg-blue-950 hover:bg-blue-900 text-white font-extrabold text-xs md:text-sm px-5 py-2 rounded-xl">Save & Next ➡️</button>
-        </div>
-      </div>
-
-      <!-- Question Palette -->
-      <div class="bg-white rounded-2xl shadow-md border p-4">
-        <div class="flex items-center justify-between mb-2">
-          <h4 class="text-xs font-extrabold text-slate-800">प्रश्न पैलेट (Question Palette)</h4>
-          <span id="arenaAttemptText" class="text-xs font-extrabold text-emerald-700">मार्क: 0</span>
-        </div>
-        <div class="flex gap-3 text-[10px] font-bold mb-3">
-          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-emerald-500 inline-block"></i> उत्तर दिया</span>
-          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-slate-200 inline-block"></i> शेष</span>
-        </div>
-        <div id="arenaPaletteBox" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[330px] overflow-y-auto scrollbar-thin p-1"></div>
-        <button onclick="finishAndSubmitTest()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-          📊 टेस्ट सबमिट करें और स्कोर देखें
-        </button>
-      </div>
-    </div>
   </div>
+</div>
 
-  <!-- ==================== SCORECARD & FULL EXPLANATION MODAL ==================== -->
-  <div id="resultScoreModal" class="hidden fixed inset-0 bg-black/80 z-50 overflow-y-auto p-3 md:p-6">
-    <div class="bg-white rounded-2xl max-w-4xl mx-auto p-5 md:p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 class="text-lg md:text-xl font-extrabold text-blue-950">📊 परीक्षा परिणाम एवं विस्तृत समाधान</h3>
-        <button onclick="document.getElementById('resultScoreModal').classList.add('hidden')" class="bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">✖ बंद करें</button>
-      </div>
-      <div id="scoreCardsSummary" class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-5 text-center"></div>
-      <h4 class="text-sm font-extrabold text-slate-800 mb-3">📘 सभी प्रश्नों के सही उत्तर एवं विस्तृत व्याख्या:</h4>
-      <div id="solutionsListBox" class="space-y-3 max-h-[430px] overflow-y-auto scrollbar-thin pr-1"></div>
+<!-- ==================== DSSSB SCORECARD MODAL ==================== -->
+<div id="dsssb-result-modal" class="hidden fixed inset-0 bg-black/80 z-[99996] overflow-y-auto p-3 md:p-6">
+  <div class="bg-white rounded-2xl max-w-4xl mx-auto p-5 md:p-6 shadow-2xl">
+    <div class="flex items-center justify-between border-b pb-3 mb-4">
+      <h3 class="text-lg md:text-xl font-extrabold text-blue-950">📊 DSSSB MTS परीक्षा परिणाम एवं समाधान</h3>
+      <button onclick="document.getElementById('dsssb-result-modal').classList.add('hidden')" class="bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">✖ बंद करें</button>
     </div>
+    <div id="dsssb-score-cards" class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-5 text-center"></div>
+    <div id="dsssb-solutions-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
   </div>
+</div>
 
-  <!-- ==================== LOGIN MODAL (GOOGLE + MOBILE OTP) ==================== -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-      <button onclick="closeLoginModal()" class="absolute top-3 right-3 text-slate-400 hover:text-black font-extrabold text-lg">✖</button>
-      <div class="text-center mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-blue-950 text-amber-400 font-extrabold flex items-center justify-center text-xl mx-auto">BS</div>
-        <h3 class="text-lg font-extrabold text-blue-950 mt-2">Bittu Sir Test Series लॉगिन</h3>
-        <p class="text-xs text-slate-500">सभी परीक्षाओं के मॉक टेस्ट, PYQ और करंट अफेयर्स खोलने के लिए लॉगिन करें</p>
-      </div>
+<!-- ==================== PAYTM QR UNLOCK MODAL (FOR TEST 03 TO 50) ==================== -->
+<div id="dsssb-qr-modal" class="hidden fixed inset-0 bg-black/80 z-[99998] flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-center">
+    <button onclick="closeDsssbQrModal()" class="absolute top-3 right-3 text-slate-500 hover:text-black font-extrabold text-lg">✖</button>
+    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">DSSSB MTS VIP PASS (1 YEAR)</span>
+    <h3 class="text-lg font-extrabold text-blue-950 mt-2">Mock Test 03 से 50 तक अनलॉक करें</h3>
+    <p class="text-xs text-slate-600 mt-1">Mock Test 01 और 02 मुफ्त हैं। आगे के सभी 48 टेस्ट खोलने के लिए नीचे Paytm QR कोड पर <b>₹200</b> का पेमेंट करें:</p>
 
-      <button onclick="signInGoogle()" class="w-full flex items-center justify-center gap-2 bg-white border-2 border-slate-300 hover:bg-slate-50 text-slate-900 font-extrabold py-2.5 rounded-xl text-sm shadow-sm mb-4">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google" />
-        Google (Gmail) से एक क्लिक में लॉगिन करें
+    <div class="my-3 bg-sky-50 border-2 border-sky-400 rounded-2xl p-3 inline-block">
+      <div class="text-lg font-extrabold text-blue-950 mb-1">Pay<span class="text-sky-500">tm</span></div>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi%3A%2F%2Fpay%3Fpa%3Dpaytmqr1w8ar28da6%40paytm%26pn%3DBittu%2520Sir%2520Paid%2520Group%26am%3D200%26cu%3DINR" alt="Paytm QR" class="mx-auto rounded-lg border bg-white p-1" />
+      <p class="text-[11px] font-extrabold text-slate-800 mt-2 select-all">UPI ID: paytmqr1w8ar28da6@paytm</p>
+      <p class="text-xs font-extrabold text-emerald-700 mt-0.5">शुल्क: ₹200 • वैधता: 1 वर्ष (365 दिन)</p>
+    </div>
+
+    <div class="text-left bg-slate-50 p-3 rounded-xl border space-y-2">
+      <label class="block text-xs font-extrabold text-slate-800">पेमेंट के बाद 12 अंकों का UTR / Ref No. डालें:</label>
+      <input id="dsssb-utr-input" type="text" maxlength="16" placeholder="जैसे: 436012345678" class="w-full border-2 border-blue-950 rounded-xl p-2 text-sm font-extrabold text-center tracking-wider" />
+      <button onclick="unlockDsssbTests()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+        ✅ ₹200 पेमेंट सत्यापित करें और Test 03–50 खोलें
       </button>
+    </div>
+  </div>
+</div>
 
-      <div class="relative flex py-2 items-center">
-        <div class="flex-grow border-t border-slate-200"></div>
-        <span class="flex-shrink mx-3 text-slate-400 text-xs">या मोबाइल नंबर OTP से</span>
-        <div class="flex-grow border-t border-slate-200"></div>
-      </div>
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      <div id="otpStep1" class="space-y-2 mt-2">
-        <div class="flex">
-          <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-700 text-sm font-bold">+91</span>
-          <input id="loginPhoneInput" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" class="w-full border border-slate-300 rounded-r-xl p-2.5 text-sm" />
+  const auth = getAuth();
+  const db = getFirestore();
+  const ADMIN_EMAIL = "bittusahuar@gmail.com";
+
+  let dsssbUser = null;
+  let dsssbPaid = false;
+
+  let dsssbQuestions = [];
+  let dsssbAnswers = {};
+  let dsssbCurIdx = 0;
+  let dsssbTimerObj = null;
+  let dsssbSecs = 7200;
+
+  // DSSSB MTS Syllabus Question Bank (GA, Reasoning, Maths, Hindi, English)
+  const DSSSB_MTS_BANK = [
+    { sec: "सामान्य जागरूकता (GA)", q: "दिल्ली सल्तनत के किस शासक ने 'बाजार नियंत्रण प्रणाली' तथा 'दाग और हुलिया' प्रथा की शुरुआत की थी?", opts: ["अलाउद्दीन खिलजी", "बलबन", "मुहम्मद बिन तुगलक", "इल्तुतमिश"], ans: 0, exp: "अलाउद्दीन खिलजी ने विशाल स्थायी सेना के रखरखाव हेतु सख्त बाजार नियंत्रण नीति तथा घोड़ों को दागने व सैनिकों का हुलिया लिखने की प्रथा शुरू की।" },
+    { sec: "सामान्य जागरूकता (GA)", q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) की नियुक्ति का प्रावधान है?", opts: ["अनुच्छेद 148", "अनुच्छेद 280", "अनुच्छेद 324", "अनुच्छेद 76"], ans: 0, exp: "अनुच्छेद 148 के अनुसार भारत का एक नियंत्रक एवं महालेखा परीक्षक होगा जिसकी नियुक्ति राष्ट्रपति द्वारा की जाती है।" },
+    { sec: "अंकगणित (Numerical Ability)", q: "यदि 15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए:", opts: ["20%", "25%", "30%", "15%"], ans: 1, exp: "लाभ % = [(15 - 12) / 12] × 100 = (3 / 12) × 100 = 25% लाभ।" },
+    { sec: "तर्कशक्ति (Reasoning)", q: "निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा: 3, 8, 18, 38, 78, ?", opts: ["156", "158", "148", "160"], ans: 1, exp: "प्रत्येक संख्या में ×2 + 2 का नियम है: 78 × 2 + 2 = 158।" },
+    { sec: "सामान्य हिंदी", q: "'जिसकी आशा न की गई हो' वाक्यांश के लिए एक सार्थक शब्द कौन-सा है?", opts: ["आशातीत", "अप्रत्याशित", "प्रत्याशित", "आशान्वित"], ans: 1, exp: "'जिसकी आशा न की गई हो' उसे 'अप्रत्याशित' कहते हैं, जबकि आशा से अधिक को 'आशातीत' कहा जाता है।" },
+    { sec: "English Language", q: "Select the most appropriate synonym of the word 'ABUNDANT':", opts: ["Scarce", "Plentiful", "Meagre", "Rare"], ans: 1, exp: "'Abundant' means existing in large quantities; hence 'Plentiful' is the correct synonym." },
+    { sec: "सामान्य विज्ञान (GA)", q: "मानव शरीर में रक्त का थक्का जमने (Blood Clotting) के लिए कौन-सा विटामिन तथा कौन-सा खनिज आवश्यक है?", opts: ["विटामिन K एवं कैल्शियम", "विटामिन C एवं आयरन", "विटामिन D एवं सोडियम", "विटामिन A एवं पोटैशियम"], ans: 0, exp: "रक्त का थक्का जमाने में विटामिन K (फिलोक्विनोन) तथा कैल्शियम आयन (Ca²⁺) की प्रमुख भूमिका होती है।" },
+    { sec: "करंट अफेयर्स 2026", q: "आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब किस देश की टीम ने जीता है?", opts: ["भारत", "ऑस्ट्रेलिया", "इंग्लैंड", "दक्षिण अफ्रीका"], ans: 0, exp: "भारत ने आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब जीतकर इतिहास रचा है।" }
+  ];
+
+  // Check Login & VIP Status
+  onAuthStateChanged(auth, async (user) => {
+    dsssbUser = user;
+    if (user) {
+      const isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL;
+      const snap = await getDoc(doc(db, "users", user.uid));
+      dsssbPaid = isAdmin || (snap.exists() && snap.data().isPaid === true);
+    } else {
+      dsssbPaid = false;
+    }
+
+    const badge = document.getElementById("dsssb-pass-badge");
+    const topBtn = document.getElementById("dsssb-unlock-top-btn");
+    if (dsssbPaid) {
+      badge.textContent = "✅ VIP ACTIVE (सभी 50 टेस्ट अनलॉक)";
+      topBtn.classList.add("hidden");
+    } else {
+      badge.textContent = "🟢 Mock Test 01 & 02 FREE";
+      topBtn.classList.remove("hidden");
+    }
+    renderDsssbFiftyTests();
+  });
+
+  // Render 50 DSSSB MTS Mock Tests (Test 1 & 2 FREE, Test 3 to 50 QR Locked)
+  window.renderDsssbFiftyTests = () => {
+    const start = parseInt(document.getElementById("dsssb-range-filter").value, 10);
+    const grid = document.getElementById("dsssb-tests-grid");
+    let html = "";
+
+    for (let t = start; t < start + 25; t++) {
+      const isFree = (t <= 2);
+      const unlocked = isFree || dsssbPaid;
+      const numStr = t < 10 ? "0" + t : t;
+
+      html += `
+        <div class="border-2 ${unlocked ? 'border-emerald-500 bg-emerald-50/30' : 'border-amber-300 bg-amber-50/30'} rounded-xl p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-blue-950">DSSSB MTS TEST - ${numStr}</span>
+              ${isFree
+                ? '<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE</span>'
+                : (unlocked
+                    ? '<span class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">🔓 VIP</span>'
+                    : '<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 LOCKED</span>')}
+            </div>
+            <p class="text-xs font-bold text-slate-800">DSSSB MTS फुल मॉक टेस्ट #${numStr}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">100 प्रश्न • 120 मिनट • -0.25 नेगेटिव</p>
+          </div>
+          <button onclick="startDsssbMock(${t})" class="mt-3 w-full ${unlocked ? 'bg-blue-950 hover:bg-blue-900 text-white' : 'bg-amber-400 hover:bg-amber-500 text-slate-950'} font-extrabold text-xs py-2 rounded-lg shadow-sm">
+            ${unlocked ? '▶️ टेस्ट शुरू करें' : '🔒 ₹200 QR से खोलें'}
+          </button>
         </div>
-        <div id="recaptcha-box"></div>
-        <button onclick="requestOtp()" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-extrabold py-2.5 rounded-xl text-sm">📲 OTP भेजें</button>
-      </div>
+      `;
+    }
+    grid.innerHTML = html;
+  };
 
-      <div id="otpStep2" class="hidden space-y-2 mt-2">
-        <input id="loginOtpCode" type="number" placeholder="6 अंकों का OTP डालें" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm text-center font-extrabold tracking-widest" />
-        <button onclick="confirmOtp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm">✅ सत्यापित करें</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ₹200 PAYTM QR 1-YEAR UNLOCK MODAL ==================== -->
-  <div id="qrUnlockModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-center">
-      <button onclick="closeQrModal()" class="absolute top-3 right-3 text-slate-500 hover:text-black font-extrabold text-lg">✖</button>
-      <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">1 YEAR VIP PASS (365 DAYS)</span>
-      <h3 class="text-lg font-extrabold text-blue-950 mt-2">सभी परीक्षाओं के सभी 100-100 सेट अनलॉक करें</h3>
-      <p class="text-xs text-slate-600 mt-1">नीचे Paytm QR कोड स्कैन करके <b>₹200</b> का पेमेंट करें—अगले <b>1 वर्ष (365 दिन)</b> तक सभी मॉक टेस्ट और सभी चैप्टर सेट खुल जाएंगे:</p>
-
-      <div class="my-3 bg-sky-50 border-2 border-sky-400 rounded-2xl p-3 inline-block">
-        <div class="text-lg font-extrabold text-blue-950 mb-1">Pay<span class="text-sky-500">tm</span></div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi%3A%2F%2Fpay%3Fpa%3Dpaytmqr1w8ar28da6%40paytm%26pn%3DBittu%2520Sir%2520Paid%2520Group%26am%3D200%26cu%3DINR" alt="Bittu Sir Paytm QR" class="mx-auto rounded-lg border bg-white p-1" />
-        <p class="text-[11px] font-extrabold text-slate-800 mt-2 select-all">UPI ID: paytmqr1w8ar28da6@paytm</p>
-        <p class="text-xs font-extrabold text-emerald-700 mt-0.5">शुल्क: ₹200 • पूर्ण वैधता: 1 साल</p>
-      </div>
-
-      <div class="text-left bg-slate-50 p-3 rounded-xl border space-y-2">
-        <label class="block text-xs font-extrabold text-slate-800">पेमेंट के बाद 12 अंकों का UTR / Ref No. डालें:</label>
-        <input id="qrUtrInput" type="text" maxlength="16" placeholder="जैसे: 436012345678" class="w-full border-2 border-blue-950 rounded-xl p-2 text-sm font-extrabold text-center tracking-wider" />
-        <button onclick="verifyUtrAndUnlock()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-          ✅ ₹200 पेमेंट सत्यापित करें और तुरंत खोलें
-        </button>
-      </div>
-      <p class="text-[11px] text-slate-500 mt-2">सहायता हेतु WhatsApp: <b>8579872838</b> • Telegram: <b>@Bittusir7</b></p>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="mt-10 text-center text-xs text-slate-500 px-4">
-    <p class="font-extrabold text-slate-700">© 2026 Bittu Sir Test Series & Paid Group • All Rights Reserved</p>
-    <p class="mt-1">हेल्पलाइन: <b>8579872838</b> | Telegram: <b>@Bittusir7</b></p>
-  </footer>
-
-  <!-- ==================== FIREBASE & COMPLETE APPLICATION ENGINE ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
-      RecaptchaVerifier, signInWithPhoneNumber
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc,
-      query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBPjSbxsrjHswSVNdlpHVUoRntzQspUtTc",
-      authDomain: "bittu-sir.firebaseapp.com",
-      projectId: "bittu-sir",
-      storageBucket: "bittu-sir.firebasestorage.app",
-      messagingSenderId: "745676700858",
-      appId: "1:745676700858:web:ca66eddccbec4c64ced683",
-      measurementId: "G-QYDZV02L9L"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // STRICT ADMIN EMAIL LOCK
-    const ADMIN_EMAIL = "bittusahuar@gmail.com";
-
-    let currentUser = null;
-    let isAdminUser = false;
-    let hasVipYearPass = false;
-    let otpConfirmObj = null;
-
-    let selectedCategory = "bihar";
-    let selectedExamIndex = 0;
-    let selectedSubjectKey = "history";
-
-    // Active CBT Test State
-    let activeQuestions = [];
-    let selectedAnswers = {};
-    let currentQuestionPos = 0;
-    let timerRef = null;
-    let remainingSecs = 7200;
-
-    // 1. Complete Exam Catalog (100 Sets Each)
-    const EXAM_DATA = {
-      bihar: [
-        { name: "बिहार पुलिस सिपाही", qCount: 100, mins: 120, neg: 0, info: "100 प्रश्न • 2 घंटे • Set-01 से Set-05 FREE" },
-        { name: "बिहार दरोगा (SI)", qCount: 100, mins: 120, neg: 0.2, info: "100 प्रश्न • 2 घंटे • कथन-कारण हार्ड लेवल PYQ" },
-        { name: "बिहार SSC इंटर लेवल", qCount: 150, mins: 135, neg: 0.25, info: "150 प्रश्न • 2 घंटा 15 मिनट • GS, विज्ञान, गणित व रीजनिंग" },
-        { name: "बिहार CGL (सचिवालय सहायक)", qCount: 150, mins: 135, neg: 0.25, info: "150 प्रश्न • 2 घंटा 15 मिनट • उच्च स्तरीय मॉक टेस्ट" }
-      ],
-      ssc: [
-        { name: "SSC CGL (Tier-1)", qCount: 100, mins: 60, neg: 0.5, info: "100 प्रश्न • 60 मिनट • TCS लेटेस्ट पैटर्न PYQ" },
-        { name: "SSC CHSL (10+2)", qCount: 100, mins: 60, neg: 0.5, info: "100 प्रश्न • 60 मिनट • सभी शिफ्ट आधारित सेट" },
-        { name: "SSC MTS / Havaldar", qCount: 100, mins: 90, neg: 0.25, info: "100 प्रश्न • 90 मिनट • हार्ड GK एवं करंट अफेयर्स" },
-        { name: "SSC CPO Sub-Inspector", qCount: 100, mins: 120, neg: 0.25, info: "100 प्रश्न • 120 मिनट • पूर्ण सिलेबस मॉक टेस्ट" },
-        { name: "SSC GD / DEBS", qCount: 100, mins: 60, neg: 0.25, info: "100 प्रश्न • 60 मिनट • परीक्षा विशेष सेट" }
-      ],
-      railway: [
-        { name: "RRB NTPC (Graduate)", qCount: 100, mins: 90, neg: 0.33, info: "100 प्रश्न • 90 मिनट • GA (40), Maths (30), Reasoning (30)" },
-        { name: "RRB NTPC (Undergraduate 10+2)", qCount: 100, mins: 90, neg: 0.33, info: "100 प्रश्न • 90 मिनट • 10+2 स्तरीय हार्ड CBT सेट" },
-        { name: "RRB ALP (Loco Pilot)", qCount: 100, mins: 90, neg: 0.33, info: "100 प्रश्न • 90 मिनट • सामान्य विज्ञान विशेष सेट" },
-        { name: "Railway Group-D", qCount: 100, mins: 90, neg: 0.33, info: "100 प्रश्न • 90 मिनट • NCERT विज्ञान एवं गणित विशेष" }
-      ]
-    };
-
-    // 2. Chapter-Wise 9 Subjects + Hard PYQ Bank
-    const SUBJECT_CHAPTERS = {
-      history: {
-        title: "🏛️ इतिहास (History) — प्राचीन, मध्यकालीन एवं आधुनिक भारत",
-        chapters: [
-          "अध्याय 01: सिंधु घाटी सभ्यता एवं वैदिक काल (FREE)",
-          "अध्याय 02: बौद्ध एवं जैन धर्म (छठी शताब्दी ई.पू.)",
-          "अध्याय 03: मौर्य एवं गुप्त साम्राज्य प्रशासन",
-          "अध्याय 04: दिल्ली सल्तनत एवं मुगल साम्राज्य",
-          "अध्याय 05: 1857 की क्रांति एवं जनजातीय विद्रोह",
-          "अध्याय 06: भारतीय राष्ट्रीय आंदोलन एवं गांधी युग"
-        ],
-        questions: [
-          { sub: "इतिहास (BPSC / UPPSC PYQ)", q: "हड़प्पा सभ्यता के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. लोथल से युगल शवाधान और गोदीबाड़ा के प्रमाण मिले हैं।\n2. कालीबंगा से जूते हुए खेत के साक्ष्य तथा अलंकृत ईंटों का प्रयोग प्राप्त हुआ है।\n3. धौलावीरा नगर तीन भागों में विभाजित एकमात्र हड़प्पाई स्थल था।\nउपर्युक्त में से कौन-से कथन सही हैं?", opts: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3 सभी"], ans: 3, exp: "तीनों कथन सत्य हैं। गुजरात स्थित लोथल भोगवा नदी के तट पर प्रमुख बंदरगाह था जहाँ से गोदीबाड़ा और युगल समाधियाँ मिली हैं। कालीबंगा से जूते हुए खेत तथा धौलावीरा से तीन भागों में विभाजित नगर योजना मिली है।" },
-          { sub: "इतिहास (Daroga / SSC PYQ)", q: "1936 में लखनऊ में स्थापित अखिल भारतीय किसान सभा के प्रथम अध्यक्ष स्वामी सहजानंद सरस्वती चुने गए थे, इसके प्रथम महासचिव कौन थे?", opts: ["प्रो. एन. जी. रंगा", "कार्यानंद शर्मा", "राहुल सांकृत्यायन", "यदुनंदन शर्मा"], ans: 0, exp: "अप्रैल 1936 में लखनऊ में स्थापित अखिल भारतीय किसान सभा के अध्यक्ष स्वामी सहजानंद सरस्वती तथा महासचिव प्रो. एन. जी. रंगा थे।" },
-          { sub: "इतिहास (Bihar Police PYQ)", q: "बिहार में 'नोनिया विद्रोह' (1770–1800) मुख्य रूप से किस उत्पाद के व्यापार पर ब्रिटिश एकाधिकार के विरुद्ध हुआ था?", opts: ["नील और अफीम", "शोरा उत्पादन", "रेशम व सूती वस्त्र", "चाय और जूट"], ans: 1, exp: "बिहार का सारण, तिरहुत और पूर्णिया क्षेत्र बारूद निर्माण में प्रयुक्त होने वाले शोरा उत्पादन का प्रमुख केंद्र था, जहाँ नोनिया जाति ने कंपनी के विरुद्ध विद्रोह किया।" }
-        ]
-      },
-      geography: {
-        title: "🌍 भूगोल (Geography) — भारत एवं विश्व का भूगोल",
-        chapters: [
-          "अध्याय 01: भारत का भौतिक स्वरूप एवं पर्वत श्रृंखलाएं (FREE)",
-          "अध्याय 02: भारत का अपवाह तंत्र एवं प्रमुख नदियाँ",
-          "अध्याय 03: भारतीय मानसून, जलवायु एवं मृदा प्रकार",
-          "अध्याय 04: भारत के खनिज संसाधन, उद्योग एवं परिवहन",
-          "अध्याय 05: विश्व भूगोल, महासागरीय धाराएं एवं वायुमंडल"
-        ],
-        questions: [
-          { sub: "भूगोल (UPPSC / BPSC PYQ)", q: "हिमालय की पर्वत श्रेणियों का दक्षिण से उत्तर की ओर सही अनुक्रम क्या है?", opts: ["शिवालिक → लघु हिमालय → महान हिमालय → काराकोरम", "महान हिमालय → लघु हिमालय → शिवालिक → काराकोरम", "लघु हिमालय → शिवालिक → काराकोरम → महान हिमालय", "काराकोरम → महान हिमालय → लघु हिमालय → शिवालिक"], ans: 0, exp: "दक्षिण से उत्तर की ओर हिमालय की श्रेणियों का क्रम: सबसे पहले बाह्य हिमालय (शिवालिक), फिर लघु हिमालय, उसके बाद महान हिमालय और सबसे उत्तर में काराकोरम श्रेणी स्थित है।" },
-          { sub: "भूगोल (Daroga / SSC PYQ)", q: "प्रायद्वीपीय भारत की निम्नलिखित में से कौन-सी नदियाँ भ्रंश घाटी से होकर प्रवाहित होती हैं तथा ऐश्चुअरी का निर्माण करती हैं?", opts: ["नर्मदा, ताप्ती और दामोदर", "गोदावरी, कृष्णा और कावेरी", "महानदी, ब्राह्मणी और वैतरणी", "सोन, चंबल और बेतवा"], ans: 0, exp: "नर्मदा तथा ताप्ती पश्चिम की ओर भ्रंश घाटी में बहती हुई अरब सागर में डेल्टा के स्थान पर ज्वारनदमुख (ऐश्चुअरी) बनाती हैं।" }
-        ]
-      },
-      polity: {
-        title: "⚖️ भारतीय राजव्यवस्था (Polity) — संविधान एवं शासन प्रणाली",
-        chapters: [
-          "अध्याय 01: संविधान सभा, प्रस्तावना एवं मौलिक अधिकार (FREE)",
-          "अध्याय 02: नीति निदेशक तत्व एवं मूल कर्तव्य",
-          "अध्याय 03: संघीय कार्यपालिका — राष्ट्रपति, उपराष्ट्रपति व मंत्रिपरिषद",
-          "अध्याय 04: भारतीय संसद, लोकसभा, राज्यसभा एवं संसदीय समितियाँ",
-          "अध्याय 05: सर्वोच्च न्यायालय, उच्च न्यायालय एवं संवैधानिक आयोग"
-        ],
-        questions: [
-          { sub: "पॉलिटी (BPSC / UPSC PYQ)", q: "भारतीय संविधान के अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय द्वारा जारी किए जाने वाले रिटों के संदर्भ में 'अधिकार पृच्छा' का शाब्दिक अर्थ क्या है?", opts: ["हम आदेश देते हैं", "आपका प्राधिकार या वारंट क्या है", "सशरीर प्रस्तुत किया जाए", "पूर्णतः सूचित कीजिए"], ans: 1, exp: "'अधिकार पृच्छा' का अर्थ है—'आपका प्राधिकार क्या है?'। इसके माध्यम से न्यायालय किसी सार्वजनिक पद पर आसीन व्यक्ति के पद धारण करने की वैधता की जांच करता है।" },
-          { sub: "पॉलिटी (Daroga / SSC PYQ)", q: "किस संविधान संशोधन अधिनियम द्वारा संपत्ति के अधिकार को मौलिक अधिकारों की सूची से हटाकर अनुच्छेद 300-क के तहत विधिक अधिकार बना दिया गया?", opts: ["42वां संशोधन अधिनियम, 1976", "44वां संशोधन अधिनियम, 1978", "52वां संशोधन अधिनियम, 1985", "86वां संशोधन अधिनियम, 2002"], ans: 1, exp: "44वें संविधान संशोधन अधिनियम, 1978 द्वारा संपत्ति के अधिकार को मौलिक अधिकार से हटाकर भाग-12 के अनुच्छेद 300-क में एक विधिक अधिकार बना दिया गया।" }
-        ]
-      },
-      economics: {
-        title: "💰 अर्थशास्त्र (Economics) — भारतीय अर्थव्यवस्था एवं बजट 2026",
-        chapters: [
-          "अध्याय 01: राष्ट्रीय आय, जीडीपी एवं पंचवर्षीय योजनाएं (FREE)",
-          "अध्याय 02: भारतीय रिजर्व बैंक, मौद्रिक नीति एवं बैंकिंग सुधार",
-          "अध्याय 03: मुद्रास्फीति, राजकोषीय नीति एवं केंद्रीय बजट 2026",
-          "अध्याय 04: गरीबी, बेरोजगारी एवं प्रमुख सरकारी योजनाएं"
-        ],
-        questions: [
-          { sub: "अर्थशास्त्र (SSC CGL / BPSC PYQ)", q: "भारत में राष्ट्रीय आय की गणना सर्वप्रथम वैज्ञानिक आधार पर किस अर्थशास्त्री द्वारा की गई थी?", opts: ["दादाभाई नौरोजी", "प्रो. वी. के. आर. वी. राव", "पी. सी. महालनोबिस", "डॉ. मनमोहन सिंह"], ans: 1, exp: "भारत में प्रथम वैज्ञानिक विधि से राष्ट्रीय आय की गणना 1931-32 में प्रो. वी. के. आर. वी. राव द्वारा की गई थी।" },
-          { sub: "अर्थशास्त्र (Railway / UPPSC PYQ)", q: "जब भारतीय रिजर्व बैंक 'नकद आरक्षित अनुपात' में वृद्धि करता है, तो अर्थव्यवस्था पर इसका क्या प्रत्यक्ष प्रभाव पड़ता है?", opts: ["वाणिज्यिक बैंकों की साख सृजन क्षमता कम हो जाती है", "बाजार में तरलता तेजी से बढ़ जाती है", "ऋण की ब्याज दरें अत्यंत सस्ती हो जाती हैं", "मुद्रास्फीति में तीव्र वृद्धि होती है"], ans: 0, exp: "नकद आरक्षित अनुपात बढ़ने पर वाणिज्यिक बैंकों को अपनी जमा का अधिक हिस्सा RBI के पास नकद रखना पड़ता है, जिससे साख सृजन क्षमता कम हो जाती है।" }
-        ]
-      },
-      physics: {
-        title: "⚛️ भौतिक विज्ञान (Physics) — यांत्रिकी, प्रकाश, विद्युत एवं ध्वनि",
-        chapters: [
-          "अध्याय 01: मात्रक, विमा, गति के नियम एवं गुरुत्वाकर्षण (FREE)",
-          "अध्याय 02: प्रकाशिकी — परावर्तन, अपवर्तन, लेंस एवं मानव नेत्र",
-          "अध्याय 03: विद्युत धारा, प्रतिरोध, चुंबकत्व एवं ट्रांसफार्मर",
-          "अध्याय 04: ऊष्मागतिकी, तरंग गति एवं नाभिकीय भौतिकी"
-        ],
-        questions: [
-          { sub: "भौतिक विज्ञान (RRB ALP PYQ)", q: "यदि पृथ्वी की त्रिज्या को 1 प्रतिशत कम कर दिया जाए, जबकि उसका द्रव्यमान नियत रहे, तो पृथ्वी की सतह पर गुरुत्वीय त्वरण के मान में क्या परिवर्तन होगा?", opts: ["2 प्रतिशत बढ़ जाएगा", "2 प्रतिशत घट जाएगा", "1 प्रतिशत बढ़ जाएगा", "अपरिवर्तित रहेगा"], ans: 0, exp: "गुरुत्वीय त्वरण का सूत्र g = GM / R² होता है। द्रव्यमान नियत रहने पर त्रिज्या 1% घटने से g का मान लगभग 2% बढ़ जाएगा।" }
-        ]
-      },
-      chemistry: {
-        title: "🧪 रसायन विज्ञान (Chemistry) — परमाणु संरचना, तत्व एवं यौगिक",
-        chapters: [
-          "अध्याय 01: परमाणु संरचना, समस्थानिक एवं आधुनिक आवर्त सारणी (FREE)",
-          "अध्याय 02: रासायनिक बंधन, अम्ल, क्षार एवं लवण",
-          "अध्याय 03: धातु, अधातु, अयस्क एवं प्रमुख मिश्रधातुएं",
-          "अध्याय 04: कार्बनिक रसायन, बहुलक एवं दैनिक जीवन में रसायन"
-        ],
-        questions: [
-          { sub: "रसायन विज्ञान (RRB NTPC PYQ)", q: "आधुनिक आवर्त सारणी में किसी आवर्त में बाएं से दाएं जाने पर तत्वों के गुणधर्मों में होने वाले परिवर्तन के संबंध में कौन-सा कथन सही है?", opts: ["परमाणु त्रिज्या घटती है तथा विद्युत ऋणात्मकता बढ़ती है", "परमाणु त्रिज्या बढ़ती है तथा धात्विक गुण बढ़ता है", "संयोजी इलेक्ट्रॉनों की संख्या अपरिवर्तित रहती है", "आयनन ऊर्जा का मान लगातार कम होता जाता है"], ans: 0, exp: "आवर्त में बाएं से दाएं जाने पर प्रभावी नाभिकीय आवेश बढ़ने से परमाणु त्रिज्या घटती है और विद्युत ऋणात्मकता बढ़ती है।" }
-        ]
-      },
-      biology: {
-        title: "🧬 जीव विज्ञान (Biology) — कोशिका, मानव शरीर एवं आनुवंशिकी",
-        chapters: [
-          "अध्याय 01: कोशिका संरचना, कोशिका विभाजन एवं ऊतक (FREE)",
-          "अध्याय 02: मानव पाचन, श्वसन एवं रक्त परिसंचरण तंत्र",
-          "अध्याय 03: तंत्रिका तंत्र, अंतःस्रावी ग्रंथियाँ एवं हार्मोन",
-          "अध्याय 04: मानव रोग, विटामिन, पोषण एवं आनुवंशिकी"
-        ],
-        questions: [
-          { sub: "जीव विज्ञान (BPSC / Daroga PYQ)", q: "अर्धसूत्री विभाजन की किस उप-अवस्था में समजात गुणसूत्रों के मध्य 'जीन विनिमय' की क्रिया संपन्न होती है?", opts: ["लेप्टोटीन", "जाइगोटीन", "पैकीटीन", "डिप्लोटीन"], ans: 2, exp: "अर्धसूत्री विभाजन प्रथम की प्रोफेज-I के अंतर्गत आने वाली 'पैकीटीन' अवस्था में समजात गुणसूत्रों के बीच जीन विनिमय होता है।" }
-        ]
-      },
-      ca2026: {
-        title: "📰 करंट अफेयर्स 2026 — राष्ट्रीय, अंतर्राष्ट्रीय एवं बिहार विशेष",
-        chapters: [
-          "अध्याय 01: प्रमुख राष्ट्रीय नियुक्तियाँ, योजनाएं एवं बजट 2026 (FREE)",
-          "अध्याय 02: अंतर्राष्ट्रीय शिखर सम्मेलन, सूचकांक एवं युद्धाभ्यास 2026",
-          "अध्याय 03: खेल जगत 2026 — विश्व कप, ग्रैंड स्लैम एवं पदक विजेता",
-          "अध्याय 04: पुरस्कार, सम्मान, विज्ञान एवं रक्षा प्रौद्योगिकी 2026"
-        ],
-        questions: [
-          { sub: "करंट अफेयर्स 2026", q: "आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब किस देश की क्रिकेट टीम ने जीता है?", opts: ["भारत", "ऑस्ट्रेलिया", "दक्षिण अफ्रीका", "इंग्लैंड"], ans: 0, exp: "भारत ने आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब जीतकर इतिहास रचा है।" },
-          { sub: "करंट अफेयर्स 2026", q: "केंद्र सरकार द्वारा कर्मचारी भविष्य निधि संगठन के अंतर्गत अनिवार्य वेतन सीमा ₹15,000 से बढ़ाकर कितनी प्रस्तावित की गई है?", opts: ["₹20,000 प्रति माह", "₹25,000 प्रति माह", "₹30,000 प्रति माह", "₹21,000 प्रति माह"], ans: 1, exp: "कर्मचारी भविष्य निधि की वेतन सीमा ₹15,000 से बढ़ाकर ₹25,000 प्रति माह करने का प्रस्ताव है।" }
-        ]
-      },
-      staticgk: {
-        title: "📚 स्टैटिक जीके (Static GK) — कला, संस्कृति, संगठन एवं विविध",
-        chapters: [
-          "अध्याय 01: भारत के शास्त्रीय नृत्य, लोक नृत्य एवं प्रमुख वाद्ययंत्र (FREE)",
-          "अध्याय 02: राष्ट्रीय उद्यान, बाघ अभयारण्य एवं रामसर आर्द्रभूमि",
-          "अध्याय 03: प्रमुख अंतर्राष्ट्रीय संगठन, मुख्यालय एवं स्थापना वर्ष",
-          "अध्याय 04: भारत के प्रमुख मंदिर, यूनेस्को विरासत स्थल एवं पुरस्कार"
-        ],
-        questions: [
-          { sub: "स्टैटिक जीके (SSC / Railway PYQ)", q: "निम्नलिखित में से कौन-सा शास्त्रीय नृत्य वैष्णव संत श्रीमंत शंकरदेव द्वारा 15वीं शताब्दी में असम के मठों में प्रारंभ किया गया था?", opts: ["सत्त्रिया", "मोहिनीअट्टम", "कुचिपुड़ी", "मणिपुरी"], ans: 0, exp: "सत्त्रिया नृत्य असम का शास्त्रीय नृत्य है जिसे श्रीमंत शंकरदेव ने 15वीं शताब्दी में असम के वैष्णव मठों में विकसित किया था।" }
-        ]
-      }
-    };
-
-    // ==================== AUTHENTICATION & ADMIN STATE ====================
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const loginBtn = document.getElementById("headerLoginBtn");
-      const userBox = document.getElementById("headerUserBox");
-      const adminBtn = document.getElementById("headerAdminBtn");
-      const passTag = document.getElementById("headerPassTag");
-      const loginBanner = document.getElementById("loginNoticeBanner");
-
-      if (user) {
-        loginBtn.classList.add("hidden");
-        userBox.classList.remove("hidden");
-        loginBanner.classList.add("hidden");
-        document.getElementById("headerUserName").textContent = user.displayName || user.phoneNumber || user.email;
-
-        const em = (user.email || "").toLowerCase();
-        isAdminUser = (em === ADMIN_EMAIL);
-
-        // Sync User Profile
-        const uRef = doc(db, "users", user.uid);
-        const snap = await getDoc(uRef);
-        let validVip = isAdminUser;
-        let expiryLabel = "";
-
-        if (!snap.exists()) {
-          await setDoc(uRef, {
-            uid: user.uid,
-            name: user.displayName || "Student",
-            email: user.email || "",
-            phone: user.phoneNumber || "",
-            isPaid: isAdminUser,
-            joinedAt: serverTimestamp()
-          });
-        } else if (!isAdminUser) {
-          const data = snap.data();
-          if (data.isPaid === true) {
-            if (data.passExpiresAt) {
-              const exp = data.passExpiresAt.toMillis ? data.passExpiresAt.toMillis() : data.passExpiresAt;
-              if (Date.now() < exp) {
-                validVip = true;
-                expiryLabel = new Date(exp).toLocaleDateString("hi-IN");
-              }
-            } else {
-              validVip = true;
-              expiryLabel = "1 साल सक्रिय";
-            }
-          }
-        }
-
-        hasVipYearPass = validVip;
-
-        if (isAdminUser) {
-          adminBtn.classList.remove("hidden");
-          passTag.textContent = "ADMIN";
-          passTag.className = "bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded";
-          document.getElementById("passStatusText").textContent = "👑 एडमिन मोड सक्रिय (bittusahuar@gmail.com) — सभी 100 सेट खुले हैं";
-          document.getElementById("heroBuyPassBtn").classList.add("hidden");
-        } else {
-          adminBtn.classList.add("hidden");
-          document.getElementById("adminControlBox").classList.add("hidden");
-          if (hasVipYearPass) {
-            passTag.textContent = "VIP 1-YR";
-            passTag.className = "bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded";
-            document.getElementById("passStatusText").textContent = `✅ 1-Year VIP Pass Active (${expiryLabel} तक सभी 100 सेट अनलॉक)`;
-            document.getElementById("heroBuyPassBtn").classList.add("hidden");
-          } else {
-            passTag.textContent = "FREE";
-            passTag.className = "bg-slate-700 text-amber-300 text-[10px] font-extrabold px-1.5 py-0.5 rounded";
-            document.getElementById("passStatusText").textContent = "प्रत्येक परीक्षा के 5 सेट एवं सभी विषयों का अध्याय-01 बिल्कुल FREE";
-            document.getElementById("heroBuyPassBtn").classList.remove("hidden");
-          }
-        }
-      } else {
-        isAdminUser = false;
-        hasVipYearPass = false;
-        loginBtn.classList.remove("hidden");
-        userBox.classList.add("hidden");
-        adminBtn.classList.add("hidden");
-        loginBanner.classList.remove("hidden");
-        document.getElementById("adminControlBox").classList.add("hidden");
-      }
-
-      selectExamCategory(selectedCategory);
-      selectCwSubject(selectedSubjectKey);
-      renderAutoDailyCa();
-      loadLivePostsFromDb();
-    });
-
-    // Google Login
-    window.signInGoogle = async () => {
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-        closeLoginModal();
-      } catch (e) {
-        alert("Google लॉगिन त्रुटि: " + e.message);
-      }
-    };
-
-    // Mobile OTP Login
-    window.requestOtp = async () => {
-      const ph = document.getElementById("loginPhoneInput").value.trim();
-      if (ph.length !== 10) return alert("कृपया 10 अंकों का सही मोबाइल नंबर डालें।");
-      try {
-        if (!window.recaptchaVerifier) {
-          window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-box", { size: "invisible" });
-        }
-        otpConfirmObj = await signInWithPhoneNumber(auth, "+91" + ph, window.recaptchaVerifier);
-        document.getElementById("otpStep1").classList.add("hidden");
-        document.getElementById("otpStep2").classList.remove("hidden");
-        alert("OTP भेज दिया गया है!");
-      } catch (e) {
-        alert("कृपया Google (Gmail) से लॉगिन करें।");
-      }
-    };
-
-    window.confirmOtp = async () => {
-      const code = document.getElementById("loginOtpCode").value.trim();
-      if (!code || !otpConfirmObj) return alert("6 अंकों का OTP डालें।");
-      try {
-        await otpConfirmObj.confirm(code);
-        closeLoginModal();
-      } catch (e) {
-        alert("गलत OTP!");
-      }
-    };
-
-    window.handleLogout = async () => {
-      await signOut(auth);
-      alert("आप लॉगआउट हो गए हैं।");
-    };
-
-    // ==================== MOCK TESTS RENDERING (100 SETS EACH) ====================
-    window.selectExamCategory = (cat) => {
-      selectedCategory = cat;
-      selectedExamIndex = 0;
-      document.querySelectorAll(".cat-tab").forEach(b => {
-        b.className = "cat-tab bg-slate-100 text-slate-800 font-extrabold py-2.5 px-2 rounded-xl text-xs md:text-sm border";
-      });
-      document.getElementById("catBtn-" + cat).className = "cat-tab bg-blue-950 text-amber-300 font-extrabold py-2.5 px-2 rounded-xl text-xs md:text-sm border-2 border-amber-400 shadow";
-      renderSubExamPills();
-    };
-
-    function renderSubExamPills() {
-      const exams = EXAM_DATA[selectedCategory];
-      document.getElementById("subExamPillsBox").innerHTML = exams.map((ex, i) => `
-        <button onclick="pickSubExam(${i})" class="${i === selectedExamIndex ? 'bg-indigo-900 text-white border-amber-400' : 'bg-blue-50 text-blue-950 border-blue-200 hover:bg-blue-100'} border-2 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
-          ${ex.name} (${ex.qCount} Q)
-        </button>
-      `).join("");
-
-      const cur = exams[selectedExamIndex];
-      document.getElementById("selectedExamHeading").textContent = `${cur.name} — 100 फुल मॉक टेस्ट`;
-      document.getElementById("selectedExamDesc").textContent = cur.info;
-      renderMockSetCards();
+  window.startDsssbMock = (testNum) => {
+    if (testNum > 2 && !dsssbPaid) {
+      openDsssbQrModal();
+      return;
     }
 
-    window.pickSubExam = (i) => {
-      selectedExamIndex = i;
-      renderSubExamPills();
-    };
-
-    window.renderMockSetCards = () => {
-      const start = parseInt(document.getElementById("setRangeSelector").value, 10);
-      const cur = EXAM_DATA[selectedCategory][selectedExamIndex];
-      const grid = document.getElementById("mockSetCardsGrid");
-      let html = "";
-
-      for (let s = start; s < start + 20; s++) {
-        const isFree = (s <= 5);
-        const unlocked = isFree || hasVipYearPass;
-        html += `
-          <div class="border-2 ${unlocked ? 'border-emerald-500 bg-emerald-50/30' : 'border-amber-300 bg-amber-50/30'} rounded-xl p-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-extrabold text-blue-950">SET - ${s < 10 ? '0' + s : s}</span>
-                ${isFree
-                  ? '<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE</span>'
-                  : (unlocked
-                      ? '<span class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">🔓 VIP</span>'
-                      : '<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 LOCKED</span>')}
-              </div>
-              <p class="text-xs font-bold text-slate-800">${cur.name}</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">${cur.qCount} प्रश्न • ${cur.mins} मिनट • Hard CBT</p>
-            </div>
-            <button onclick="startMockTest(${s})" class="mt-3 w-full ${unlocked ? 'bg-blue-950 hover:bg-blue-900 text-white' : 'bg-amber-400 hover:bg-amber-500 text-slate-950'} font-extrabold text-xs py-2 rounded-lg shadow-sm">
-              ${unlocked ? '▶️ टेस्ट शुरू करें' : '🔒 ₹200 QR से 1 साल खोलें'}
-            </button>
-          </div>
-        `;
-      }
-      grid.innerHTML = html;
-    };
-
-    // ==================== CHAPTER-WISE 9 SUBJECTS RENDERING ====================
-    window.selectCwSubject = (subKey) => {
-      selectedSubjectKey = subKey;
-      document.querySelectorAll(".cw-tab").forEach(b => {
-        b.className = "cw-tab bg-slate-100 text-slate-800 font-extrabold p-2 rounded-xl text-xs border";
-      });
-      document.getElementById("subBtn-" + subKey).className = "cw-tab bg-blue-950 text-amber-300 font-extrabold p-2 rounded-xl text-xs border-2 border-amber-400";
-
-      const data = SUBJECT_CHAPTERS[subKey];
-      document.getElementById("cwSubjectHeading").textContent = data.title;
-      document.getElementById("cwChaptersGrid").innerHTML = data.chapters.map((ch, idx) => {
-        const isFree = (idx === 0);
-        const unlocked = isFree || hasVipYearPass;
-        return `
-          <div class="border-2 ${unlocked ? 'border-emerald-500 bg-emerald-50/30' : 'border-amber-300 bg-amber-50/30'} rounded-xl p-3.5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-extrabold text-indigo-950">CHAPTER 0${idx + 1}</span>
-                ${isFree
-                  ? '<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE</span>'
-                  : (unlocked
-                      ? '<span class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">🔓 VIP</span>'
-                      : '<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 LOCKED</span>')}
-              </div>
-              <p class="text-xs md:text-sm font-bold text-slate-900 leading-snug">${ch}</p>
-              <p class="text-[11px] text-slate-500 mt-1">हार्ड लेवल PYQ • पूर्ण व्याख्या सहित</p>
-            </div>
-            <button onclick="startChapterTest(${idx}, '${ch.replace(/'/g, "")}')" class="mt-3 w-full ${unlocked ? 'bg-indigo-900 hover:bg-indigo-950 text-white' : 'bg-amber-400 hover:bg-amber-500 text-slate-950'} font-extrabold text-xs py-2 rounded-lg shadow-sm">
-              ${unlocked ? '▶️ चैप्टर टेस्ट खोलें' : '🔒 ₹200 QR से अनलॉक करें'}
-            </button>
-          </div>
-        `;
-      }).join("");
-    };
-
-    // ==================== FULL CBT TEST ARENA ENGINE ====================
-    function getAllSeedQuestions() {
-      let pool = [];
-      Object.values(SUBJECT_CHAPTERS).forEach(s => { pool = pool.concat(s.questions); });
-      return pool;
-    }
-
-    window.startMockTest = (setNum) => {
-      if (setNum > 5 && !hasVipYearPass) {
-        openQrModal();
-        return;
-      }
-      const cur = EXAM_DATA[selectedCategory][selectedExamIndex];
-      const pool = getAllSeedQuestions();
-      activeQuestions = [];
-      for (let i = 0; i < cur.qCount; i++) {
-        const item = pool[(i + setNum) % pool.length];
-        activeQuestions.push({
-          num: i + 1,
-          sub: item.sub,
-          q: `[Set-${setNum < 10 ? '0'+setNum : setNum}] ${item.q}`,
-          opts: item.opts,
-          ans: item.ans,
-          exp: item.exp
-        });
-      }
-      launchArena(`${cur.name} — Practice Set ${setNum < 10 ? '0'+setNum : setNum}`, cur.mins * 60, cur.neg);
-    };
-
-    window.startChapterTest = (chapIdx, chapTitle) => {
-      if (chapIdx > 0 && !hasVipYearPass) {
-        openQrModal();
-        return;
-      }
-      const qList = SUBJECT_CHAPTERS[selectedSubjectKey].questions;
-      activeQuestions = qList.map((item, idx) => ({
-        num: idx + 1,
-        sub: item.sub,
-        q: item.q,
+    dsssbQuestions = [];
+    for (let i = 0; i < 100; i++) {
+      const item = DSSSB_MTS_BANK[(i + testNum) % DSSSB_MTS_BANK.length];
+      dsssbQuestions.push({
+        num: i + 1,
+        sec: item.sec,
+        q: `[DSSSB MTS Test-${testNum < 10 ? '0'+testNum : testNum}] ${item.q}`,
         opts: item.opts,
         ans: item.ans,
         exp: item.exp
-      }));
-      launchArena(chapTitle, 30 * 60, 0.25);
-    };
-
-    let currentNegativeMark = 0;
-    function launchArena(title, totalSecs, negMark) {
-      selectedAnswers = {};
-      currentQuestionPos = 0;
-      remainingSecs = totalSecs;
-      currentNegativeMark = negMark;
-
-      document.getElementById("arenaTitle").textContent = title;
-      document.getElementById("arenaSubInfo").textContent = `कुल प्रश्न: ${activeQuestions.length} • नेगेटिव मार्किंग: -${negMark}`;
-      document.getElementById("cbtFullArena").classList.remove("hidden");
-
-      renderArenaQuestion();
-      renderArenaPalette();
-
-      if (timerRef) clearInterval(timerRef);
-      timerRef = setInterval(() => {
-        remainingSecs--;
-        if (remainingSecs <= 0) {
-          clearInterval(timerRef);
-          alert("समय समाप्त! आपका टेस्ट सबमिट हो रहा है।");
-          finishAndSubmitTest();
-          return;
-        }
-        const h = String(Math.floor(remainingSecs / 3600)).padStart(2, "0");
-        const m = String(Math.floor((remainingSecs % 3600) / 60)).padStart(2, "0");
-        const s = String(remainingSecs % 60).padStart(2, "0");
-        document.getElementById("arenaTimer").textContent = `${h}:${m}:${s}`;
-      }, 1000);
+      });
     }
 
-    function renderArenaQuestion() {
-      const qObj = activeQuestions[currentQuestionPos];
-      document.getElementById("arenaQBadge").textContent = `प्रश्न ${qObj.num} / ${activeQuestions.length}`;
-      document.getElementById("arenaQTopic").textContent = qObj.sub;
-      document.getElementById("arenaQText").textContent = qObj.q;
+    dsssbAnswers = {};
+    dsssbCurIdx = 0;
+    dsssbSecs = 120 * 60;
 
-      const chosen = selectedAnswers[currentQuestionPos];
-      document.getElementById("arenaOptionsBox").innerHTML = qObj.opts.map((opt, idx) => `
-        <button onclick="pickOption(${idx})" class="w-full text-left border-2 ${chosen === idx ? 'border-blue-950 bg-blue-100 font-extrabold text-blue-950' : 'border-slate-200 hover:bg-slate-50 font-semibold text-slate-800'} rounded-xl p-3 text-xs md:text-sm transition">
-          ${String.fromCharCode(65 + idx)}. ${opt}
+    document.getElementById("dsssb-cbt-title").textContent = `DSSSB MTS Full Mock Test - ${testNum < 10 ? '0'+testNum : testNum}`;
+    document.getElementById("dsssb-cbt-screen").classList.remove("hidden");
+
+    renderDsssbQuestion();
+    renderDsssbPalette();
+
+    if (dsssbTimerObj) clearInterval(dsssbTimerObj);
+    dsssbTimerObj = setInterval(() => {
+      dsssbSecs--;
+      if (dsssbSecs <= 0) {
+        clearInterval(dsssbTimerObj);
+        alert("समय समाप्त! आपका DSSSB MTS टेस्ट सबमिट हो रहा है।");
+        submitDsssbTest();
+        return;
+      }
+      const h = String(Math.floor(dsssbSecs / 3600)).padStart(2, "0");
+      const m = String(Math.floor((dsssbSecs % 3600) / 60)).padStart(2, "0");
+      const s = String(dsssbSecs % 60).padStart(2, "0");
+      document.getElementById("dsssb-timer").textContent = `${h}:${m}:${s}`;
+    }, 1000);
+  };
+
+  function renderDsssbQuestion() {
+    const q = dsssbQuestions[dsssbCurIdx];
+    document.getElementById("dsssb-q-num").textContent = `प्रश्न ${q.num} / 100`;
+    document.getElementById("dsssb-q-section").textContent = q.sec;
+    document.getElementById("dsssb-q-text").textContent = q.q;
+
+    const chosen = dsssbAnswers[dsssbCurIdx];
+    document.getElementById("dsssb-options-box").innerHTML = q.opts.map((opt, idx) => `
+      <button onclick="pickDsssbOpt(${idx})" class="w-full text-left border-2 ${chosen === idx ? 'border-blue-950 bg-blue-100 font-extrabold text-blue-950' : 'border-slate-200 hover:bg-slate-50 font-semibold text-slate-800'} rounded-xl p-3 text-xs md:text-sm transition">
+        ${String.fromCharCode(65 + idx)}. ${opt}
+      </button>
+    `).join("");
+
+    document.getElementById("dsssb-marked-count").textContent = `मार्क: ${Object.keys(dsssbAnswers).length} / 100`;
+  }
+
+  function renderDsssbPalette() {
+    document.getElementById("dsssb-palette").innerHTML = dsssbQuestions.map((q, idx) => {
+      const done = (dsssbAnswers[idx] !== undefined);
+      const cur = (idx === dsssbCurIdx);
+      return `
+        <button onclick="jumpDsssbQ(${idx})" class="h-8 rounded-lg text-[11px] font-extrabold ${cur ? 'ring-2 ring-blue-950 ' : ''}${done ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-800'}">
+          ${q.num}
         </button>
-      `).join("");
-
-      document.getElementById("arenaAttemptText").textContent = `मार्क: ${Object.keys(selectedAnswers).length} / ${activeQuestions.length}`;
-    }
-
-    function renderArenaPalette() {
-      document.getElementById("arenaPaletteBox").innerHTML = activeQuestions.map((q, idx) => {
-        const done = (selectedAnswers[idx] !== undefined);
-        const cur = (idx === currentQuestionPos);
-        return `
-          <button onclick="jumpQuestion(${idx})" class="h-8 rounded-lg text-[11px] font-extrabold ${cur ? 'ring-2 ring-blue-950 ' : ''}${done ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-800'}">
-            ${q.num}
-          </button>
-        `;
-      }).join("");
-    }
-
-    window.pickOption = (i) => { selectedAnswers[currentQuestionPos] = i; renderArenaQuestion(); renderArenaPalette(); };
-    window.clearCurrentAnswer = () => { delete selectedAnswers[currentQuestionPos]; renderArenaQuestion(); renderArenaPalette(); };
-    window.moveQuestion = (step) => {
-      const next = currentQuestionPos + step;
-      if (next >= 0 && next < activeQuestions.length) {
-        currentQuestionPos = next;
-        renderArenaQuestion();
-        renderArenaPalette();
-      }
-    };
-    window.jumpQuestion = (i) => { currentQuestionPos = i; renderArenaQuestion(); renderArenaPalette(); };
-
-    window.quitTestArena = () => {
-      if (!confirm("क्या आप बिना सबमिट किए टेस्ट बंद करना चाहते हैं?")) return;
-      clearInterval(timerRef);
-      document.getElementById("cbtFullArena").classList.add("hidden");
-    };
-
-    window.finishAndSubmitTest = () => {
-      clearInterval(timerRef);
-      document.getElementById("cbtFullArena").classList.add("hidden");
-
-      let right = 0, wrong = 0, skipped = 0;
-      activeQuestions.forEach((q, idx) => {
-        const ans = selectedAnswers[idx];
-        if (ans === undefined) skipped++;
-        else if (ans === q.ans) right++;
-        else wrong++;
-      });
-
-      const finalScore = Math.max(0, right - (wrong * currentNegativeMark)).toFixed(2);
-      const acc = (right + wrong > 0) ? Math.round((right / (right + wrong)) * 100) : 0;
-
-      document.getElementById("scoreCardsSummary").innerHTML = `
-        <div class="bg-blue-950 text-amber-300 p-3 rounded-xl"><p class="text-[11px]">कुल स्कोर</p><p class="text-xl font-extrabold">${finalScore} / ${activeQuestions.length}</p></div>
-        <div class="bg-emerald-100 text-emerald-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सही</p><p class="text-xl font-extrabold">${right}</p></div>
-        <div class="bg-red-100 text-red-950 p-3 rounded-xl"><p class="text-[11px] font-bold">गलत</p><p class="text-xl font-extrabold">${wrong}</p></div>
-        <div class="bg-slate-100 text-slate-800 p-3 rounded-xl"><p class="text-[11px] font-bold">छोड़े गए</p><p class="text-xl font-extrabold">${skipped}</p></div>
-        <div class="bg-amber-100 text-amber-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सटीकता</p><p class="text-xl font-extrabold">${acc}%</p></div>
       `;
+    }).join("");
+  }
 
-      document.getElementById("solutionsListBox").innerHTML = activeQuestions.slice(0, 40).map((q, idx) => {
-        const uAns = selectedAnswers[idx];
-        const tag = uAns === undefined ? "⚪ छोड़ा गया" : (uAns === q.ans ? "✅ सही" : "❌ गलत");
-        return `
-          <div class="border rounded-xl p-3 bg-slate-50 text-xs">
-            <div class="flex justify-between font-extrabold mb-1">
-              <span>प्रश्न ${q.num} (${q.sub})</span>
-              <span>${tag}</span>
-            </div>
-            <p class="font-bold text-slate-900 mb-1">${q.q}</p>
-            <p class="text-emerald-800 font-extrabold">सही उत्तर: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</p>
-            <p class="text-slate-600 mt-1"><b>व्याख्या:</b> ${q.exp}</p>
-          </div>
-        `;
-      }).join("");
+  window.pickDsssbOpt = (i) => { dsssbAnswers[dsssbCurIdx] = i; renderDsssbQuestion(); renderDsssbPalette(); };
+  window.clearDsssbAns = () => { delete dsssbAnswers[dsssbCurIdx]; renderDsssbQuestion(); renderDsssbPalette(); };
+  window.stepDsssbQ = (dir) => {
+    const nxt = dsssbCurIdx + dir;
+    if (nxt >= 0 && nxt < 100) {
+      dsssbCurIdx = nxt;
+      renderDsssbQuestion();
+      renderDsssbPalette();
+    }
+  };
+  window.jumpDsssbQ = (i) => { dsssbCurIdx = i; renderDsssbQuestion(); renderDsssbPalette(); };
 
-      document.getElementById("resultScoreModal").classList.remove("hidden");
-    };
+  window.closeDsssbTest = () => {
+    if (!confirm("क्या आप बिना सबमिट किए टेस्ट बंद करना चाहते हैं?")) return;
+    clearInterval(dsssbTimerObj);
+    document.getElementById("dsssb-cbt-screen").classList.add("hidden");
+  };
 
-    // ==================== AUTO DAILY CURRENT AFFAIRS 2026 ====================
-    function renderAutoDailyCa() {
-      const now = new Date();
-      document.getElementById("todayDateLabel").textContent = "📅 " + now.toLocaleDateString("hi-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  window.submitDsssbTest = () => {
+    clearInterval(dsssbTimerObj);
+    document.getElementById("dsssb-cbt-screen").classList.add("hidden");
 
-      const items = [
-        { tag: "खेल जगत 2026", text: "भारत ने आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब अपने नाम कर ऐतिहासिक जीत दर्ज की है।" },
-        { tag: "अर्थव्यवस्था एवं श्रम", text: "कर्मचारी भविष्य निधि संगठन (EPFO) के तहत अनिवार्य वेतन सीमा को ₹15,000 से बढ़ाकर ₹25,000 प्रति माह प्रस्तावित किया गया है।" },
-        { tag: "बिहार विशेष 2026", text: "बिहार की प्रमुख आधारभूत संरचना परियोजनाओं, गंगा नदी पर नए महासेतु और राज्य की नई औद्योगिक नीतियों से जुड़े तथ्य आगामी परीक्षाओं के लिए महत्वपूर्ण हैं।" },
-        { tag: "विज्ञान एवं अंतरिक्ष", text: "ISRO के आगामी गगनयान मिशन परीक्षण और स्वदेशी रक्षा प्रणालियों से जुड़े प्रश्न सभी CBT परीक्षाओं में पूछे जा रहे हैं।" }
-      ];
+    let right = 0, wrong = 0, skip = 0;
+    dsssbQuestions.forEach((q, idx) => {
+      const a = dsssbAnswers[idx];
+      if (a === undefined) skip++;
+      else if (a === q.ans) right++;
+      else wrong++;
+    });
 
-      document.getElementById("autoDailyCaCards").innerHTML = items.map(it => `
-        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3">
-          <span class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">${it.tag}</span>
-          <p class="text-xs md:text-sm text-slate-800 font-semibold mt-1.5 leading-relaxed">${it.text}</p>
+    const net = Math.max(0, right - (wrong * 0.25)).toFixed(2);
+    const acc = (right + wrong > 0) ? Math.round((right / (right + wrong)) * 100) : 0;
+
+    document.getElementById("dsssb-score-cards").innerHTML = `
+      <div class="bg-blue-950 text-amber-300 p-3 rounded-xl"><p class="text-[11px]">कुल स्कोर</p><p class="text-xl font-extrabold">${net} / 100</p></div>
+      <div class="bg-emerald-100 text-emerald-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सही</p><p class="text-xl font-extrabold">${right}</p></div>
+      <div class="bg-red-100 text-red-950 p-3 rounded-xl"><p class="text-[11px] font-bold">गलत (-0.25)</p><p class="text-xl font-extrabold">${wrong}</p></div>
+      <div class="bg-slate-100 text-slate-800 p-3 rounded-xl"><p class="text-[11px] font-bold">छोड़े गए</p><p class="text-xl font-extrabold">${skip}</p></div>
+      <div class="bg-amber-100 text-amber-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सटीकता</p><p class="text-xl font-extrabold">${acc}%</p></div>
+    `;
+
+    document.getElementById("dsssb-solutions-list").innerHTML = dsssbQuestions.slice(0, 30).map((q, idx) => {
+      const u = dsssbAnswers[idx];
+      const st = u === undefined ? "⚪ छोड़ा गया" : (u === q.ans ? "✅ सही" : "❌ गलत");
+      return `
+        <div class="border rounded-xl p-3 bg-slate-50 text-xs">
+          <div class="flex justify-between font-extrabold mb-1"><span>प्रश्न ${q.num} (${q.sec})</span><span>${st}</span></div>
+          <p class="font-bold text-slate-900 mb-1">${q.q}</p>
+          <p class="text-emerald-800 font-extrabold">सही उत्तर: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</p>
+          <p class="text-slate-600 mt-1"><b>व्याख्या:</b> ${q.exp}</p>
         </div>
-      `).join("");
+      `;
+    }).join("");
+
+    document.getElementById("dsssb-result-modal").classList.remove("hidden");
+  };
+
+  window.openDsssbQrModal = () => document.getElementById("dsssb-qr-modal").classList.remove("hidden");
+  window.closeDsssbQrModal = () => document.getElementById("dsssb-qr-modal").classList.add("hidden");
+
+  window.unlockDsssbTests = async () => {
+    const utr = document.getElementById("dsssb-utr-input").value.trim();
+    if (utr.length < 10) return alert("कृपया Paytm पेमेंट के बाद प्राप्त 12 अंकों का सही UTR नंबर डालें।");
+    if (!dsssbUser) {
+      closeDsssbQrModal();
+      if (typeof window.openLoginModal === "function") window.openLoginModal();
+      return alert("कृपया पहले लॉगिन करें।");
     }
 
-    // ==================== ADMIN FUNCTIONS (FIRESTORE) ====================
-    window.adminPublishPost = async () => {
-      if (!isAdminUser) return alert("केवल एडमिन (bittusahuar@gmail.com) ही पोस्ट कर सकते हैं।");
-      const category = document.getElementById("admCategory").value;
-      const access = document.getElementById("admAccess").value;
-      const title = document.getElementById("admTitle").value.trim();
-      const desc = document.getElementById("admDesc").value.trim();
-      const link = document.getElementById("admLink").value.trim();
-
-      if (!title) return alert("कृपया शीर्षक जरूर लिखें।");
-      await addDoc(collection(db, "posts"), { category, access, title, desc, link, createdAt: serverTimestamp() });
-      document.getElementById("admTitle").value = "";
-      document.getElementById("admDesc").value = "";
-      document.getElementById("admLink").value = "";
-      alert("✅ सफलतापूर्वक लाइव हो गया!");
-      loadLivePostsFromDb();
-    };
-
-    window.deleteAdminPost = async (id) => {
-      if (!isAdminUser) return;
-      if (!confirm("क्या इस पोस्ट को हटाना है?")) return;
-      await deleteDoc(doc(db, "posts", id));
-      loadLivePostsFromDb();
-    };
-
-    async function loadLivePostsFromDb() {
-      const snap = await getDocs(query(collection(db, "posts"), orderBy("createdAt", "desc")));
-      let caHtml = "", pdfHtml = "", liveHtml = "";
-
-      snap.forEach(docSnap => {
-        const d = docSnap.data();
-        const locked = (d.access === "paid" && !hasVipYearPass);
-        const badge = d.access === "paid"
-          ? `<span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 VIP PASS</span>`
-          : `<span class="bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE</span>`;
-        const del = isAdminUser ? `<button onclick="deleteAdminPost('${docSnap.id}')" class="text-xs text-red-600 font-bold">🗑️ हटाएं</button>` : "";
-
-        let btn = "";
-        if (d.link) {
-          btn = locked
-            ? `<button onclick="openQrModal()" class="mt-2.5 bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg">🔒 ₹200 QR से खोलें</button>`
-            : `<a href="${d.link}" target="_blank" class="inline-block mt-2.5 bg-blue-950 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg">📥 खोलें / देखें</a>`;
-        }
-
-        const card = `
-          <div class="border rounded-xl p-3.5 bg-slate-50">
-            <div class="flex justify-between items-center mb-1">${badge}${del}</div>
-            <h5 class="font-extrabold text-sm text-slate-900">${d.title}</h5>
-            <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${locked ? "यह सामग्री केवल ₹200 VIP Pass छात्रों के लिए है।" : (d.desc || "")}</p>
-            ${btn}
-          </div>
-        `;
-
-        if (d.category === "ca") caHtml += card;
-        else if (d.category === "pdf") pdfHtml += card;
-        else if (d.category === "live") liveHtml += card;
+    const oneYearExp = Date.now() + (365 * 24 * 60 * 60 * 1000);
+    try {
+      await updateDoc(doc(db, "users", dsssbUser.uid), {
+        isPaid: true,
+        paymentUtr: utr,
+        paidAmount: 200,
+        passExpiresAt: oneYearExp,
+        paidAt: serverTimestamp()
+      });
+      await addDoc(collection(db, "payments"), {
+        uid: dsssbUser.uid,
+        name: dsssbUser.displayName || "Student",
+        email: dsssbUser.email || dsssbUser.phoneNumber || "",
+        exam: "DSSSB MTS 50 Tests",
+        utr: utr,
+        amount: 200,
+        createdAt: serverTimestamp()
       });
 
-      document.getElementById("adminCaPostsList").innerHTML = caHtml || `<p class="text-xs text-slate-500">अभी कोई अतिरिक्त पोस्ट नहीं है।</p>`;
-      document.getElementById("adminPdfList").innerHTML = pdfHtml || `<p class="text-xs text-slate-500">अभी कोई PDF अपलोड नहीं है।</p>`;
-      document.getElementById("adminLiveList").innerHTML = liveHtml || `<p class="text-xs text-slate-500">अभी कोई लाइव क्लास लिंक नहीं है।</p>`;
+      dsssbPaid = true;
+      document.getElementById("dsssb-pass-badge").textContent = "✅ VIP ACTIVE (सभी 50 टेस्ट अनलॉक)";
+      document.getElementById("dsssb-unlock-top-btn").classList.add("hidden");
+      renderDsssbFiftyTests();
+      closeDsssbQrModal();
+      alert("🎉 बधाई हो! ₹200 पेमेंट सत्यापित हो गया है। अब DSSSB MTS के सभी 50 मॉक टेस्ट खुल गए हैं!");
+    } catch (e) {
+      alert("त्रुटि: " + e.message);
     }
-
-    window.adminSaveQuestion = async () => {
-      if (!isAdminUser) return;
-      const subKey = document.getElementById("admQSubject").value;
-      const q = document.getElementById("admQText").value.trim();
-      const opts = [
-        document.getElementById("admOpt0").value.trim(),
-        document.getElementById("admOpt1").value.trim(),
-        document.getElementById("admOpt2").value.trim(),
-        document.getElementById("admOpt3").value.trim()
-      ];
-      const ans = parseInt(document.getElementById("admQCorrect").value, 10);
-      const exp = document.getElementById("admQExp").value.trim();
-
-      if (!q || opts.some(o => !o)) return alert("कृपया प्रश्न और चारों विकल्प भरें।");
-      SUBJECT_CHAPTERS[subKey].questions.unshift({ sub: subKey.toUpperCase(), q, opts, ans, exp });
-      alert("✅ नया प्रश्न जुड़ गया है!");
-    };
-
-    window.loadAdminUsers = async () => {
-      if (!isAdminUser) return;
-      const snap = await getDocs(collection(db, "users"));
-      let html = "";
-      snap.forEach(s => {
-        const u = s.data();
-        const btn = u.isPaid
-          ? `<button onclick="toggleStudentVip('${u.uid}', false)" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">✅ VIP (हटाएं)</button>`
-          : `<button onclick="toggleStudentVip('${u.uid}', true)" class="bg-slate-300 text-slate-900 px-2.5 py-1 rounded font-bold">FREE (VIP दें)</button>`;
-        html += `
-          <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border">
-            <div>
-              <p class="font-extrabold text-slate-900">${u.name || "Student"}</p>
-              <p class="text-slate-500">${u.email || u.phone} ${u.paymentUtr ? '• UTR: ' + u.paymentUtr : ''}</p>
-            </div>
-            ${btn}
-          </div>
-        `;
-      });
-      document.getElementById("adminStudentsList").innerHTML = html || "<p>कोई छात्र नहीं मिला।</p>";
-    };
-
-    window.toggleStudentVip = async (uid, status) => {
-      if (!isAdminUser) return;
-      const exp = status ? Date.now() + (365 * 24 * 60 * 60 * 1000) : null;
-      await updateDoc(doc(db, "users", uid), { isPaid: status, passExpiresAt: exp });
-      loadAdminUsers();
-    };
-
-    // ==================== ₹200 QR UNLOCK (365 DAYS VALIDITY) ====================
-    window.verifyUtrAndUnlock = async () => {
-      const utr = document.getElementById("qrUtrInput").value.trim();
-      if (utr.length < 10) return alert("कृपया Paytm पेमेंट के बाद प्राप्त 12 अंकों का सही UTR नंबर डालें।");
-      if (!currentUser) {
-        closeQrModal();
-        openLoginModal();
-        return alert("कृपया पहले लॉगिन करें।");
-      }
-
-      const oneYearExpiry = Date.now() + (365 * 24 * 60 * 60 * 1000);
-      try {
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          isPaid: true,
-          paymentUtr: utr,
-          paidAmount: 200,
-          passExpiresAt: oneYearExpiry,
-          paidAt: serverTimestamp()
-        });
-        await addDoc(collection(db, "payments"), {
-          uid: currentUser.uid,
-          name: currentUser.displayName || "Student",
-          email: currentUser.email || currentUser.phoneNumber || "",
-          utr: utr,
-          amount: 200,
-          createdAt: serverTimestamp()
-        });
-
-        hasVipYearPass = true;
-        document.getElementById("headerPassTag").textContent = "VIP 1-YR";
-        document.getElementById("headerPassTag").className = "bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded";
-        document.getElementById("passStatusText").textContent = `✅ 1-Year VIP Pass Active (${new Date(oneYearExpiry).toLocaleDateString("hi-IN")} तक सभी 100 सेट अनलॉक)`;
-        document.getElementById("heroBuyPassBtn").classList.add("hidden");
-
-        renderMockSetCards();
-        selectCwSubject(selectedSubjectKey);
-        closeQrModal();
-        alert("🎉 बधाई हो! ₹200 पेमेंट सत्यापित हो गया है। अब अगले 1 साल (365 दिन) तक सभी परीक्षाओं के सभी सेट आपके लिए खुल गए हैं!");
-      } catch (e) {
-        alert("त्रुटि: " + e.message);
-      }
-    };
-  </script>
-
-  <!-- ==================== UI TAB & BILINGUAL SWITCHER ==================== -->
-  <script>
-    function openMainTab(tabName) {
-      ["mocktests", "chapterwise", "dailyca", "noteslive"].forEach(t => {
-        document.getElementById("sec-" + t).classList.add("hidden");
-        document.getElementById("nav-" + t).classList.remove("nav-active");
-      });
-      document.getElementById("sec-" + tabName).classList.remove("hidden");
-      document.getElementById("nav-" + tabName).classList.add("nav-active");
-    }
-
-    function openLoginModal() { document.getElementById("loginModal").classList.remove("hidden"); }
-    function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
-    function openQrModal() { document.getElementById("qrUnlockModal").classList.remove("hidden"); }
-    function closeQrModal() { document.getElementById("qrUnlockModal").classList.add("hidden"); }
-    function toggleAdminBox() { document.getElementById("adminControlBox").classList.toggle("hidden"); }
-
-    function switchAdminSub(sub) {
-      ["post", "customq", "students"].forEach(s => {
-        document.getElementById("admin-sub-" + s).classList.add("hidden");
-      });
-      document.getElementById("admin-sub-" + sub).classList.remove("hidden");
-      if (sub === "students" && window.loadAdminUsers) window.loadAdminUsers();
-    }
-
-    function switchLanguage(lang) {
-      const hiBtn = document.getElementById("btn-lang-hi");
-      const enBtn = document.getElementById("btn-lang-en");
-      if (lang === "en") {
-        enBtn.className = "bg-amber-400 text-slate-950 px-2 py-1 rounded-md";
-        hiBtn.className = "text-slate-200 px-2 py-1 rounded-md";
-        document.getElementById("heroHeading").textContent = "Guaranteed Success — 100+ Full CBT Mock Tests, Chapter-Wise PYQ & Live Classes";
-        document.getElementById("heroBuyPassBtn").textContent = "🔓 Unlock 1-Year Pass @ ₹200";
-      } else {
-        hiBtn.className = "bg-amber-400 text-slate-950 px-2 py-1 rounded-md";
-        enBtn.className = "text-slate-200 px-2 py-1 rounded-md";
-        document.getElementById("heroHeading").textContent = "सफलता की गारंटी — 100+ फुल CBT मॉक टेस्ट, चैप्टर-वाइज PYQ और लाइव क्लास";
-        document.getElementById("heroBuyPassBtn").textContent = "🔓 ₹200 में 1 साल पास लें";
-      }
-    }
-  </script>
-</body>
-</html>
+  };
+</script>
+<!-- =============================================================================================== -->
