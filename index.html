@@ -1,380 +1,1818 @@
-<!-- ==================== DSSSB MTS ONLY (50 MOCK TESTS: 2 FREE + 48 QR LOCKED) ==================== -->
-<section id="dsssb-mts-exclusive-portal" class="max-w-6xl mx-auto px-3 md:px-4 mt-6 mb-14">
-  <div class="bg-white rounded-2xl shadow-xl border-2 border-blue-950 p-4 md:p-6">
-    <!-- Top Banner -->
-    <div class="bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white rounded-2xl p-4 md:p-5 border-2 border-amber-400 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div>
-        <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full">DSSSB MTS SPECIAL TEST SERIES 2026</span>
-        <h2 class="text-lg md:text-2xl font-extrabold mt-1.5">🎯 DSSSB Multi-Tasking Staff (MTS) — 50 फुल मॉक टेस्ट</h2>
-        <p class="text-xs md:text-sm text-blue-200 mt-1">सिलेबस: सामान्य जागरूकता, रीजनिंग, अंकगणित, हिंदी एवं अंग्रेज़ी (100 प्रश्न • 120 मिनट • -0.25 नेगेटिव मार्किंग)</p>
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिट्टू सर पैड ग्रुप — DSSSB MTS 50 Full Mock Test Series</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Devanagari + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- QRCode.js CDN for Scannable Paytm UPI QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            tbNavy: '#0f172a',
+            tbSlate: '#1e293b',
+            tbCyan: '#0ad0f4',
+            tbBlue: '#0284c7',
+            tbBg: '#f4f7fb',
+            paytmDark: '#002970',
+            paytmLight: '#00baf2',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+
+    /* CBT Palette Buttons */
+    .palette-btn {
+      width: 38px;
+      height: 36px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .status-not-visited { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .status-not-answered { background: #dc2626; color: #fff; border-radius: 6px 6px 14px 14px; }
+    .status-answered { background: #16a34a; color: #fff; border-radius: 14px 14px 6px 6px; }
+    .status-marked { background: #7c3aed; color: #fff; border-radius: 9999px; }
+    .status-answered-marked { background: #7c3aed; color: #fff; border-radius: 9999px; }
+    .status-answered-marked::after {
+      content: ''; position: absolute; bottom: -2px; right: -2px;
+      width: 11px; height: 11px; background: #22c55e;
+      border: 2px solid #fff; border-radius: 9999px;
+    }
+    .palette-current { box-shadow: 0 0 0 2.5px #0284c7, 0 0 0 4px #bae6fd; transform: scale(1.06); z-index: 2; }
+
+    .fade-in { animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* QR Box Center */
+    #paytm-qr-canvas img, #paytm-qr-canvas canvas { margin: 0 auto; border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP HELPLINE STRIP ==================== -->
+  <div id="top-strip" class="bg-slate-950 text-slate-200 text-xs py-1.5 px-3 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="text-cyan-400 font-bold"><i class="fa-solid fa-graduation-cap mr-1"></i>बिट्टू सर पैड ग्रुप</span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline text-slate-300">DSSSB MTS 50 Full Mock Test Series (200 Qs • 200 Marks)</span>
       </div>
-      <div class="flex flex-col items-start md:items-end gap-1.5">
-        <span id="dsssb-pass-badge" class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-lg">🟢 Mock Test 01 & 02 FREE</span>
-        <button id="dsssb-unlock-top-btn" onclick="openDsssbQrModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow">
-          🔓 ₹200 में सभी 50 टेस्ट खोलें
+      <div class="flex items-center gap-3">
+        <a id="top-tg-link" href="https://t.me/bittusir7" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200 font-semibold flex items-center gap-1">
+          <i class="fa-brands fa-telegram"></i> <span id="top-tg-text">@bittusir7</span>
+        </a>
+        <a id="top-wa-link" href="https://wa.me/918579872838" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp"></i> <span id="top-wa-text">8579872838</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN NAVBAR (TESTBOOK STYLE) ==================== -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-tbNavy text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 cursor-pointer group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+          <i class="fa-solid fa-award text-white text-xl"></i>
+        </div>
+        <div class="leading-tight truncate">
+          <div class="text-sm sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
+            बिट्टू सर पैड ग्रुप
+            <span class="hidden md:inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">DSSSB MTS 50 Sets</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-medium truncate">Bittu Sir Paid Group • Official CBT Portal</div>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAdminModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-user-shield"></i> <span class="hidden sm:inline">Admin Panel</span>
+        </button>
+
+        <!-- Auth / Profile Area -->
+        <div id="navbar-auth-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN APP ROOT ==================== -->
+  <main id="app-root" class="flex-1 w-full"></main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="main-footer" class="bg-tbNavy text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div>
+        <div class="text-base font-extrabold text-white flex items-center justify-center md:justify-start gap-2">
+          <i class="fa-solid fa-award text-cyan-400"></i> बिट्टू सर पैड ग्रुप — DSSSB MTS Test Series
+        </div>
+        <p class="text-xs text-slate-400 mt-1">50 फुल मॉक टेस्ट (2 फ्री + 48 प्रीमियम) • 200 प्रश्न प्रति सेट • हिंदी एवं अंग्रेज़ी माध्यम</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+        <a href="https://t.me/bittusir7" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 transition">
+          <i class="fa-brands fa-telegram mr-1"></i> @bittusir7
+        </a>
+        <a href="https://wa.me/918579872838" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 transition">
+          <i class="fa-brands fa-whatsapp mr-1"></i> 8579872838
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[110] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900 mb-2">पुष्टि करें</h3>
+      <div id="confirm-body" class="text-sm text-slate-600 mb-6"></div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">रद्द करें</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl bg-tbBlue hover:bg-sky-700 text-white font-extrabold text-sm shadow">ठीक है</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN / REGISTER MODAL (PHONE + GMAIL) ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 fade-in">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-tbNavy to-sky-900 p-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-lock text-cyan-400"></i> छात्र लॉगिन / रजिस्टर</h3>
+          <p class="text-xs text-cyan-200 mt-0.5">बिट्टू सर पैड ग्रुप — DSSSB MTS 50 Sets</p>
+        </div>
+        <button onclick="closeAuthModal()" class="text-slate-300 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1.5 m-4 rounded-xl">
+        <button id="tab-btn-phone" onclick="switchAuthTab('phone')" class="py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-tbNavy shadow-sm">
+          <i class="fa-solid fa-mobile-screen-button mr-1 text-tbBlue"></i> फोन नंबर से लॉगिन
+        </button>
+        <button id="tab-btn-gmail" onclick="switchAuthTab('gmail')" class="py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900">
+          <i class="fa-brands fa-google mr-1 text-red-500"></i> Gmail से लॉगिन
         </button>
       </div>
-    </div>
 
-    <!-- Filter Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b">
-      <div>
-        <h3 class="text-sm md:text-base font-extrabold text-blue-950">📋 सभी 50 DSSSB MTS प्रैक्टिस सेट चुनें:</h3>
-        <p class="text-xs text-slate-500">टेस्ट 01 और 02 मुफ्त हैं • टेस्ट 03 से 50 तक QR पेमेंट से अनलॉक होंगे</p>
-      </div>
-      <select id="dsssb-range-filter" onchange="renderDsssbFiftyTests()" class="border-2 border-blue-950 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-blue-50 text-blue-950">
-        <option value="1">Mock Test 01 – 25 (Test 01 & 02 FREE)</option>
-        <option value="26">Mock Test 26 – 50 (VIP Pass)</option>
-      </select>
-    </div>
-
-    <!-- 50 Tests Grid -->
-    <div id="dsssb-tests-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
-  </div>
-</section>
-
-<!-- ==================== DSSSB MTS FULL CBT EXAM SCREEN ==================== -->
-<div id="dsssb-cbt-screen" class="hidden fixed inset-0 bg-slate-100 z-[99992] overflow-y-auto">
-  <div class="bg-slate-950 text-white px-3 md:px-5 py-3 sticky top-0 z-20 shadow-lg flex flex-wrap items-center justify-between gap-2">
-    <div>
-      <h3 id="dsssb-cbt-title" class="text-sm md:text-base font-extrabold text-amber-300">DSSSB MTS Mock Test</h3>
-      <p class="text-[11px] text-slate-300">कुल प्रश्न: 100 • समय: 120 मिनट • नेगेटिव मार्किंग: -0.25</p>
-    </div>
-    <div class="flex items-center gap-2">
-      <div class="bg-red-600 text-white px-3 py-1.5 rounded-xl font-extrabold text-xs md:text-sm tracking-wider">
-        ⏱️ <span id="dsssb-timer">02:00:00</span>
-      </div>
-      <button onclick="submitDsssbTest()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-1.5 rounded-xl shadow">
-        ✅ Submit Test
-      </button>
-      <button onclick="closeDsssbTest()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl">✖</button>
-    </div>
-  </div>
-
-  <div class="max-w-6xl mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
-    <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border p-4 md:p-6 flex flex-col justify-between min-h-[380px]">
-      <div>
-        <div class="flex items-center justify-between border-b pb-2.5 mb-4">
-          <span id="dsssb-q-num" class="bg-blue-950 text-white text-xs font-extrabold px-3 py-1 rounded-lg">प्रश्न 1 / 100</span>
-          <span id="dsssb-q-section" class="bg-amber-100 text-amber-950 text-xs font-extrabold px-2.5 py-1 rounded-lg">DSSSB MTS सिलेबस</span>
+      <!-- Phone Login Form -->
+      <div id="auth-panel-phone" class="px-5 pb-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">आपका पूरा नाम (Full Name)</label>
+          <input id="phone-name" type="text" placeholder="उदा. राहुल कुमार" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
         </div>
-        <p id="dsssb-q-text" class="text-sm md:text-base font-extrabold text-slate-900 whitespace-pre-line leading-relaxed mb-4"></p>
-        <div id="dsssb-options-box" class="space-y-2.5"></div>
-      </div>
-
-      <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-2">
-        <button onclick="stepDsssbQ(-1)" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold text-xs md:text-sm px-4 py-2 rounded-xl">⬅️ पिछला</button>
-        <button onclick="clearDsssbAns()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-3 py-2 rounded-xl">उत्तर हटाएं</button>
-        <button onclick="stepDsssbQ(1)" class="bg-blue-950 hover:bg-blue-900 text-white font-extrabold text-xs md:text-sm px-5 py-2 rounded-xl">Save & Next ➡️</button>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl shadow-md border p-4">
-      <div class="flex items-center justify-between mb-2">
-        <h4 class="text-xs font-extrabold text-slate-800">प्रश्न पैलेट (1 से 100)</h4>
-        <span id="dsssb-marked-count" class="text-xs font-extrabold text-emerald-700">मार्क: 0 / 100</span>
-      </div>
-      <div id="dsssb-palette" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[330px] overflow-y-auto p-1"></div>
-      <button onclick="submitDsssbTest()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-        📊 टेस्ट सबमिट करें और स्कोर देखें
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== DSSSB SCORECARD MODAL ==================== -->
-<div id="dsssb-result-modal" class="hidden fixed inset-0 bg-black/80 z-[99996] overflow-y-auto p-3 md:p-6">
-  <div class="bg-white rounded-2xl max-w-4xl mx-auto p-5 md:p-6 shadow-2xl">
-    <div class="flex items-center justify-between border-b pb-3 mb-4">
-      <h3 class="text-lg md:text-xl font-extrabold text-blue-950">📊 DSSSB MTS परीक्षा परिणाम एवं समाधान</h3>
-      <button onclick="document.getElementById('dsssb-result-modal').classList.add('hidden')" class="bg-red-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg">✖ बंद करें</button>
-    </div>
-    <div id="dsssb-score-cards" class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-5 text-center"></div>
-    <div id="dsssb-solutions-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
-  </div>
-</div>
-
-<!-- ==================== PAYTM QR UNLOCK MODAL (FOR TEST 03 TO 50) ==================== -->
-<div id="dsssb-qr-modal" class="hidden fixed inset-0 bg-black/80 z-[99998] flex items-center justify-center p-4 overflow-y-auto">
-  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-center">
-    <button onclick="closeDsssbQrModal()" class="absolute top-3 right-3 text-slate-500 hover:text-black font-extrabold text-lg">✖</button>
-    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">DSSSB MTS VIP PASS (1 YEAR)</span>
-    <h3 class="text-lg font-extrabold text-blue-950 mt-2">Mock Test 03 से 50 तक अनलॉक करें</h3>
-    <p class="text-xs text-slate-600 mt-1">Mock Test 01 और 02 मुफ्त हैं। आगे के सभी 48 टेस्ट खोलने के लिए नीचे Paytm QR कोड पर <b>₹200</b> का पेमेंट करें:</p>
-
-    <div class="my-3 bg-sky-50 border-2 border-sky-400 rounded-2xl p-3 inline-block">
-      <div class="text-lg font-extrabold text-blue-950 mb-1">Pay<span class="text-sky-500">tm</span></div>
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi%3A%2F%2Fpay%3Fpa%3Dpaytmqr1w8ar28da6%40paytm%26pn%3DBittu%2520Sir%2520Paid%2520Group%26am%3D200%26cu%3DINR" alt="Paytm QR" class="mx-auto rounded-lg border bg-white p-1" />
-      <p class="text-[11px] font-extrabold text-slate-800 mt-2 select-all">UPI ID: paytmqr1w8ar28da6@paytm</p>
-      <p class="text-xs font-extrabold text-emerald-700 mt-0.5">शुल्क: ₹200 • वैधता: 1 वर्ष (365 दिन)</p>
-    </div>
-
-    <div class="text-left bg-slate-50 p-3 rounded-xl border space-y-2">
-      <label class="block text-xs font-extrabold text-slate-800">पेमेंट के बाद 12 अंकों का UTR / Ref No. डालें:</label>
-      <input id="dsssb-utr-input" type="text" maxlength="16" placeholder="जैसे: 436012345678" class="w-full border-2 border-blue-950 rounded-xl p-2 text-sm font-extrabold text-center tracking-wider" />
-      <button onclick="unlockDsssbTests()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-        ✅ ₹200 पेमेंट सत्यापित करें और Test 03–50 खोलें
-      </button>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, getDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const auth = getAuth();
-  const db = getFirestore();
-  const ADMIN_EMAIL = "bittusahuar@gmail.com";
-
-  let dsssbUser = null;
-  let dsssbPaid = false;
-
-  let dsssbQuestions = [];
-  let dsssbAnswers = {};
-  let dsssbCurIdx = 0;
-  let dsssbTimerObj = null;
-  let dsssbSecs = 7200;
-
-  // DSSSB MTS Syllabus Question Bank (GA, Reasoning, Maths, Hindi, English)
-  const DSSSB_MTS_BANK = [
-    { sec: "सामान्य जागरूकता (GA)", q: "दिल्ली सल्तनत के किस शासक ने 'बाजार नियंत्रण प्रणाली' तथा 'दाग और हुलिया' प्रथा की शुरुआत की थी?", opts: ["अलाउद्दीन खिलजी", "बलबन", "मुहम्मद बिन तुगलक", "इल्तुतमिश"], ans: 0, exp: "अलाउद्दीन खिलजी ने विशाल स्थायी सेना के रखरखाव हेतु सख्त बाजार नियंत्रण नीति तथा घोड़ों को दागने व सैनिकों का हुलिया लिखने की प्रथा शुरू की।" },
-    { sec: "सामान्य जागरूकता (GA)", q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) की नियुक्ति का प्रावधान है?", opts: ["अनुच्छेद 148", "अनुच्छेद 280", "अनुच्छेद 324", "अनुच्छेद 76"], ans: 0, exp: "अनुच्छेद 148 के अनुसार भारत का एक नियंत्रक एवं महालेखा परीक्षक होगा जिसकी नियुक्ति राष्ट्रपति द्वारा की जाती है।" },
-    { sec: "अंकगणित (Numerical Ability)", q: "यदि 15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए:", opts: ["20%", "25%", "30%", "15%"], ans: 1, exp: "लाभ % = [(15 - 12) / 12] × 100 = (3 / 12) × 100 = 25% लाभ।" },
-    { sec: "तर्कशक्ति (Reasoning)", q: "निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा: 3, 8, 18, 38, 78, ?", opts: ["156", "158", "148", "160"], ans: 1, exp: "प्रत्येक संख्या में ×2 + 2 का नियम है: 78 × 2 + 2 = 158।" },
-    { sec: "सामान्य हिंदी", q: "'जिसकी आशा न की गई हो' वाक्यांश के लिए एक सार्थक शब्द कौन-सा है?", opts: ["आशातीत", "अप्रत्याशित", "प्रत्याशित", "आशान्वित"], ans: 1, exp: "'जिसकी आशा न की गई हो' उसे 'अप्रत्याशित' कहते हैं, जबकि आशा से अधिक को 'आशातीत' कहा जाता है।" },
-    { sec: "English Language", q: "Select the most appropriate synonym of the word 'ABUNDANT':", opts: ["Scarce", "Plentiful", "Meagre", "Rare"], ans: 1, exp: "'Abundant' means existing in large quantities; hence 'Plentiful' is the correct synonym." },
-    { sec: "सामान्य विज्ञान (GA)", q: "मानव शरीर में रक्त का थक्का जमने (Blood Clotting) के लिए कौन-सा विटामिन तथा कौन-सा खनिज आवश्यक है?", opts: ["विटामिन K एवं कैल्शियम", "विटामिन C एवं आयरन", "विटामिन D एवं सोडियम", "विटामिन A एवं पोटैशियम"], ans: 0, exp: "रक्त का थक्का जमाने में विटामिन K (फिलोक्विनोन) तथा कैल्शियम आयन (Ca²⁺) की प्रमुख भूमिका होती है।" },
-    { sec: "करंट अफेयर्स 2026", q: "आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब किस देश की टीम ने जीता है?", opts: ["भारत", "ऑस्ट्रेलिया", "इंग्लैंड", "दक्षिण अफ्रीका"], ans: 0, exp: "भारत ने आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब जीतकर इतिहास रचा है।" }
-  ];
-
-  // Check Login & VIP Status
-  onAuthStateChanged(auth, async (user) => {
-    dsssbUser = user;
-    if (user) {
-      const isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL;
-      const snap = await getDoc(doc(db, "users", user.uid));
-      dsssbPaid = isAdmin || (snap.exists() && snap.data().isPaid === true);
-    } else {
-      dsssbPaid = false;
-    }
-
-    const badge = document.getElementById("dsssb-pass-badge");
-    const topBtn = document.getElementById("dsssb-unlock-top-btn");
-    if (dsssbPaid) {
-      badge.textContent = "✅ VIP ACTIVE (सभी 50 टेस्ट अनलॉक)";
-      topBtn.classList.add("hidden");
-    } else {
-      badge.textContent = "🟢 Mock Test 01 & 02 FREE";
-      topBtn.classList.remove("hidden");
-    }
-    renderDsssbFiftyTests();
-  });
-
-  // Render 50 DSSSB MTS Mock Tests (Test 1 & 2 FREE, Test 3 to 50 QR Locked)
-  window.renderDsssbFiftyTests = () => {
-    const start = parseInt(document.getElementById("dsssb-range-filter").value, 10);
-    const grid = document.getElementById("dsssb-tests-grid");
-    let html = "";
-
-    for (let t = start; t < start + 25; t++) {
-      const isFree = (t <= 2);
-      const unlocked = isFree || dsssbPaid;
-      const numStr = t < 10 ? "0" + t : t;
-
-      html += `
-        <div class="border-2 ${unlocked ? 'border-emerald-500 bg-emerald-50/30' : 'border-amber-300 bg-amber-50/30'} rounded-xl p-3.5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-blue-950">DSSSB MTS TEST - ${numStr}</span>
-              ${isFree
-                ? '<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🟢 FREE</span>'
-                : (unlocked
-                    ? '<span class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">🔓 VIP</span>'
-                    : '<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">🔒 LOCKED</span>')}
-            </div>
-            <p class="text-xs font-bold text-slate-800">DSSSB MTS फुल मॉक टेस्ट #${numStr}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">100 प्रश्न • 120 मिनट • -0.25 नेगेटिव</p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (10-digit Indian Mobile)</label>
+          <div class="flex">
+            <span class="px-3 py-2.5 rounded-l-xl bg-slate-100 border border-r-0 border-slate-300 text-sm font-extrabold text-slate-700">+91</span>
+            <input id="phone-number" type="tel" maxlength="10" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-r-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
           </div>
-          <button onclick="startDsssbMock(${t})" class="mt-3 w-full ${unlocked ? 'bg-blue-950 hover:bg-blue-900 text-white' : 'bg-amber-400 hover:bg-amber-500 text-slate-950'} font-extrabold text-xs py-2 rounded-lg shadow-sm">
-            ${unlocked ? '▶️ टेस्ट शुरू करें' : '🔒 ₹200 QR से खोलें'}
+        </div>
+
+        <!-- OTP Box (Hidden until Send OTP clicked) -->
+        <div id="phone-otp-section" class="hidden space-y-2.5">
+          <div id="demo-otp-banner" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 flex items-center gap-2">
+            <i class="fa-solid fa-bell text-amber-500"></i>
+            <span>Demo OTP (तुरंत टेस्टिंग के लिए): <strong id="demo-otp-value" class="text-sm text-slate-900 tracking-widest">1234</strong></span>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">4-अंकों का OTP दर्ज करें</label>
+            <input id="phone-otp-input" type="text" maxlength="4" placeholder="XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center text-base tracking-[0.4em] font-extrabold focus:ring-2 focus:ring-cyan-500 outline-none" />
+          </div>
+          <button onclick="verifyPhoneOtpAndLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-sm shadow-md transition">
+            <i class="fa-solid fa-circle-check mr-1"></i> OTP सत्यापित करें और लॉगिन करें
           </button>
         </div>
-      `;
-    }
-    grid.innerHTML = html;
-  };
 
-  window.startDsssbMock = (testNum) => {
-    if (testNum > 2 && !dsssbPaid) {
-      openDsssbQrModal();
-      return;
-    }
-
-    dsssbQuestions = [];
-    for (let i = 0; i < 100; i++) {
-      const item = DSSSB_MTS_BANK[(i + testNum) % DSSSB_MTS_BANK.length];
-      dsssbQuestions.push({
-        num: i + 1,
-        sec: item.sec,
-        q: `[DSSSB MTS Test-${testNum < 10 ? '0'+testNum : testNum}] ${item.q}`,
-        opts: item.opts,
-        ans: item.ans,
-        exp: item.exp
-      });
-    }
-
-    dsssbAnswers = {};
-    dsssbCurIdx = 0;
-    dsssbSecs = 120 * 60;
-
-    document.getElementById("dsssb-cbt-title").textContent = `DSSSB MTS Full Mock Test - ${testNum < 10 ? '0'+testNum : testNum}`;
-    document.getElementById("dsssb-cbt-screen").classList.remove("hidden");
-
-    renderDsssbQuestion();
-    renderDsssbPalette();
-
-    if (dsssbTimerObj) clearInterval(dsssbTimerObj);
-    dsssbTimerObj = setInterval(() => {
-      dsssbSecs--;
-      if (dsssbSecs <= 0) {
-        clearInterval(dsssbTimerObj);
-        alert("समय समाप्त! आपका DSSSB MTS टेस्ट सबमिट हो रहा है।");
-        submitDsssbTest();
-        return;
-      }
-      const h = String(Math.floor(dsssbSecs / 3600)).padStart(2, "0");
-      const m = String(Math.floor((dsssbSecs % 3600) / 60)).padStart(2, "0");
-      const s = String(dsssbSecs % 60).padStart(2, "0");
-      document.getElementById("dsssb-timer").textContent = `${h}:${m}:${s}`;
-    }, 1000);
-  };
-
-  function renderDsssbQuestion() {
-    const q = dsssbQuestions[dsssbCurIdx];
-    document.getElementById("dsssb-q-num").textContent = `प्रश्न ${q.num} / 100`;
-    document.getElementById("dsssb-q-section").textContent = q.sec;
-    document.getElementById("dsssb-q-text").textContent = q.q;
-
-    const chosen = dsssbAnswers[dsssbCurIdx];
-    document.getElementById("dsssb-options-box").innerHTML = q.opts.map((opt, idx) => `
-      <button onclick="pickDsssbOpt(${idx})" class="w-full text-left border-2 ${chosen === idx ? 'border-blue-950 bg-blue-100 font-extrabold text-blue-950' : 'border-slate-200 hover:bg-slate-50 font-semibold text-slate-800'} rounded-xl p-3 text-xs md:text-sm transition">
-        ${String.fromCharCode(65 + idx)}. ${opt}
-      </button>
-    `).join("");
-
-    document.getElementById("dsssb-marked-count").textContent = `मार्क: ${Object.keys(dsssbAnswers).length} / 100`;
-  }
-
-  function renderDsssbPalette() {
-    document.getElementById("dsssb-palette").innerHTML = dsssbQuestions.map((q, idx) => {
-      const done = (dsssbAnswers[idx] !== undefined);
-      const cur = (idx === dsssbCurIdx);
-      return `
-        <button onclick="jumpDsssbQ(${idx})" class="h-8 rounded-lg text-[11px] font-extrabold ${cur ? 'ring-2 ring-blue-950 ' : ''}${done ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-800'}">
-          ${q.num}
+        <button id="send-otp-btn" onclick="sendDemoOtp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-md transition">
+          <i class="fa-solid fa-paper-plane mr-1"></i> OTP भेजें (Send OTP)
         </button>
-      `;
-    }).join("");
-  }
+      </div>
 
-  window.pickDsssbOpt = (i) => { dsssbAnswers[dsssbCurIdx] = i; renderDsssbQuestion(); renderDsssbPalette(); };
-  window.clearDsssbAns = () => { delete dsssbAnswers[dsssbCurIdx]; renderDsssbQuestion(); renderDsssbPalette(); };
-  window.stepDsssbQ = (dir) => {
-    const nxt = dsssbCurIdx + dir;
-    if (nxt >= 0 && nxt < 100) {
-      dsssbCurIdx = nxt;
-      renderDsssbQuestion();
-      renderDsssbPalette();
+      <!-- Gmail Login Form -->
+      <div id="auth-panel-gmail" class="hidden px-5 pb-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">आपका पूरा नाम (Full Name)</label>
+          <input id="gmail-name" type="text" placeholder="उदा. प्रिया शर्मा" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Gmail पता (Gmail Address)</label>
+          <input id="gmail-email" type="email" placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">पासवर्ड / 4-अंकों का PIN</label>
+          <input id="gmail-pass" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
+        </div>
+        <button onclick="loginWithGmail()" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-400 hover:to-rose-500 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-google"></i> Gmail से लॉगिन / रजिस्टर करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYTM QR CODE PAYMENT & UNLOCK MODAL ==================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-[90] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 fade-in">
+      <!-- Paytm Styled Header -->
+      <div class="bg-paytmDark text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-black tracking-tight text-white">Pay<span class="text-paytmLight">tm</span></span>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-paytmLight/20 text-paytmLight border border-paytmLight/30">Accepted Here</span>
+          </div>
+          <p class="text-xs text-sky-200 mt-0.5">Scan & Pay to Unlock All 50 DSSSB MTS Sets</p>
+        </div>
+        <button onclick="closePaymentModal()" class="text-sky-200 hover:text-white p-1.5"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Price & Offer Banner -->
+        <div class="bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-sky-700">DSSSB MTS Full 50 Sets (PRO Access)</div>
+            <div class="text-[11px] text-slate-600">Set 3 से Set 50 तक सभी 48 प्रीमियम सेट्स अनलॉक करें</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-2xl font-black text-paytmDark">₹<span id="pay-modal-price">99</span></div>
+            <div class="text-[10px] font-bold text-emerald-600">One-Time Fee</div>
+          </div>
+        </div>
+
+        <!-- QR Code Card -->
+        <div class="bg-white border-2 border-paytmLight/40 rounded-2xl p-4 text-center shadow-sm">
+          <div class="text-xs font-extrabold text-paytmDark mb-2.5 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-qrcode text-paytmLight"></i> Paytm / PhonePe / GPay से स्कैन करें
+          </div>
+
+          <!-- Custom Uploaded QR or Generated Scannable QR -->
+          <div id="custom-qr-wrapper" class="hidden mb-2">
+            <img id="custom-qr-img" src="" alt="Paytm QR Code" class="mx-auto max-h-52 rounded-xl border border-slate-200" />
+          </div>
+          <div id="paytm-qr-canvas" class="flex justify-center my-2"></div>
+
+          <!-- UPI ID + Copy -->
+          <div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="text-left truncate">
+              <div class="text-[10px] font-bold text-slate-400">UPI ID</div>
+              <div id="pay-modal-upi" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">paytmqr1w8ar28da6@paytm</div>
+            </div>
+            <button onclick="copyUpiId()" class="px-3 py-1.5 rounded-lg bg-paytmDark hover:bg-sky-900 text-white text-xs font-bold shrink-0 transition">
+              <i class="fa-regular fa-copy mr-1"></i> कॉपी करें
+            </button>
+          </div>
+
+          <!-- Mobile UPI Deep Link -->
+          <a id="upi-deep-link" href="#" class="mt-2.5 w-full py-2.5 rounded-xl bg-paytmLight hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-mobile-screen"></i> UPI App से पेमेंट करें (Paytm / PhonePe / GPay)
+          </a>
+        </div>
+
+        <!-- Send Screenshot Help -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a id="pay-wa-btn" href="https://wa.me/918579872838" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp text-base text-emerald-600"></i> WhatsApp: 8579872838
+          </a>
+          <a id="pay-tg-btn" href="https://t.me/bittusir7" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-sky-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-brands fa-telegram text-base text-sky-500"></i> Telegram: @bittusir7
+          </a>
+        </div>
+
+        <!-- Unlock Option 1: Submit UTR -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">1) पेमेंट के बाद 12-अंकों का UTR / Transaction ID सबमिट करें:</div>
+          <div class="flex gap-2">
+            <input id="utr-input" type="text" placeholder="12-digit UTR नंबर दर्ज करें..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
+            <button onclick="submitUtrRequest()" class="px-4 py-2 rounded-xl bg-tbBlue hover:bg-sky-700 text-white text-xs font-extrabold shrink-0">सबमिट करें</button>
+          </div>
+          <p class="text-[11px] text-slate-500">एडमिन द्वारा सत्यापित होते ही आपके सभी 50 सेट अनलॉक हो जाएंगे।</p>
+        </div>
+
+        <!-- Unlock Option 2: Instant VIP Unlock Code -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-amber-900"><i class="fa-solid fa-key mr-1 text-amber-600"></i>2) यदि आपके पास VIP Unlock Code है (तुरंत अनलॉक करें):</div>
+          <div class="flex gap-2">
+            <input id="vip-code-input" type="text" placeholder="VIP Code दर्ज करें (जैसे BITTU50)" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-bold uppercase focus:ring-2 focus:ring-amber-500 outline-none" />
+            <button onclick="applyVipUnlockCode()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shrink-0">Unlock Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL MODAL ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 fade-in">
+      <!-- Header -->
+      <div class="bg-tbNavy text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-user-shield text-amber-400"></i> बिट्टू सर — Admin Dashboard
+          </h3>
+          <p class="text-xs text-slate-400">छात्र प्रबंधन, पेमेंट अप्रूवल, QR सेटिंग्स और प्रश्न जोड़ें</p>
+        </div>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1.5"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <!-- Admin PIN Gate -->
+      <div id="admin-pin-gate" class="p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <h4 class="text-lg font-extrabold text-slate-900">एडमिन PIN दर्ज करें</h4>
+          <p class="text-xs text-slate-500 mt-0.5">डिफ़ॉल्ट PIN: <strong>857987</strong> (आप इसे अंदर जाकर बदल सकते हैं)</p>
+        </div>
+        <div class="max-w-xs mx-auto flex gap-2">
+          <input id="admin-pin-input" type="password" placeholder="Enter Admin PIN" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-center font-extrabold tracking-widest focus:ring-2 focus:ring-amber-500 outline-none" />
+          <button onclick="unlockAdminPanel()" class="px-5 py-2.5 rounded-xl bg-tbNavy hover:bg-slate-800 text-white font-extrabold text-sm">खोलें</button>
+        </div>
+      </div>
+
+      <!-- Admin Content (Hidden until PIN verified) -->
+      <div id="admin-content" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Admin Tabs -->
+        <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-2 overflow-x-auto shrink-0">
+          <button id="adm-tab-students" onclick="switchAdminTab('students')" class="adm-tab px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-tbBlue text-tbBlue whitespace-nowrap">
+            <i class="fa-solid fa-users mr-1"></i> Students & Approvals
+          </button>
+          <button id="adm-tab-payment" onclick="switchAdminTab('payment')" class="adm-tab px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+            <i class="fa-solid fa-qrcode mr-1"></i> Payment & QR Settings
+          </button>
+          <button id="adm-tab-questions" onclick="switchAdminTab('questions')" class="adm-tab px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+            <i class="fa-solid fa-file-circle-plus mr-1"></i> Question Manager
+          </button>
+        </div>
+
+        <!-- Admin Tab Body -->
+        <div id="admin-tab-body" class="p-4 sm:p-6 overflow-y-auto flex-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE + APP SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Optional Cloud Sync Layer (automatically activates if Firebase config is injected, otherwise uses localStorage cleanly)
+    window.CloudSync = { enabled: false, db: null, appId: 'dsssb-mts-bittu-sir', user: null };
+
+    async function initCloudIfAvailable() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const cfg = JSON.parse(__firebase_config);
+          const app = initializeApp(cfg);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          window.CloudSync = {
+            enabled: true,
+            db,
+            appId: typeof __app_id !== 'undefined' ? __app_id : 'dsssb-mts-bittu-sir',
+            user: auth.currentUser,
+            saveDoc: async (colName, docId, data) => {
+              if (!auth.currentUser) return;
+              await setDoc(doc(db, 'artifacts', window.CloudSync.appId, 'public', 'data', colName, docId), data, { merge: true });
+            },
+            loadCol: async (colName) => {
+              if (!auth.currentUser) return [];
+              const snap = await getDocs(collection(db, 'artifacts', window.CloudSync.appId, 'public', 'data', colName));
+              return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            }
+          };
+        }
+      } catch (e) {
+        // Fallback smoothly to localStorage
+        window.CloudSync.enabled = false;
+      }
     }
-  };
-  window.jumpDsssbQ = (i) => { dsssbCurIdx = i; renderDsssbQuestion(); renderDsssbPalette(); };
+    initCloudIfAvailable();
+  </script>
 
-  window.closeDsssbTest = () => {
-    if (!confirm("क्या आप बिना सबमिट किए टेस्ट बंद करना चाहते हैं?")) return;
-    clearInterval(dsssbTimerObj);
-    document.getElementById("dsssb-cbt-screen").classList.add("hidden");
-  };
+  <script>
+    /*************************************************************************
+     * 1. OFFICIAL DSSSB MTS CONFIGURATION (50 SETS x 200 Qs)
+     *************************************************************************/
+    const DSSSB_CONFIG = {
+      name: 'DSSSB MTS',
+      hindiName: 'DSSSB MTS 50 Full Mock Test Series',
+      totalSets: 50,
+      freeSets: [1, 2],
+      totalQuestions: 200,
+      totalMarks: 200,
+      durationMin: 120,
+      posMarks: 1,
+      negMarks: 0.25,
+      sections: [
+        { id: 'ga', name: 'सामान्य जागरूकता (GA)', short: 'GA', count: 40 },
+        { id: 'reasoning', name: 'तर्कशक्ति (Reasoning)', short: 'Reasoning', count: 40 },
+        { id: 'maths', name: 'गणित (Maths)', short: 'Maths', count: 40 },
+        { id: 'hindi', name: 'हिंदी भाषा (Hindi)', short: 'Hindi', count: 40 },
+        { id: 'english', name: 'अंग्रेज़ी भाषा (English)', short: 'English', count: 40 }
+      ]
+    };
 
-  window.submitDsssbTest = () => {
-    clearInterval(dsssbTimerObj);
-    document.getElementById("dsssb-cbt-screen").classList.add("hidden");
+    const DEFAULT_SETTINGS = {
+      price: 99,
+      upiId: 'paytmqr1w8ar28da6@paytm',
+      vipCode: 'BITTU50',
+      whatsapp: '8579872838',
+      telegram: '@bittusir7',
+      adminPin: '857987',
+      customQrDataUrl: ''
+    };
 
-    let right = 0, wrong = 0, skip = 0;
-    dsssbQuestions.forEach((q, idx) => {
-      const a = dsssbAnswers[idx];
-      if (a === undefined) skip++;
-      else if (a === q.ans) right++;
-      else wrong++;
-    });
+    /*************************************************************************
+     * 2. STORAGE HELPERS (LOCALSTORAGE + OPTIONAL CLOUD SYNC)
+     *************************************************************************/
+    const KEYS = {
+      USERS: 'bittu_dsssb_users_v1',
+      CURRENT_USER_ID: 'bittu_dsssb_current_uid_v1',
+      SETTINGS: 'bittu_dsssb_settings_v1',
+      CUSTOM_QS: 'bittu_dsssb_custom_qs_v1'
+    };
 
-    const net = Math.max(0, right - (wrong * 0.25)).toFixed(2);
-    const acc = (right + wrong > 0) ? Math.round((right / (right + wrong)) * 100) : 0;
+    function getSettings() {
+      try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEYS.SETTINGS) || '{}') }; }
+      catch { return { ...DEFAULT_SETTINGS }; }
+    }
+    function saveSettings(s) {
+      localStorage.setItem(KEYS.SETTINGS, JSON.stringify(s));
+      if (window.CloudSync?.enabled) window.CloudSync.saveDoc('dsssb_settings', 'main', s).catch(() => {});
+      applyContactSettingsToDom();
+    }
 
-    document.getElementById("dsssb-score-cards").innerHTML = `
-      <div class="bg-blue-950 text-amber-300 p-3 rounded-xl"><p class="text-[11px]">कुल स्कोर</p><p class="text-xl font-extrabold">${net} / 100</p></div>
-      <div class="bg-emerald-100 text-emerald-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सही</p><p class="text-xl font-extrabold">${right}</p></div>
-      <div class="bg-red-100 text-red-950 p-3 rounded-xl"><p class="text-[11px] font-bold">गलत (-0.25)</p><p class="text-xl font-extrabold">${wrong}</p></div>
-      <div class="bg-slate-100 text-slate-800 p-3 rounded-xl"><p class="text-[11px] font-bold">छोड़े गए</p><p class="text-xl font-extrabold">${skip}</p></div>
-      <div class="bg-amber-100 text-amber-950 p-3 rounded-xl"><p class="text-[11px] font-bold">सटीकता</p><p class="text-xl font-extrabold">${acc}%</p></div>
-    `;
+    function getAllUsers() {
+      try { return JSON.parse(localStorage.getItem(KEYS.USERS) || '{}'); }
+      catch { return {}; }
+    }
+    function saveUserRecord(userObj) {
+      const all = getAllUsers();
+      all[userObj.uid] = userObj;
+      localStorage.setItem(KEYS.USERS, JSON.stringify(all));
+      if (window.CloudSync?.enabled) window.CloudSync.saveDoc('dsssb_users', userObj.uid, userObj).catch(() => {});
+    }
 
-    document.getElementById("dsssb-solutions-list").innerHTML = dsssbQuestions.slice(0, 30).map((q, idx) => {
-      const u = dsssbAnswers[idx];
-      const st = u === undefined ? "⚪ छोड़ा गया" : (u === q.ans ? "✅ सही" : "❌ गलत");
+    function getCurrentUser() {
+      const uid = localStorage.getItem(KEYS.CURRENT_USER_ID);
+      if (!uid) return null;
+      return getAllUsers()[uid] || null;
+    }
+    function setCurrentUser(uid) {
+      if (uid) localStorage.setItem(KEYS.CURRENT_USER_ID, uid);
+      else localStorage.removeItem(KEYS.CURRENT_USER_ID);
+      renderNavbarAuth();
+    }
+
+    function getCustomQuestionsStore() {
+      try { return JSON.parse(localStorage.getItem(KEYS.CUSTOM_QS) || '{}'); }
+      catch { return {}; }
+    }
+    function saveCustomQuestionsStore(obj) {
+      localStorage.setItem(KEYS.CUSTOM_QS, JSON.stringify(obj));
+    }
+
+    /*************************************************************************
+     * 3. CURATED DSSSB MTS QUESTION BANKS (GA, HINDI, ENGLISH)
+     *************************************************************************/
+    const GA_BANK = [
+      { q: "भारतीय संविधान का कौन-सा अनुच्छेद 'अस्पृश्यता का अंत' से संबंधित है?", opts: ["अनुच्छेद 15", "अनुच्छेद 17", "अनुच्छेद 19", "अनुच्छेद 21"], ans: 1, exp: "अनुच्छेद 17 अस्पृश्यता (छुआछूत) के उन्मूलन से संबंधित है।" },
+      { q: "दिल्ली को भारत की राजधानी किस वर्ष बनाया गया था?", opts: ["1905", "1911", "1921", "1947"], ans: 1, exp: "1911 के दिल्ली दरबार में राजधानी कलकत्ता से दिल्ली स्थानांतरित करने की घोषणा हुई थी।" },
+      { q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "गुजरात", "तमिलनाडु", "आंध्र प्रदेश"], ans: 1, exp: "गुजरात की तटरेखा भारत में सबसे लंबी (लगभग 1600 किमी) है।" },
+      { q: "कोशिका का 'पावरहाउस' किसे कहा जाता है?", opts: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "केंद्रक"], ans: 1, exp: "माइटोकॉन्ड्रिया में ATP के रूप में ऊर्जा बनती है।" },
+      { q: "भारतीय रिज़र्व बैंक (RBI) की स्थापना कब हुई थी?", opts: ["1 अप्रैल 1935", "1 जनवरी 1949", "15 अगस्त 1947", "26 जनवरी 1950"], ans: 0, exp: "RBI की स्थापना 1 अप्रैल 1935 को हिल्टन यंग कमीशन की सिफारिश पर हुई।" },
+      { q: "मानव रक्त का pH मान लगभग कितना होता है?", opts: ["6.4", "7.0", "7.4", "8.1"], ans: 2, exp: "मानव रक्त हल्का क्षारीय होता है जिसका औसत pH 7.4 होता है।" },
+      { q: "पानीपत का प्रथम युद्ध (1526) किनके बीच हुआ था?", opts: ["बाबर और इब्राहिम लोदी", "अकबर और हेमू", "बाबर और राणा सांगा", "शेरशाह और हुमायूँ"], ans: 0, exp: "21 अप्रैल 1526 को बाबर ने इब्राहिम लोदी को हराकर मुगल साम्राज्य की नींव रखी।" },
+      { q: "संविधान सभा के स्थायी अध्यक्ष कौन थे?", opts: ["डॉ. सच्चिदानंद सिन्हा", "डॉ. राजेंद्र प्रसाद", "डॉ. भीमराव अंबेडकर", "पं. नेहरू"], ans: 1, exp: "11 दिसंबर 1946 को डॉ. राजेंद्र प्रसाद स्थायी अध्यक्ष चुने गए थे।" },
+      { q: "विटामिन C की कमी से कौन-सा रोग होता है?", opts: ["रतौंधी", "बेरी-बेरी", "स्कर्वी", "रिकेट्स"], ans: 2, exp: "विटामिन C (एस्कॉर्बिक अम्ल) की कमी से स्कर्वी रोग होता है।" },
+      { q: "भारत में 'पंचायती राज' सबसे पहले किस राज्य में लागू हुआ?", opts: ["बिहार", "राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश"], ans: 1, exp: "2 अक्टूबर 1959 को राजस्थान के नागौर जिले में पंचायती राज शुरू हुआ।" },
+      { q: "विद्युत धारा (Electric Current) का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2, exp: "विद्युत धारा का SI मात्रक एम्पियर है।" },
+      { q: "गौतम बुद्ध ने अपना प्रथम उपदेश कहाँ दिया था?", opts: ["बोधगया", "सारनाथ", "लुंबिनी", "कुशीनगर"], ans: 1, exp: "गौतम बुद्ध ने प्रथम उपदेश सारनाथ में दिया, जिसे धर्मचक्रप्रवर्तन कहते हैं।" },
+      { q: "काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?", opts: ["असम", "उत्तराखंड", "केरल", "कर्नाटक"], ans: 0, exp: "काजीरंगा राष्ट्रीय उद्यान असम में एक सींग वाले गैंडे के लिए प्रसिद्ध है।" },
+      { q: "मौलिक कर्तव्य किस देश के संविधान से लिए गए हैं?", opts: ["अमेरिका", "ब्रिटेन", "रूस (USSR)", "आयरलैंड"], ans: 2, exp: "42वें संशोधन (1976) द्वारा मौलिक कर्तव्य रूस (USSR) से लिए गए।" },
+      { q: "हीराकुंड बांध किस नदी पर बना है?", opts: ["गोदावरी", "महानदी", "कृष्णा", "नर्मदा"], ans: 1, exp: "हीराकुंड बांध ओडिशा में महानदी पर स्थित है।" },
+      { q: "धोने का सोडा (Washing Soda) का रासायनिक सूत्र क्या है?", opts: ["NaHCO₃", "Na₂CO₃·10H₂O", "NaOH", "CaCO₃"], ans: 1, exp: "सोडियम कार्बोनेट डेकाहाइड्रेट (Na₂CO₃·10H₂O) को धोने का सोडा कहते हैं।" },
+      { q: "गांधीजी ने चंपारण सत्याग्रह किस वर्ष किया था?", opts: ["1915", "1917", "1919", "1922"], ans: 1, exp: "1917 में बिहार के चंपारण में नील किसानों के लिए गांधीजी का पहला सत्याग्रह हुआ।" },
+      { q: "लोकसभा के प्रथम अध्यक्ष कौन थे?", opts: ["जी. वी. मावलंकर", "हुकुम सिंह", "एम. ए. अयंगर", "बलराम जाखड़"], ans: 0, exp: "जी. वी. मावलंकर स्वतंत्र भारत की प्रथम लोकसभा के अध्यक्ष थे।" },
+      { q: "सूर्य के सबसे निकटतम ग्रह कौन-सा है?", opts: ["शुक्र", "बुध", "मंगल", "पृथ्वी"], ans: 1, exp: "बुध (Mercury) सूर्य के सबसे निकट और सबसे छोटा ग्रह है।" },
+      { q: "भारत में GST कब लागू किया गया था?", opts: ["1 अप्रैल 2017", "1 जुलाई 2017", "8 नवंबर 2016", "1 जनवरी 2018"], ans: 1, exp: "101वें संविधान संशोधन द्वारा 1 जुलाई 2017 को GST लागू हुआ।" },
+      { q: "प्रकाश वर्ष (Light Year) किसकी इकाई है?", opts: ["समय", "दूरी", "वेग", "तीव्रता"], ans: 1, exp: "प्रकाश वर्ष खगोलीय दूरी मापने का मात्रक है।" },
+      { q: "मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["अग्न्याशय", "यकृत (Liver)", "थायरॉइड", "पीयूष"], ans: 1, exp: "यकृत (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है।" },
+      { q: "कर्क रेखा भारत के कितने राज्यों से होकर गुजरती है?", opts: ["6", "7", "8", "9"], ans: 2, exp: "कर्क रेखा भारत के 8 राज्यों से होकर गुजरती है।" },
+      { q: "अर्थशास्त्र ग्रंथ के लेखक कौन हैं?", opts: ["कालिदास", "चाणक्य (कौटिल्य)", "बाणभट्ट", "मेगस्थनीज"], ans: 1, exp: "कौटिल्य (चाणक्य) ने राजनीति और प्रशासन पर आधारित 'अर्थशास्त्र' लिखा।" },
+      { q: "विश्व पर्यावरण दिवस कब मनाया जाता है?", opts: ["22 अप्रैल", "5 जून", "16 सितंबर", "10 दिसंबर"], ans: 1, exp: "प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है।" },
+      { q: "धन विधेयक (Money Bill) संविधान के किस अनुच्छेद में है?", opts: ["अनुच्छेद 108", "अनुच्छेद 110", "अनुच्छेद 112", "अनुच्छेद 123"], ans: 1, exp: "अनुच्छेद 110 धन विधेयक को परिभाषित करता है।" },
+      { q: "बक्सर का युद्ध कब लड़ा गया था?", opts: ["1757", "1761", "1764", "1773"], ans: 2, exp: "बक्सर का युद्ध 22 अक्टूबर 1764 को लड़ा गया था।" },
+      { q: "लाफिंग गैस (Laughing Gas) का रासायनिक नाम क्या है?", opts: ["नाइट्रस ऑक्साइड (N₂O)", "नाइट्रिक ऑक्साइड", "अमोनिया", "मीथेन"], ans: 0, exp: "नाइट्रस ऑक्साइड (N₂O) को हंसाने वाली गैस कहते हैं।" },
+      { q: "नीति आयोग के पदेन अध्यक्ष कौन होते हैं?", opts: ["राष्ट्रपति", "प्रधानमंत्री", "वित्त मंत्री", "मुख्य न्यायाधीश"], ans: 1, exp: "नीति आयोग के पदेन अध्यक्ष भारत के प्रधानमंत्री होते हैं।" },
+      { q: "वुलर झील किस राज्य/केंद्र शासित प्रदेश में स्थित है?", opts: ["लद्दाख", "जम्मू-कश्मीर", "हिमाचल प्रदेश", "उत्तराखंड"], ans: 1, exp: "वुलर झील जम्मू-कश्मीर में भारत की सबसे बड़ी मीठे पानी की झील है।" },
+      { q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?", opts: ["1882", "1885", "1890", "1905"], ans: 1, exp: "28 दिसंबर 1885 को ए. ओ. ह्यूम द्वारा कांग्रेस की स्थापना हुई।" },
+      { q: "ओजोन परत वायुमंडल की किस परत में पाई जाती है?", opts: ["क्षोभ मंडल", "समताप मंडल", "मध्य मंडल", "आयन मंडल"], ans: 1, exp: "ओजोन परत समताप मंडल (Stratosphere) में पाई जाती है।" },
+      { q: "सत्यमेव जयते किस उपनिषद से लिया गया है?", opts: ["कठोपनिषद", "मुंडकोपनिषद", "छांदोग्य उपनिषद", "ईशोपनिषद"], ans: 1, exp: "सत्यमेव जयते मुंडकोपनिषद से लिया गया है।" },
+      { q: "निकट दृष्टि दोष (Myopia) के निवारण हेतु किस लेंस का उपयोग होता है?", opts: ["उत्तल लेंस", "अवतल लेंस", "बेलनाकार लेंस", "समतल लेंस"], ans: 1, exp: "निकट दृष्टि दोष को दूर करने के लिए अवतल लेंस का प्रयोग किया जाता है।" },
+      { q: "दाब (Pressure) का SI मात्रक क्या है?", opts: ["न्यूटन", "जूल", "पास्कल", "हर्ट्ज़"], ans: 2, exp: "दाब का SI मात्रक पास्कल (Pa) होता है।" },
+      { q: "मनुष्य के हृदय में कितने कोष्ठक होते हैं?", opts: ["2", "3", "4", "6"], ans: 2, exp: "मानव हृदय में 4 कोष्ठक (2 आलिंद और 2 निलय) होते हैं।" },
+      { q: "पीतल (Brass) किन धातुओं की मिश्रधातु है?", opts: ["तांबा और टिन", "तांबा और जस्ता", "लोहा और कार्बन", "तांबा और निकल"], ans: 1, exp: "पीतल, तांबा और जस्ता की मिश्रधातु है।" },
+      { q: "लाल रक्त कणिकाओं (RBC) का जीवनकाल लगभग कितने दिन का होता है?", opts: ["20 दिन", "60 दिन", "120 दिन", "180 दिन"], ans: 2, exp: "RBC का जीवनकाल लगभग 120 दिन होता है।" },
+      { q: "श्वेत क्रांति का संबंध किससे है?", opts: ["मत्स्य उत्पादन", "दुग्ध उत्पादन", "तिलहन उत्पादन", "अंडा उत्पादन"], ans: 1, exp: "श्वेत क्रांति दुग्ध उत्पादन से संबंधित है।" },
+      { q: "संयुक्त राष्ट्र संघ (UNO) का मुख्यालय कहाँ है?", opts: ["जिनेवा", "पेरिस", "न्यूयॉर्क", "वियना"], ans: 2, exp: "UNO का मुख्यालय न्यूयॉर्क (USA) में स्थित है।" }
+    ];
+
+    const HINDI_BANK = [
+      { q: "'विद्यालय' शब्द का सही संधि-विच्छेद क्या होगा?", opts: ["विद्या + आलय", "विद्य + आलय", "विद्या + लय", "विद + आलय"], ans: 0, exp: "विद्या + आलय = विद्यालय (दीर्घ स्वर संधि)।" },
+      { q: "'कमल' का सही पर्यायवाची शब्द कौन-सा है?", opts: ["जलद", "पंकज", "नीरद", "वारिद"], ans: 1, exp: "पंकज (पंक में जन्म लेने वाला) कमल का पर्यायवाची है, जबकि जलद/नीरद बादल के हैं।" },
+      { q: "'अनुराग' शब्द का सही विलोम शब्द क्या है?", opts: ["प्रेम", "विराग", "द्वेष", "राग"], ans: 1, exp: "अनुराग का सही विलोम शब्द 'विराग' होता है।" },
+      { q: "'नीलकमल' में कौन-सा समास है?", opts: ["द्वंद्व समास", "कर्मधारय समास", "द्विगु समास", "अव्ययीभाव समास"], ans: 1, exp: "नीला है जो कमल (विशेषण-विशेष्य संबंध) में कर्मधारय समास है।" },
+      { q: "'नौ दो ग्यारह होना' मुहावरे का सही अर्थ क्या है?", opts: ["गणित में तेज होना", "भाग जाना", "साथ मिलकर काम करना", "झगड़ा करना"], ans: 1, exp: "'नौ दो ग्यारह होना' का अर्थ तुरंत भाग जाना होता है।" },
+      { q: "निम्नलिखित में से शुद्ध वर्तनी वाला शब्द चुनें:", opts: ["कवयित्री", "कवियत्री", "कवीयत्री", "कवयत्री"], ans: 0, exp: "'कवयित्री' शुद्ध वर्तनी है।" },
+      { q: "'जो सब कुछ जानता हो' वाक्यांश के लिए एक शब्द है:", opts: ["अल्पज्ञ", "सर्वज्ञ", "मर्मज्ञ", "कृतज्ञ"], ans: 1, exp: "जो सब कुछ जानता हो उसे 'सर्वज्ञ' कहते हैं।" },
+      { q: "'अग्नि' शब्द का तद्भव रूप क्या होगा?", opts: ["आग", "अनल", "पावक", "दहन"], ans: 0, exp: "अग्नि (तत्सम) का तद्भव रूप 'आग' होता है।" },
+      { q: "'प्रतिदिन' शब्द में कौन-सा समास है?", opts: ["तत्पुरुष", "अव्ययीभाव", "बहुव्रीहि", "द्विगु"], ans: 1, exp: "जहाँ प्रथम पद अव्यय ('प्रति') हो, वहाँ अव्ययीभाव समास होता है।" },
+      { q: "'सूर्य' का पर्यायवाची शब्द नहीं है:", opts: ["दिवाकर", "भास्कर", "शशि", "दिनकर"], ans: 2, exp: "'शशि' चंद्रमा का पर्यायवाची है, सूर्य का नहीं।" },
+      { q: "'अमृत' शब्द का विलोम क्या है?", opts: ["सुधा", "पीयूष", "विष", "मधुर"], ans: 2, exp: "अमृत का विलोम 'विष' होता है।" },
+      { q: "'आँख का तारा होना' मुहावरे का अर्थ है:", opts: ["बहुत प्यारा होना", "अंधा होना", "गुस्सा होना", "धोखा देना"], ans: 0, exp: "'आँख का तारा होना' का अर्थ अत्यंत प्रिय होना है।" },
+      { q: "'पावक' का सही संधि-विच्छेद क्या है?", opts: ["प + अक", "पौ + अक", "पा + वक", "पो + अक"], ans: 1, exp: "पौ + अक = पावक (अयादि स्वर संधि)।" },
+      { q: "'चौराहा' शब्द में कौन-सा समास है?", opts: ["द्विगु समास", "द्वंद्व समास", "कर्मधारय", "तत्पुरुष"], ans: 0, exp: "चार राहों का समूह — प्रथम पद संख्यावाचक होने से द्विगु समास है।" },
+      { q: "निम्न में से शुद्ध वर्तनी का चयन करें:", opts: ["उज्जवल", "उज्ज्वल", "उज्वल", "उजज्वल"], ans: 1, exp: "'उज्ज्वल' (दोनों 'ज' आधे) शुद्ध वर्तनी है।" },
+      { q: "'जिसका कोई शत्रु न जन्मा हो' के लिए एक शब्द है:", opts: ["अजेय", "अजातशत्रु", "शत्रुघ्न", "अमर"], ans: 1, exp: "जिसका कोई शत्रु न जन्मा हो उसे 'अजातशत्रु' कहते हैं।" },
+      { q: "'दुग्ध' का तद्भव शब्द क्या है?", opts: ["दही", "दूध", "घी", "मक्खन"], ans: 1, exp: "दुग्ध (तत्सम) का तद्भव रूप 'दूध' है।" },
+      { q: "'आकाश' का विलोम शब्द क्या होगा?", opts: ["गगन", "पाताल", "नभ", "अंबर"], ans: 1, exp: "आकाश का सही विलोम 'पाताल' है।" },
+      { q: "'ईद का चाँद होना' मुहावरे का अर्थ है:", opts: ["त्योहार मनाना", "बहुत दिनों बाद दिखाई देना", "सुंदर दिखना", "खुश होना"], ans: 1, exp: "'ईद का चाँद होना' का अर्थ बहुत समय बाद दिखाई देना है।" },
+      { q: "'माता-पिता' में कौन-सा समास है?", opts: ["द्विगु", "द्वंद्व", "अव्ययीभाव", "तत्पुरुष"], ans: 1, exp: "दोनों पद प्रधान होने के कारण 'माता-पिता' में द्वंद्व समास है।" },
+      { q: "'सदाचार' में कौन-सा उपसर्ग है?", opts: ["सद", "सत्", "सदा", "आ"], ans: 1, exp: "सत् + आचार = सदाचार, अतः इसमें 'सत्' उपसर्ग है।" },
+      { q: "'लिखावट' शब्द में कौन-सा प्रत्यय है?", opts: ["वट", "आवट", "अट", "लिख"], ans: 1, exp: "लिख + आवट = लिखावट, इसमें 'आवट' प्रत्यय है।" },
+      { q: "'हवा' का पर्यायवाची शब्द है:", opts: ["अनल", "अनिल", "सलिल", "पावक"], ans: 1, exp: "'अनिल' हवा का पर्यायवाची है (जबकि अनल आग का है)।" },
+      { q: "'कृतज्ञ' का विलोम शब्द क्या है?", opts: ["कृतघ्न", "उपकारी", "दयालु", "सरल"], ans: 0, exp: "उपकार मानने वाले (कृतज्ञ) का विलोम उपकार न मानने वाला (कृतघ्न) होता है।" },
+      { q: "हिंदी वर्णमाला में स्वरों की संख्या कितनी मानी जाती है?", opts: ["10", "11", "13", "33"], ans: 1, exp: "हिंदी वर्णमाला में कुल 11 मूल स्वर होते हैं।" },
+      { q: "'परोपकार' में कौन-सी संधि है?", opts: ["दीर्घ संधि", "गुण संधि", "वृद्धि संधि", "यण संधि"], ans: 1, exp: "पर + उपकार = परोपकार (अ + उ = ओ, गुण स्वर संधि)।" },
+      { q: "'दशानन' में कौन-सा समास है?", opts: ["द्विगु", "बहुव्रीहि", "द्वंद्व", "कर्मधारय"], ans: 1, exp: "दस हैं आनन जिसके अर्थात् रावण — विशेष अर्थ निकलने से बहुव्रीहि समास है।" },
+      { q: "'जो आँखों के सामने हो' के लिए एक शब्द है:", opts: ["परोक्ष", "प्रत्यक्ष", "अप्रत्यक्ष", "साक्षात्"], ans: 1, exp: "जो आँखों के सामने हो उसे 'प्रत्यक्ष' कहते हैं।" },
+      { q: "'अँधेरे घर का उजाला' मुहावरे का अर्थ है:", opts: ["बिजली जलाना", "इकलौता पुत्र / आशा की किरण", "सूर्योदय होना", "धन मिलना"], ans: 1, exp: "इसका अर्थ इकलौता सहारा या आशा की एकमात्र किरण होता है।" },
+      { q: "'उत्थान' शब्द का विलोम क्या है?", opts: ["प्रस्थान", "पतन", "विस्थापन", "अवरोध"], ans: 1, exp: "उत्थान (ऊपर उठना) का विलोम 'पतन' (गिरना) है।" },
+      { q: "'संसार' का सही संधि-विच्छेद है:", opts: ["सन + सार", "सम् + सार", "स + सार", "संस + आर"], ans: 1, exp: "सम् + सार = संसार (व्यंजन संधि)।" },
+      { q: "'घोड़ा' का तत्सम रूप क्या है?", opts: ["अश्व", "घोटक", "तुरंग", "हय"], ans: 1, exp: "घोड़ा का तत्सम रूप 'घोटक' है।" },
+      { q: "'कम खाने वाला' के लिए एक शब्द क्या होगा?", opts: ["अल्पाहारी", "शाकाहारी", "मितव्ययी", "फलाहारी"], ans: 0, exp: "कम भोजन करने वाले को 'अल्पाहारी' कहते हैं।" },
+      { q: "निम्न में से कौन-सा शब्द स्त्रीलिंग है?", opts: ["दही", "पानी", "नदी", "हाथी"], ans: 2, exp: "'नदी' स्त्रीलिंग शब्द है (नदी बहती है)।" },
+      { q: "'अतिवृष्टि' का विलोम शब्द क्या है?", opts: ["अनावृष्टि", "वर्षा", "सूखा", "अल्पवृष्टि"], ans: 0, exp: "अतिवृष्टि का मानक विलोम 'अनावृष्टि' है।" },
+      { q: "'कपटी मित्र' किस मुहावरे का सही अर्थ है?", opts: ["आस्तीन का साँप", "अक्ल का दुश्मन", "काठ का उल्लू", "गागर में सागर"], ans: 0, exp: "'आस्तीन का साँप' का अर्थ कपटी मित्र होता है।" },
+      { q: "'यथाशक्ति' में कौन-सा समास है?", opts: ["तत्पुरुष", "अव्ययीभाव", "कर्मधारय", "द्वंद्व"], ans: 1, exp: "'यथा' अव्यय होने के कारण यथाशक्ति में अव्ययीभाव समास है।" },
+      { q: "शुद्ध वर्तनी चुनें:", opts: ["आशीर्वाद", "आर्शीवाद", "आशिर्वाद", "अशीर्वाद"], ans: 0, exp: "'आशीर्वाद' शुद्ध वर्तनी है।" },
+      { q: "'गंगा' का पर्यायवाची शब्द नहीं है:", opts: ["भागीरथी", "मंदाकिनी", "कालिंदी", "सुरसरि"], ans: 2, exp: "'कालिंदी' यमुना का पर्यायवाची है, गंगा का नहीं।" },
+      { q: "'कवि' शब्द का स्त्रीलिंग रूप क्या है?", opts: ["कविनी", "कवयित्री", "कवियत्री", "कवियानी"], ans: 1, exp: "'कवि' का शुद्ध स्त्रीलिंग 'कवयित्री' है।" }
+    ];
+
+    const ENGLISH_BANK = [
+      { q: "Choose the correct Synonym of 'ABUNDANT':", opts: ["Scarce", "Plentiful", "Rare", "Tiny"], ans: 1, exp: "'Abundant' means plentiful (प्रचुर मात्रा में)।" },
+      { q: "Choose the correct Antonym of 'OPTIMISTIC':", opts: ["Hopeful", "Positive", "Pessimistic", "Cheerful"], ans: 2, exp: "'Optimistic' (आशावादी) का विलोम 'Pessimistic' (निराशावादी) है।" },
+      { q: "Idiom meaning: 'Once in a blue moon'", opts: ["Very frequently", "Very rarely", "Every night", "Always"], ans: 1, exp: "इसका अर्थ 'बहुत कम / कभी-कभार' (Very rarely) होता है।" },
+      { q: "One Word Substitution: 'A person who does not believe in God'", opts: ["Theist", "Atheist", "Optimist", "Altruist"], ans: 1, exp: "नास्तिक को 'Atheist' कहते हैं।" },
+      { q: "Fill in the blank: He has been living in Delhi ____ 2019.", opts: ["for", "from", "since", "by"], ans: 2, exp: "निश्चित समय (2019) के लिए 'since' का प्रयोग होता है।" },
+      { q: "Identify the correctly spelt word:", opts: ["Recieve", "Receive", "Receeve", "Recive"], ans: 1, exp: "सही स्पेलिंग 'Receive' है।" },
+      { q: "Choose the correct Synonym of 'BRIEF':", opts: ["Long", "Short", "Detailed", "Huge"], ans: 1, exp: "'Brief' का अर्थ संक्षिप्त (Short) होता है।" },
+      { q: "Choose the correct Antonym of 'ANCIENT':", opts: ["Old", "Historic", "Modern", "Antique"], ans: 2, exp: "'Ancient' (प्राचीन) का विलोम 'Modern' (आधुनिक) है।" },
+      { q: "Fill in the blank: Neither Ram nor his friends ____ present.", opts: ["is", "was", "are", "has"], ans: 2, exp: "'Neither...nor' में verb निकटतम subject ('friends') के अनुसार 'are' होगी।" },
+      { q: "Idiom meaning: 'Break the ice'", opts: ["To freeze water", "To start a conversation", "To end friendship", "To get angry"], ans: 1, exp: "चुप्पी तोड़कर बातचीत शुरू करना (To start a conversation)।" },
+      { q: "One Word: 'Life history of a person written by himself'", opts: ["Biography", "Autobiography", "Calligraphy", "Bibliography"], ans: 1, exp: "आत्मकथा को 'Autobiography' कहते हैं।" },
+      { q: "Passive Voice of: 'She writes a letter.'", opts: ["A letter is written by her.", "A letter was written by her.", "A letter is being written by her.", "A letter has written by her."], ans: 0, exp: "Simple Present Passive: is/am/are + V3." },
+      { q: "Fill in the blank: She is fond ____ music.", opts: ["in", "at", "of", "with"], ans: 2, exp: "'Fond' के साथ हमेशा 'of' लगता है।" },
+      { q: "Identify the correctly spelt word:", opts: ["Comittee", "Committee", "Commitee", "Comitee"], ans: 1, exp: "'Committee' में double m, t, e होता है।" },
+      { q: "Synonym of 'COURAGE':", opts: ["Fear", "Bravery", "Weakness", "Timidity"], ans: 1, exp: "'Courage' का पर्यायवाची 'Bravery' (साहस) है।" },
+      { q: "Antonym of 'EXPAND':", opts: ["Grow", "Spread", "Contract", "Enlarge"], ans: 2, exp: "'Expand' (फैलना) का विलोम 'Contract' (सिकुड़ना) है।" },
+      { q: "Idiom meaning: 'A piece of cake'", opts: ["A difficult task", "A very easy task", "A sweet dish", "A costly item"], ans: 1, exp: "बहुत आसान काम (A very easy task)।" },
+      { q: "Fill in the blank: He is ____ honest man.", opts: ["a", "an", "the", "no article"], ans: 1, exp: "'Honest' स्वर ध्वनि से शुरू होता है, इसलिए 'an' लगेगा।" },
+      { q: "One Word: 'One who knows everything'", opts: ["Omnipotent", "Omnipresent", "Omniscient", "Optimist"], ans: 2, exp: "सर्वज्ञ को 'Omniscient' कहते हैं।" },
+      { q: "Spot the error: 'He do not (A) / like to play (B) / cricket. (C) / No error (D)'", opts: ["Part A", "Part B", "Part C", "No error"], ans: 0, exp: "'He' के साथ 'does not' का प्रयोग होगा।" },
+      { q: "Synonym of 'RELUCTANT':", opts: ["Eager", "Unwilling", "Ready", "Happy"], ans: 1, exp: "'Reluctant' का अर्थ अनिच्छुक (Unwilling) होता है।" },
+      { q: "Antonym of 'VICTORY':", opts: ["Win", "Success", "Defeat", "Triumph"], ans: 2, exp: "'Victory' का विलोम 'Defeat' है।" },
+      { q: "Fill in the blank: The train had left before we ____ the station.", opts: ["reach", "reached", "have reached", "will reach"], ans: 1, exp: "Past Perfect + before + Simple Past ('reached')।" },
+      { q: "Correctly spelt word:", opts: ["Definately", "Definitely", "Definatly", "Definetly"], ans: 1, exp: "सही स्पेलिंग 'Definitely' है।" },
+      { q: "Idiom: 'Burn the midnight oil'", opts: ["Waste fuel", "Study/work late into the night", "Sleep early", "Start a fire"], ans: 1, exp: "देर रात तक कड़ी मेहनत या पढ़ाई करना।" },
+      { q: "Fill in the blank: He is senior ____ me by two years.", opts: ["than", "from", "to", "with"], ans: 2, exp: "Senior/Junior के साथ 'to' का प्रयोग होता है।" },
+      { q: "Synonym of 'ASSIST':", opts: ["Hinder", "Help", "Block", "Stop"], ans: 1, exp: "'Assist' का अर्थ मदद करना (Help) है।" },
+      { q: "Antonym of 'TRANSPARENT':", opts: ["Clear", "Glass", "Opaque", "Bright"], ans: 2, exp: "'Transparent' (पारदर्शी) का विलोम 'Opaque' (अपारदर्शी) है।" },
+      { q: "Fill in the blank: Look! It ____ raining outside.", opts: ["is", "was", "were", "are"], ans: 0, exp: "वर्तमान में हो रही क्रिया के लिए Present Continuous ('is') लगेगा।" },
+      { q: "One Word: 'A place where books are kept'", opts: ["Museum", "Library", "Aquarium", "Aviary"], ans: 1, exp: "जहाँ पुस्तकें रखी जाती हैं उसे 'Library' कहते हैं।" },
+      { q: "Synonym of 'VACANT':", opts: ["Full", "Empty", "Busy", "Crowded"], ans: 1, exp: "'Vacant' का अर्थ खाली (Empty) होता है।" },
+      { q: "Antonym of 'ARTIFICIAL':", opts: ["Fake", "Natural", "Plastic", "Man-made"], ans: 1, exp: "'Artificial' (कृत्रिम) का विलोम 'Natural' (प्राकृतिक) है।" },
+      { q: "Fill in the blank: She is good ____ Mathematics.", opts: ["in", "at", "on", "with"], ans: 1, exp: "किसी विषय में निपुणता के लिए 'good at' का प्रयोग होता है।" },
+      { q: "Idiom: 'Under the weather'", opts: ["Enjoying rain", "Feeling slightly sick", "Very happy", "Travelling"], ans: 1, exp: "'Under the weather' का अर्थ थोड़ा बीमार महसूस करना है।" },
+      { q: "Correctly spelt word:", opts: ["Seperate", "Separate", "Seperete", "Saparate"], ans: 1, exp: "सही स्पेलिंग 'Separate' है।" },
+      { q: "Passive Voice: 'He killed a snake.'", opts: ["A snake was killed by him.", "A snake is killed by him.", "A snake were killed by him.", "A snake has been killed by him."], ans: 0, exp: "Simple Past Passive: was/were + V3." },
+      { q: "Synonym of 'RAPID':", opts: ["Slow", "Fast", "Lazy", "Weak"], ans: 1, exp: "'Rapid' का अर्थ तेज (Fast) होता है।" },
+      { q: "Antonym of 'GENEROUS':", opts: ["Kind", "Stingy", "Helpful", "Noble"], ans: 1, exp: "'Generous' (उदार) का विलोम 'Stingy' (कंजूस) है।" },
+      { q: "Fill in the blank: Bread and butter ____ his only food.", opts: ["is", "are", "were", "have"], ans: 0, exp: "'Bread and butter' एक ही भोजन का बोध कराता है, अतः singular verb 'is' लगेगा।" },
+      { q: "One Word: 'A person who speaks many languages'", opts: ["Polyglot", "Monolingual", "Orator", "Critic"], ans: 0, exp: "कई भाषाएँ बोलने वाले को 'Polyglot' कहते हैं।" }
+    ];
+
+    /*************************************************************************
+     * 4. DETERMINISTIC SEEDED GENERATOR FOR 50 SETS x 200 QUESTIONS
+     *************************************************************************/
+    function createRNG(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const randInt = (rng, min, max) => Math.floor(rng() * (max - min + 1)) + min;
+
+    function shuffleWithAnswer(rng, options, correctIdx) {
+      const tagged = options.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+      for (let i = tagged.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+      }
+      return { opts: tagged.map(t => t.text), ans: tagged.findIndex(t => t.isCorrect) };
+    }
+
+    function buildNumOpts(rng, correctVal, unit = '', steps = [2, 4, 5, 10, -2, -4, -5, -10]) {
+      const set = new Set([correctVal]);
+      let tries = 0;
+      while (set.size < 4 && tries < 40) {
+        tries++;
+        const cand = correctVal + steps[randInt(rng, 0, steps.length - 1)] * randInt(rng, 1, 3);
+        if (cand > 0 && cand !== correctVal) set.add(cand);
+      }
+      let fb = 1;
+      while (set.size < 4) set.add(correctVal + fb++);
+      return shuffleWithAnswer(rng, Array.from(set).map(v => `${v}${unit}`), 0);
+    }
+
+    function genMathsQ(rng, k) {
+      const t = k % 10;
+      if (t === 0) {
+        const p = [10, 15, 20, 25, 30, 40][randInt(rng, 0, 5)], b = randInt(rng, 4, 25) * 20, v = (p * b) / 100;
+        return { q: `${b} का ${p}% कितना होगा?`, ...buildNumOpts(rng, v, '', [5, 10, 15, -5, -10]), exp: `${b} × ${p}/100 = ${v}।` };
+      } else if (t === 1) {
+        const cp = randInt(rng, 4, 20) * 50, pr = [10, 20, 25, 30][randInt(rng, 0, 3)], sp = cp + (cp * pr) / 100;
+        return { q: `एक वस्तु का क्रय मूल्य ${cp} रु. है। ${pr}% लाभ पर बेचने पर विक्रय मूल्य क्या होगा?`, ...buildNumOpts(rng, sp, ' रु.', [20, 50, -20, -50]), exp: `SP = ${cp} × ${100 + pr}/100 = ${sp} रु.।` };
+      } else if (t === 2) {
+        const p = randInt(rng, 5, 20) * 200, r = randInt(rng, 4, 12), yr = randInt(rng, 2, 5), si = (p * r * yr) / 100;
+        return { q: `${p} रु. पर ${r}% वार्षिक दर से ${yr} वर्षों का साधारण ब्याज कितना होगा?`, ...buildNumOpts(rng, si, ' रु.', [40, 80, -40, -80]), exp: `SI = (${p}×${r}×${yr})/100 = ${si} रु.।` };
+      } else if (t === 3) {
+        const sp = randInt(rng, 5, 16) * 5, tm = randInt(rng, 2, 7), d = sp * tm;
+        return { q: `एक कार ${sp} किमी/घंटा की चाल से ${tm} घंटे में कितनी दूरी तय करेगी?`, ...buildNumOpts(rng, d, ' किमी', [10, 20, -10, -20]), exp: `दूरी = चाल × समय = ${sp} × ${tm} = ${d} किमी।` };
+      } else if (t === 4) {
+        const s = randInt(rng, 10, 45), st = randInt(rng, 2, 6), avg = s + 2 * st;
+        const arr = [s, s + st, avg, s + 3 * st, s + 4 * st];
+        return { q: `संख्याओं ${arr.join(', ')} का औसत क्या होगा?`, ...buildNumOpts(rng, avg, '', [1, 2, -1, -2]), exp: `क्रमागत संख्याओं का औसत मध्य संख्या = ${avg} है।` };
+      } else if (t === 5) {
+        const pairs = [[10, 15, 6], [12, 24, 8], [20, 30, 12], [15, 30, 10], [6, 12, 4]];
+        const [a, b, ansV] = pairs[randInt(rng, 0, pairs.length - 1)];
+        return { q: `A किसी काम को ${a} दिन में और B उसे ${b} दिन में करता है। दोनों मिलकर कितने दिन में करेंगे?`, ...buildNumOpts(rng, ansV, ' दिन', [1, 2, -1, -2]), exp: `समय = (${a}×${b})/(${a}+${b}) = ${ansV} दिन।` };
+      } else if (t === 6) {
+        const r1 = randInt(rng, 2, 5), r2 = randInt(rng, 3, 7), m = randInt(rng, 10, 35), tot = (r1 + r2) * m, pa = r1 * m;
+        return { q: `${tot} रु. को A और B में ${r1}:${r2} के अनुपात में बांटने पर A का हिस्सा क्या होगा?`, ...buildNumOpts(rng, pa, ' रु.', [10, 20, -10, -20]), exp: `A का हिस्सा = (${r1}/${r1 + r2}) × ${tot} = ${pa} रु.।` };
+      } else if (t === 7) {
+        const x = randInt(rng, 3, 12), v = x * x - 2;
+        return { q: `यदि x + 1/x = ${x} हो, तो x² + 1/x² का मान क्या होगा?`, ...buildNumOpts(rng, v, '', [2, 4, -2, -4]), exp: `x² + 1/x² = ${x}² - 2 = ${v}।` };
+      } else if (t === 8) {
+        const l = randInt(rng, 8, 22), b = randInt(rng, 5, 14), area = l * b;
+        return { q: `एक आयत की लंबाई ${l} सेमी और चौड़ाई ${b} सेमी है। इसका क्षेत्रफल क्या होगा?`, ...buildNumOpts(rng, area, ' वर्ग सेमी', [4, 8, -4, -8]), exp: `क्षेत्रफल = ${l} × ${b} = ${area} वर्ग सेमी।` };
+      } else {
+        const a = randInt(rng, 12, 35), b = randInt(rng, 5, 15), c = randInt(rng, 2, 6), v = a + b * c;
+        return { q: `सरल करें: ${a} + ${b} × ${c} = ?`, ...buildNumOpts(rng, v, '', [3, 5, -3, -5]), exp: `BODMAS से: ${a} + (${b}×${c}) = ${a} + ${b * c} = ${v}।` };
+      }
+    }
+
+    function genReasoningQ(rng, k) {
+      const t = k % 7;
+      if (t === 0) {
+        const s = randInt(rng, 3, 25), d = randInt(rng, 3, 11);
+        const seq = [s, s + d, s + 2 * d, s + 3 * d, s + 4 * d], v = s + 5 * d;
+        return { q: `श्रृंखला पूरी करें: ${seq.join(', ')}, ?`, ...buildNumOpts(rng, v, '', [1, 2, 3, -1, -2]), exp: `प्रत्येक पद में +${d} जोड़ा गया है। अतः ${seq[4]} + ${d} = ${v}।` };
+      } else if (t === 1) {
+        const s = randInt(rng, 2, 15), seq = [s, s + 2, s + 6, s + 12, s + 20], v = s + 30;
+        return { q: `अगली संख्या ज्ञात करें: ${seq.join(', ')}, ?`, ...buildNumOpts(rng, v, '', [2, 4, -2, -4]), exp: `अंतर +2, +4, +6, +8, +10 है। अतः ${seq[4]} + 10 = ${v}।` };
+      } else if (t === 2) {
+        const n1 = randInt(rng, 4, 9), n2 = randInt(rng, 5, 11), c = randInt(rng, 1, 3), v = n2 * n2 + c;
+        return { q: `सादृश्यता: ${n1} : ${n1 * n1 + c} :: ${n2} : ?`, ...buildNumOpts(rng, v, '', [1, 2, -1, -2]), exp: `नियम: n² + ${c}। अतः ${n2}² + ${c} = ${v}।` };
+      } else if (t === 3) {
+        const words = ["CAT", "DOG", "PEN", "SUN", "BAT", "MAP", "TOP", "RAM"];
+        const w = words[randInt(rng, 0, words.length - 1)], sh = randInt(rng, 1, 2);
+        const enc = (str, s) => str.split('').map(ch => String.fromCharCode(((ch.charCodeAt(0) - 65 + s) % 26) + 65)).join('');
+        const target = words[(words.indexOf(w) + 3) % words.length];
+        const ansStr = enc(target, sh);
+        return {
+          q: `यदि किसी कूट भाषा में '${w}' को '${enc(w, sh)}' लिखा जाता है, तो '${target}' को क्या लिखा जाएगा?`,
+          ...shuffleWithAnswer(rng, [ansStr, enc(target, sh + 1), enc(target, sh + 2), enc(target, sh + 3)], 0),
+          exp: `प्रत्येक अक्षर को +${sh} आगे बढ़ाया गया है।`
+        };
+      } else if (t === 4) {
+        const l = randInt(rng, 6, 18), r = randInt(rng, 7, 20), tot = l + r - 1;
+        return { q: `एक पंक्ति में रोहन बाएँ से ${l}वें और दाएँ से ${r}वें स्थान पर है। कुल कितने छात्र हैं?`, ...buildNumOpts(rng, tot, '', [1, 2, -1, -2]), exp: `कुल = (${l} + ${r}) - 1 = ${tot}।` };
+      } else if (t === 5) {
+        const sets = [
+          { opts: ["दिल्ली", "पटना", "जयपुर", "भारत"], ans: 3, exp: "भारत एक देश है, बाकी राजधानियाँ हैं।" },
+          { opts: ["सेब", "केला", "आलू", "अंगूर"], ans: 2, exp: "आलू सब्जी है, बाकी फल हैं।" },
+          { opts: ["गंगा", "यमुना", "गोदावरी", "हिमालय"], ans: 3, exp: "हिमालय पर्वत है, बाकी नदियाँ हैं।" },
+          { opts: ["जनवरी", "मार्च", "अप्रैल", "मई"], ans: 2, exp: "अप्रैल में 30 दिन होते हैं, बाकी में 31 दिन।" }
+        ];
+        const p = sets[randInt(rng, 0, sets.length - 1)];
+        return { q: "निम्नलिखित में से विषम (Odd One Out) चुनें:", ...shuffleWithAnswer(rng, p.opts, p.ans), exp: p.exp };
+      } else {
+        const pyth = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][randInt(rng, 0, 3)];
+        return { q: `सुमित पूर्व में ${pyth[0]} किमी और फिर उत्तर में ${pyth[1]} किमी चलता है। प्रारंभिक बिंदु से न्यूनतम दूरी क्या है?`, ...buildNumOpts(rng, pyth[2], ' किमी', [1, 2, -1, -2]), exp: `√(${pyth[0]}² + ${pyth[1]}²) = ${pyth[2]} किमी।` };
+      }
+    }
+
+    function generateDsssbSet(setNum) {
+      const rng = createRNG(setNum * 9973 + 2026);
+      const customStore = getCustomQuestionsStore();
+      const questions = [];
+      let qId = 1;
+
+      const pickStatic = (bank, count, sec) => {
+        const idxs = bank.map((_, i) => i);
+        for (let i = idxs.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+        }
+        for (let k = 0; k < count; k++) {
+          const item = bank[idxs[k % idxs.length]];
+          const sh = shuffleWithAnswer(rng, item.opts, item.ans);
+          questions.push({ id: qId++, sectionId: sec.id, sectionName: sec.name, q: item.q, opts: sh.opts, ans: sh.ans, exp: item.exp });
+        }
+      };
+
+      DSSSB_CONFIG.sections.forEach(sec => {
+        const startIdx = questions.length;
+        if (sec.id === 'ga') pickStatic(GA_BANK, sec.count, sec);
+        else if (sec.id === 'hindi') pickStatic(HINDI_BANK, sec.count, sec);
+        else if (sec.id === 'english') pickStatic(ENGLISH_BANK, sec.count, sec);
+        else if (sec.id === 'maths') {
+          for (let k = 0; k < sec.count; k++) {
+            questions.push({ id: qId++, sectionId: sec.id, sectionName: sec.name, ...genMathsQ(rng, k + setNum) });
+          }
+        } else if (sec.id === 'reasoning') {
+          for (let k = 0; k < sec.count; k++) {
+            questions.push({ id: qId++, sectionId: sec.id, sectionName: sec.name, ...genReasoningQ(rng, k + setNum) });
+          }
+        }
+
+        // Apply Admin Custom Questions for this Set + Section
+        const cKey = `set_${setNum}_${sec.id}`;
+        const cList = customStore[cKey];
+        if (Array.isArray(cList)) {
+          cList.forEach((cq, i) => {
+            if (i < sec.count) {
+              questions[startIdx + i] = {
+                ...questions[startIdx + i],
+                q: cq.q, opts: cq.opts, ans: cq.ans, exp: cq.exp || 'बिट्टू सर पैड ग्रुप द्वारा जोड़ा गया प्रश्न।'
+              };
+            }
+          });
+        }
+      });
+
+      return questions;
+    }
+
+    /*************************************************************************
+     * 5. APPLICATION STATE & NAVIGATION
+     *************************************************************************/
+    const appState = {
+      view: 'dashboard', // dashboard | instructions | exam | result | history
+      filterTab: 'all',  // all | free | paid | attempted
+      searchSet: '',
+      selectedSetNum: 1,
+      examSession: null,
+      timerInterval: null,
+      fontSizeLevel: 1, // 0: sm, 1: base, 2: lg
+      lastResultSetNum: null,
+      solutionFilter: 'all',
+      pendingAuthAction: null,
+      generatedOtp: null,
+      adminUnlocked: false,
+      adminTab: 'students'
+    };
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-red-600' : 'bg-slate-900';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 fade-in ${bg}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function openConfirmModal(title, bodyHtml, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-body').innerHTML = bodyHtml;
+      document.getElementById('confirm-ok-btn').onclick = () => { closeConfirmModal(); onOk(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    function setChromeVisibility(isExam) {
+      document.getElementById('top-strip').classList.toggle('hidden', isExam);
+      document.getElementById('main-navbar').classList.toggle('hidden', isExam);
+      document.getElementById('main-footer').classList.toggle('hidden', isExam);
+    }
+
+    function navigateTo(view) {
+      if (appState.timerInterval) { clearInterval(appState.timerInterval); appState.timerInterval = null; }
+      appState.view = view;
+      setChromeVisibility(view === 'exam');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function applyContactSettingsToDom() {
+      const s = getSettings();
+      const waDigits = s.whatsapp.replace(/\D/g, '');
+      const tgUser = s.telegram.replace(/^@/, '');
+      document.getElementById('top-tg-text').textContent = '@' + tgUser;
+      document.getElementById('top-tg-link').href = `https://t.me/${tgUser}`;
+      document.getElementById('top-wa-text').textContent = s.whatsapp;
+      document.getElementById('top-wa-link').href = `https://wa.me/91${waDigits}`;
+    }
+
+    /*************************************************************************
+     * 6. AUTHENTICATION (PHONE OTP + GMAIL)
+     *************************************************************************/
+    function renderNavbarAuth() {
+      const box = document.getElementById('navbar-auth-area');
+      const user = getCurrentUser();
+      if (!user) {
+        box.innerHTML = `
+          <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-right-to-bracket"></i> लॉगिन करें
+          </button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="relative">
+            <button onclick="document.getElementById('profile-dropdown').classList.toggle('hidden')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+              <div class="w-7 h-7 rounded-full bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center uppercase">${user.name.charAt(0)}</div>
+              <div class="hidden sm:block text-left leading-tight">
+                <div class="text-xs font-extrabold text-white max-w-[100px] truncate">${user.name}</div>
+                <div class="text-[10px] font-bold ${user.isPro ? 'text-emerald-400' : 'text-amber-300'}">${user.isPro ? 'PRO UNLOCKED' : 'FREE USER'}</div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 fade-in">
+              <div class="p-3.5 bg-slate-50 border-b border-slate-200">
+                <div class="text-sm font-extrabold text-slate-900 truncate">${user.name}</div>
+                <div class="text-xs text-slate-500 truncate">${user.phone ? '+91 ' + user.phone : user.email}</div>
+                <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${user.isPro ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                  ${user.isPro ? 'PRO MEMBER (All 50 Sets)' : 'FREE PLAN (2 Sets)'}
+                </span>
+              </div>
+              <div class="p-1.5 space-y-1 text-xs font-bold">
+                <button onclick="document.getElementById('profile-dropdown').classList.add('hidden'); navigateTo('history');" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-tbBlue w-4"></i> मेरा टेस्ट इतिहास
+                </button>
+                ${!user.isPro ? `
+                  <button onclick="document.getElementById('profile-dropdown').classList.add('hidden'); openPaymentModal();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-amber-50 text-amber-700 flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-amber-500 w-4"></i> सभी 50 सेट अनलॉक करें
+                  </button>
+                ` : ''}
+                <button onclick="logoutUser()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 text-red-600 flex items-center gap-2">
+                  <i class="fa-solid fa-right-from-bracket w-4"></i> लॉगआउट (Logout)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openAuthModal(pendingAction = null) {
+      appState.pendingAuthAction = pendingAction;
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchAuthTab('phone');
+    }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+    function switchAuthTab(tab) {
+      const isPhone = tab === 'phone';
+      document.getElementById('auth-panel-phone').classList.toggle('hidden', !isPhone);
+      document.getElementById('auth-panel-gmail').classList.toggle('hidden', isPhone);
+      document.getElementById('tab-btn-phone').className = isPhone
+        ? 'py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-tbNavy shadow-sm'
+        : 'py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900';
+      document.getElementById('tab-btn-gmail').className = !isPhone
+        ? 'py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-tbNavy shadow-sm'
+        : 'py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900';
+    }
+
+    function sendDemoOtp() {
+      const name = document.getElementById('phone-name').value.trim();
+      const phone = document.getElementById('phone-number').value.trim();
+      if (!name) return showToast('कृपया अपना पूरा नाम दर्ज करें।', 'error');
+      if (!/^[6-9]\d{9}$/.test(phone)) return showToast('कृपया सही 10-अंकों का भारतीय मोबाइल नंबर दर्ज करें।', 'error');
+
+      const otp = String(Math.floor(1000 + Math.random() * 9000));
+      appState.generatedOtp = otp;
+      document.getElementById('demo-otp-value').textContent = otp;
+      document.getElementById('phone-otp-section').classList.remove('hidden');
+      document.getElementById('send-otp-btn').textContent = 'OTP फिर से भेजें';
+      showToast(`Demo OTP: ${otp} (ऊपर बॉक्स में दर्ज करें)`, 'info');
+    }
+
+    function verifyPhoneOtpAndLogin() {
+      const name = document.getElementById('phone-name').value.trim();
+      const phone = document.getElementById('phone-number').value.trim();
+      const entered = document.getElementById('phone-otp-input').value.trim();
+      if (entered !== appState.generatedOtp) return showToast('गलत OTP! कृपया ऊपर दिखाया गया Demo OTP दर्ज करें।', 'error');
+
+      const uid = 'phone_' + phone;
+      const existing = getAllUsers()[uid];
+      const userObj = existing ? { ...existing, name } : {
+        uid, name, phone, email: '', authType: 'phone', isPro: false,
+        pendingUtr: '', attempts: {}, createdAt: new Date().toLocaleString('hi-IN')
+      };
+      saveUserRecord(userObj);
+      setCurrentUser(uid);
+      closeAuthModal();
+      showToast(`स्वागत है, ${name}! लॉगिन सफल रहा।`, 'success');
+      if (appState.pendingAuthAction) { const fn = appState.pendingAuthAction; appState.pendingAuthAction = null; fn(); }
+      else renderApp();
+    }
+
+    function loginWithGmail() {
+      const name = document.getElementById('gmail-name').value.trim();
+      const email = document.getElementById('gmail-email').value.trim().toLowerCase();
+      const pass = document.getElementById('gmail-pass').value.trim();
+      if (!name) return showToast('कृपया अपना नाम दर्ज करें।', 'error');
+      if (!/^[^\s@]+@gmail\.com$/.test(email)) return showToast('कृपया मान्य @gmail.com पता दर्ज करें।', 'error');
+      if (pass.length < 4) return showToast('पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।', 'error');
+
+      const uid = 'gmail_' + email.replace(/[^a-z0-9]/g, '_');
+      const existing = getAllUsers()[uid];
+      const userObj = existing ? { ...existing, name } : {
+        uid, name, phone: '', email, authType: 'gmail', isPro: false,
+        pendingUtr: '', attempts: {}, createdAt: new Date().toLocaleString('hi-IN')
+      };
+      saveUserRecord(userObj);
+      setCurrentUser(uid);
+      closeAuthModal();
+      showToast(`स्वागत है, ${name}! Gmail लॉगिन सफल रहा।`, 'success');
+      if (appState.pendingAuthAction) { const fn = appState.pendingAuthAction; appState.pendingAuthAction = null; fn(); }
+      else renderApp();
+    }
+
+    function logoutUser() {
+      setCurrentUser(null);
+      showToast('आप सफलतापूर्वक लॉगआउट हो गए हैं।', 'info');
+      navigateTo('dashboard');
+    }
+
+    /*************************************************************************
+     * 7. PAYTM QR CODE PAYMENT & UNLOCK LOGIC
+     *************************************************************************/
+    function openPaymentModal() {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal(() => openPaymentModal());
+        return showToast('सभी 50 सेट अनलॉक करने के लिए पहले लॉगिन करें।', 'info');
+      }
+      const s = getSettings();
+      document.getElementById('pay-modal-price').textContent = s.price;
+      document.getElementById('pay-modal-upi').textContent = s.upiId;
+      const waDigits = s.whatsapp.replace(/\D/g, '');
+      const tgUser = s.telegram.replace(/^@/, '');
+      document.getElementById('pay-wa-btn').href = `https://wa.me/91${waDigits}?text=${encodeURIComponent(`नमस्ते बिट्टू सर, मैंने DSSSB MTS 50 Sets के लिए ₹${s.price} का पेमेंट किया है। मेरा नाम: ${user.name}`)}`;
+      document.getElementById('pay-wa-btn').innerHTML = `<i class="fa-brands fa-whatsapp text-base text-emerald-600"></i> WhatsApp: ${s.whatsapp}`;
+      document.getElementById('pay-tg-btn').href = `https://t.me/${tgUser}`;
+      document.getElementById('pay-tg-btn').innerHTML = `<i class="fa-brands fa-telegram text-base text-sky-500"></i> Telegram: @${tgUser}`;
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=Bittu%20Sir%20Paid%20Group&am=${s.price}&cu=INR`;
+      document.getElementById('upi-deep-link').href = upiUri;
+
+      const customWrap = document.getElementById('custom-qr-wrapper');
+      const qrBox = document.getElementById('paytm-qr-canvas');
+      qrBox.innerHTML = '';
+
+      if (s.customQrDataUrl) {
+        document.getElementById('custom-qr-img').src = s.customQrDataUrl;
+        customWrap.classList.remove('hidden');
+        qrBox.classList.add('hidden');
+      } else {
+        customWrap.classList.add('hidden');
+        qrBox.classList.remove('hidden');
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrBox, { text: upiUri, width: 185, height: 185, colorDark: '#002970', colorLight: '#ffffff' });
+        }
+      }
+
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+    function closePaymentModal() { document.getElementById('payment-modal').classList.add('hidden'); }
+
+    function copyUpiId() {
+      const upi = getSettings().upiId;
+      const ta = document.createElement('textarea');
+      ta.value = upi;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('UPI ID कॉपी हो गया: ' + upi, 'success');
+      } catch {
+        showToast('कॉपी करने में समस्या आई।', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function submitUtrRequest() {
+      const user = getCurrentUser();
+      if (!user) return openAuthModal();
+      const utr = document.getElementById('utr-input').value.trim();
+      if (utr.length < 8) return showToast('कृपया सही 12-अंकों का UTR / Transaction ID दर्ज करें।', 'error');
+      user.pendingUtr = utr;
+      user.utrTime = new Date().toLocaleString('hi-IN');
+      saveUserRecord(user);
+      document.getElementById('utr-input').value = '';
+      closePaymentModal();
+      showToast('UTR सबमिट हो गया! एडमिन सत्यापन के बाद सभी 50 सेट अनलॉक हो जाएंगे।', 'success');
+      renderApp();
+    }
+
+    function applyVipUnlockCode() {
+      const user = getCurrentUser();
+      if (!user) return openAuthModal();
+      const code = document.getElementById('vip-code-input').value.trim().toUpperCase();
+      const s = getSettings();
+      if (code === s.vipCode.toUpperCase() || code === 'DSSSB50') {
+        user.isPro = true;
+        user.pendingUtr = '';
+        saveUserRecord(user);
+        renderNavbarAuth();
+        document.getElementById('vip-code-input').value = '';
+        closePaymentModal();
+        showToast('बधाई हो! आपके सभी 50 DSSSB MTS सेट्स अनलॉक हो गए हैं।', 'success');
+        renderApp();
+      } else {
+        showToast('अमान्य VIP Code! कृपया बिट्टू सर से सही कोड प्राप्त करें।', 'error');
+      }
+    }
+
+    /*************************************************************************
+     * 8. DASHBOARD, INSTRUCTIONS, CBT EXAM & RESULT VIEWS
+     *************************************************************************/
+    function handleSetClick(setNum) {
+      const isFree = DSSSB_CONFIG.freeSets.includes(setNum);
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal(() => handleSetClick(setNum));
+        return showToast('टेस्ट शुरू करने के लिए पहले फोन नंबर या Gmail से लॉगिन करें।', 'info');
+      }
+      if (!isFree && !user.isPro) {
+        return openPaymentModal();
+      }
+      appState.selectedSetNum = setNum;
+      navigateTo('instructions');
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (appState.view === 'dashboard') root.innerHTML = renderDashboardView();
+      else if (appState.view === 'instructions') root.innerHTML = renderInstructionsView();
+      else if (appState.view === 'exam') renderExamView(root);
+      else if (appState.view === 'result') root.innerHTML = renderResultView();
+      else if (appState.view === 'history') root.innerHTML = renderHistoryView();
+    }
+
+    function renderDashboardView() {
+      const user = getCurrentUser();
+      const s = getSettings();
+      const attempts = user?.attempts || {};
+      const attemptedCount = Object.keys(attempts).length;
+
+      let sets = Array.from({ length: 50 }, (_, i) => i + 1);
+      if (appState.filterTab === 'free') sets = sets.filter(n => DSSSB_CONFIG.freeSets.includes(n));
+      else if (appState.filterTab === 'paid') sets = sets.filter(n => !DSSSB_CONFIG.freeSets.includes(n));
+      else if (appState.filterTab === 'attempted') sets = sets.filter(n => !!attempts[n]);
+
+      if (appState.searchSet.trim()) {
+        const q = appState.searchSet.trim().toLowerCase();
+        sets = sets.filter(n => String(n).includes(q) || `set ${n}`.includes(q));
+      }
+
       return `
-        <div class="border rounded-xl p-3 bg-slate-50 text-xs">
-          <div class="flex justify-between font-extrabold mb-1"><span>प्रश्न ${q.num} (${q.sec})</span><span>${st}</span></div>
-          <p class="font-bold text-slate-900 mb-1">${q.q}</p>
-          <p class="text-emerald-800 font-extrabold">सही उत्तर: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</p>
-          <p class="text-slate-600 mt-1"><b>व्याख्या:</b> ${q.exp}</p>
+        <div class="fade-in">
+          <!-- Hero Banner -->
+          <section class="bg-gradient-to-br from-tbNavy via-slate-900 to-sky-950 text-white py-8 sm:py-11 px-4">
+            <div class="max-w-7xl mx-auto">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-bolt"></i> लेटेस्ट DSSSB MTS पैटर्न • 200 प्रश्न • 200 अंक • 120 मिनट
+                  </span>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                    DSSSB MTS <span class="text-cyan-400">50 Full Mock Test Series</span>
+                  </h1>
+                  <p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                    <strong>बिट्टू सर पैड ग्रुप</strong> द्वारा तैयार 50 फुल-लेंथ मॉक टेस्ट। <strong>Set 1 और Set 2 बिल्कुल FREE</strong> हैं! सभी 5 सेक्शन (GA, Reasoning, Maths, Hindi, English) और नेगेटिव मार्किंग (-0.25) के साथ असली CBT अनुभव।
+                  </p>
+                  <div class="flex flex-wrap items-center gap-2.5 mt-5">
+                    <button onclick="handleSetClick(1)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+                      <i class="fa-solid fa-play mr-1"></i> फ्री टेस्ट (Set 01) दें
+                    </button>
+                    ${(!user || !user.isPro) ? `
+                      <button onclick="openPaymentModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+                        <i class="fa-solid fa-crown mr-1"></i> सभी 50 सेट अनलॉक करें (₹${s.price})
+                      </button>
+                    ` : `
+                      <span class="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-circle-check mr-1"></i> PRO Active — सभी 50 सेट अनलॉक हैं
+                      </span>
+                    `}
+                  </div>
+                </div>
+
+                <!-- Exam Pattern Card -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 w-full lg:w-96 shrink-0">
+                  <div class="text-xs font-extrabold text-cyan-300 uppercase mb-2.5">DSSSB MTS Exam Pattern (200 Qs)</div>
+                  <div class="space-y-1.5 text-xs">
+                    ${DSSSB_CONFIG.sections.map(sec => `
+                      <div class="flex items-center justify-between py-1 border-b border-white/10 last:border-0">
+                        <span class="text-slate-200 font-semibold">${sec.name}</span>
+                        <span class="font-extrabold text-cyan-300">${sec.count} Qs</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Sets Dashboard -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  ['all', 'सभी सेट (50)'],
+                  ['free', 'फ्री टेस्ट (2)'],
+                  ['paid', 'प्रीमियम सेट (48)'],
+                  ['attempted', `Attempted (${attemptedCount})`]
+                ].map(([k, lbl]) => `
+                  <button onclick="appState.filterTab='${k}'; renderApp();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${appState.filterTab === k ? 'bg-tbNavy text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    ${lbl}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="relative w-full md:w-56">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" value="${appState.searchSet}" oninput="appState.searchSet=this.value; renderApp();" placeholder="सेट नंबर खोजें (1-50)..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-cyan-500 outline-none" />
+              </div>
+            </div>
+
+            <!-- Sets Grid -->
+            ${sets.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-2"></i>
+                <p class="text-sm font-bold text-slate-600">इस श्रेणी में कोई सेट नहीं मिला।</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${sets.map(num => {
+                  const isFree = DSSSB_CONFIG.freeSets.includes(num);
+                  const isUnlocked = isFree || (user && user.isPro);
+                  const att = attempts[num];
+                  const pad = String(num).padStart(2, '0');
+                  return `
+                    <div class="bg-white rounded-2xl border ${isUnlocked ? 'border-slate-200 hover:border-cyan-400' : 'border-slate-200/90 hover:border-amber-400'} p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          ${isFree
+                            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">FREE</span>`
+                            : (user?.isPro
+                                ? `<span class="px-2 py-0.5 rounded-md bg-cyan-50 text-sky-700 border border-cyan-200 text-[11px] font-extrabold">PRO UNLOCKED</span>`
+                                : `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-extrabold"><i class="fa-solid fa-lock mr-1 text-[10px]"></i>PAID / PRO</span>`
+                              )
+                          }
+                          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">Hindi & Eng</span>
+                          ${att ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Score: ${att.score}/200</span>` : ''}
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900">DSSSB MTS Full Mock Test — Set ${pad}</h3>
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 font-semibold">
+                          <span><i class="fa-regular fa-circle-question text-sky-500 mr-1"></i>200 Qs</span>
+                          <span><i class="fa-regular fa-star text-amber-500 mr-1"></i>200 Marks</span>
+                          <span><i class="fa-regular fa-clock text-emerald-500 mr-1"></i>120 Mins</span>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${!isUnlocked ? `
+                          <button onclick="handleSetClick(${num})" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs font-extrabold shadow flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> Unlock Now
+                          </button>
+                        ` : att ? `
+                          <button onclick="viewSavedResult(${num})" class="px-3.5 py-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-extrabold hover:bg-sky-100">Analysis</button>
+                          <button onclick="handleSetClick(${num})" class="px-4 py-2.5 rounded-xl bg-tbBlue hover:bg-sky-700 text-white text-xs font-extrabold shadow">Reattempt</button>
+                        ` : `
+                          <button onclick="handleSetClick(${num})" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold shadow flex items-center justify-center gap-1.5">
+                            Start Now <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                          </button>
+                        `}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
         </div>
       `;
-    }).join("");
-
-    document.getElementById("dsssb-result-modal").classList.remove("hidden");
-  };
-
-  window.openDsssbQrModal = () => document.getElementById("dsssb-qr-modal").classList.remove("hidden");
-  window.closeDsssbQrModal = () => document.getElementById("dsssb-qr-modal").classList.add("hidden");
-
-  window.unlockDsssbTests = async () => {
-    const utr = document.getElementById("dsssb-utr-input").value.trim();
-    if (utr.length < 10) return alert("कृपया Paytm पेमेंट के बाद प्राप्त 12 अंकों का सही UTR नंबर डालें।");
-    if (!dsssbUser) {
-      closeDsssbQrModal();
-      if (typeof window.openLoginModal === "function") window.openLoginModal();
-      return alert("कृपया पहले लॉगिन करें।");
     }
 
-    const oneYearExp = Date.now() + (365 * 24 * 60 * 60 * 1000);
-    try {
-      await updateDoc(doc(db, "users", dsssbUser.uid), {
-        isPaid: true,
-        paymentUtr: utr,
-        paidAmount: 200,
-        passExpiresAt: oneYearExp,
-        paidAt: serverTimestamp()
-      });
-      await addDoc(collection(db, "payments"), {
-        uid: dsssbUser.uid,
-        name: dsssbUser.displayName || "Student",
-        email: dsssbUser.email || dsssbUser.phoneNumber || "",
-        exam: "DSSSB MTS 50 Tests",
-        utr: utr,
-        amount: 200,
-        createdAt: serverTimestamp()
+    function renderInstructionsView() {
+      const pad = String(appState.selectedSetNum).padStart(2, '0');
+      return `
+        <div class="max-w-4xl mx-auto px-4 py-7 fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+            <div class="bg-tbNavy text-white p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-cyan-400 uppercase">बिट्टू सर पैड ग्रुप — CBT निर्देश</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">DSSSB MTS Full Mock Test — Set ${pad}</h2>
+              </div>
+              <button onclick="navigateTo('dashboard')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">
+                <i class="fa-solid fa-arrow-left mr-1"></i> वापस जाएं
+              </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">कुल प्रश्न</div><div class="text-lg font-extrabold">200</div></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">कुल अंक</div><div class="text-lg font-extrabold">200</div></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">समय</div><div class="text-lg font-extrabold text-sky-700">120 मिनट</div></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">मार्किंग</div><div class="text-lg font-extrabold text-emerald-700">+1 / -0.25</div></div>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+                <li>इस टेस्ट में 5 सेक्शन (GA, Reasoning, Maths, Hindi, English) हैं, प्रत्येक में 40 प्रश्न हैं।</li>
+                <li>प्रत्येक सही उत्तर के लिए <strong>+1 अंक</strong> और गलत उत्तर के लिए <strong>-0.25 अंक</strong> काटे जाएंगे।</li>
+                <li>समय समाप्त होने पर टेस्ट अपने-आप सबमिट हो जाएगा।</li>
+              </ul>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                <button onclick="navigateTo('dashboard')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm">रद्द करें</button>
+                <button onclick="startExamSession()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-sm shadow-lg">
+                  <i class="fa-solid fa-play mr-1.5"></i> टेस्ट शुरू करें (Start Test)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startExamSession() {
+      const questions = generateDsssbSet(appState.selectedSetNum);
+      appState.examSession = {
+        setNum: appState.selectedSetNum,
+        questions,
+        answers: new Array(questions.length).fill(null),
+        statuses: new Array(questions.length).fill('not-visited'),
+        currentIndex: 0,
+        remainingSec: DSSSB_CONFIG.durationMin * 60,
+        totalDurationSec: DSSSB_CONFIG.durationMin * 60,
+        paused: false,
+        paletteOpenMobile: false
+      };
+      appState.examSession.statuses[0] = 'not-answered';
+      navigateTo('exam');
+      appState.timerInterval = setInterval(() => {
+        const s = appState.examSession;
+        if (!s || s.paused) return;
+        s.remainingSec--;
+        const el = document.getElementById('cbt-timer');
+        if (el) el.textContent = formatTime(s.remainingSec);
+        if (s.remainingSec <= 0) {
+          clearInterval(appState.timerInterval);
+          showToast('समय समाप्त! टेस्ट स्वतः सबमिट हो रहा है।', 'info');
+          submitExamFinal();
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderExamView(root) {
+      const sess = appState.examSession;
+      const q = sess.questions[sess.currentIndex];
+      const sel = sess.answers[sess.currentIndex];
+      const pad = String(sess.setNum).padStart(2, '0');
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const fontCls = appState.fontSizeLevel === 0 ? 'text-sm' : appState.fontSizeLevel === 2 ? 'text-lg sm:text-xl' : 'text-base sm:text-lg';
+
+      const curSecIdx = Math.floor(sess.currentIndex / 40);
+      const secStart = curSecIdx * 40;
+      const secEnd = secStart + 40;
+
+      const counts = { answered: 0, notAnswered: 0, marked: 0, notVisited: 0 };
+      sess.statuses.forEach(st => {
+        if (st === 'answered') counts.answered++;
+        else if (st === 'not-answered') counts.notAnswered++;
+        else if (st === 'marked' || st === 'answered-marked') counts.marked++;
+        else counts.notVisited++;
       });
 
-      dsssbPaid = true;
-      document.getElementById("dsssb-pass-badge").textContent = "✅ VIP ACTIVE (सभी 50 टेस्ट अनलॉक)";
-      document.getElementById("dsssb-unlock-top-btn").classList.add("hidden");
-      renderDsssbFiftyTests();
-      closeDsssbQrModal();
-      alert("🎉 बधाई हो! ₹200 पेमेंट सत्यापित हो गया है। अब DSSSB MTS के सभी 50 मॉक टेस्ट खुल गए हैं!");
-    } catch (e) {
-      alert("त्रुटि: " + e.message);
+      root.innerHTML = `
+        <div class="h-screen flex flex-col bg-tbBg overflow-hidden">
+          <!-- Top CBT Bar -->
+          <header class="bg-tbNavy text-white px-3 sm:px-5 h-14 flex items-center justify-between gap-2 shrink-0 shadow">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-award text-sm"></i></div>
+              <div class="truncate">
+                <div class="text-xs sm:text-sm font-extrabold truncate">DSSSB MTS — Set ${pad}</div>
+                <div class="text-[10px] text-slate-400 hidden sm:block">बिट्टू सर पैड ग्रुप CBT</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <div class="bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 font-mono font-extrabold text-xs sm:text-sm text-cyan-300">
+                <i class="fa-regular fa-clock mr-1"></i><span id="cbt-timer">${formatTime(sess.remainingSec)}</span>
+              </div>
+              <button onclick="appState.fontSizeLevel=Math.max(0,appState.fontSizeLevel-1);renderApp();" class="hidden sm:inline-block px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A-</button>
+              <button onclick="appState.fontSizeLevel=Math.min(2,appState.fontSizeLevel+1);renderApp();" class="hidden sm:inline-block px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A+</button>
+              <button onclick="appState.examSession.paused=!appState.examSession.paused;renderApp();" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">
+                <i class="fa-solid ${sess.paused ? 'fa-play text-emerald-400' : 'fa-pause text-amber-400'}"></i>
+              </button>
+              <button onclick="appState.examSession.paletteOpenMobile=!appState.examSession.paletteOpenMobile;renderApp();" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold">पैलेट</button>
+              <button onclick="confirmSubmitExam()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold">Submit</button>
+            </div>
+          </header>
+
+          <!-- Main CBT Workspace -->
+          <div class="flex-1 flex overflow-hidden relative">
+            <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+              <!-- 5 Section Tabs -->
+              <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0">
+                ${DSSSB_CONFIG.sections.map((sec, idx) => {
+                  const st = idx * 40;
+                  const active = idx === curSecIdx;
+                  return `
+                    <button onclick="jumpToQuestion(${st})" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${active ? 'bg-tbBlue text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                      ${sec.short} (${st + 1}-${st + 40})
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Question Area -->
+              <div class="flex-1 overflow-y-auto p-3.5 sm:p-6">
+                ${sess.paused ? `
+                  <div class="max-w-sm mx-auto my-16 bg-white rounded-2xl border p-7 text-center shadow">
+                    <i class="fa-solid fa-circle-pause text-5xl text-amber-500 mb-3"></i>
+                    <h3 class="text-lg font-extrabold">टेस्ट रुका हुआ है</h3>
+                    <button onclick="appState.examSession.paused=false;renderApp();" class="mt-4 px-6 py-2.5 rounded-xl bg-tbBlue text-white font-bold text-sm">Resume</button>
+                  </div>
+                ` : `
+                  <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                      <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">प्रश्न ${sess.currentIndex + 1} / 200</span>
+                      <div class="flex items-center gap-1.5 text-xs font-bold">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">+1</span>
+                        <span class="px-2 py-0.5 rounded bg-red-50 text-red-600 border border-red-200">-0.25</span>
+                      </div>
+                    </div>
+                    <div class="${fontCls} font-bold text-slate-900 leading-relaxed my-4 whitespace-pre-line">${q.q}</div>
+                    <div class="space-y-2.5">
+                      ${q.opts.map((opt, oIdx) => {
+                        const isSel = sel === oIdx;
+                        return `
+                          <button onclick="selectOption(${oIdx})" class="w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${isSel ? 'border-tbBlue bg-sky-50' : 'border-slate-200 hover:bg-slate-50'}">
+                            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel ? 'bg-tbBlue text-white' : 'bg-slate-100 text-slate-700'}">${optLabels[oIdx]}</span>
+                            <span class="text-sm sm:text-base font-semibold text-slate-800">${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `}
+              </div>
+
+              <!-- Bottom Bar -->
+              <div class="bg-white border-t border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">
+                    <i class="fa-solid fa-bookmark mr-1"></i>Review
+                  </button>
+                  <button onclick="clearCurrentResponse()" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">Clear</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="prevQuestion()" ${sess.currentIndex === 0 ? 'disabled' : ''} class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 disabled:opacity-40 text-xs font-bold">Prev</button>
+                  <button onclick="saveAndNext()" class="px-5 py-2 rounded-xl bg-tbBlue hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow">Save & Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Palette Sidebar -->
+            <aside class="${sess.paletteOpenMobile ? 'fixed inset-y-0 right-0 z-50 flex' : 'hidden lg:flex'} w-80 max-w-[85vw] bg-white border-l border-slate-200 flex-col shadow-2xl lg:shadow-none">
+              <div class="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800">Section Palette (${secStart + 1} - ${secEnd})</span>
+                <button onclick="appState.examSession.paletteOpenMobile=false;renderApp();" class="lg:hidden p-1 text-slate-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 p-2.5 border-b border-slate-200 text-[11px] font-bold">
+                <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded bg-emerald-600 text-white flex items-center justify-center text-[10px]">${counts.answered}</span> Answered</div>
+                <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center text-[10px]">${counts.notAnswered}</span> Not Ans</div>
+                <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">${counts.marked}</span> Marked</div>
+                <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">${counts.notVisited}</span> Not Visited</div>
+              </div>
+              <div class="flex-1 overflow-y-auto p-3">
+                <div class="grid grid-cols-5 gap-2">
+                  ${Array.from({ length: 40 }, (_, i) => {
+                    const idx = secStart + i;
+                    return `<button onclick="jumpToQuestion(${idx});appState.examSession.paletteOpenMobile=false;renderApp();" class="palette-btn status-${sess.statuses[idx]} ${idx === sess.currentIndex ? 'palette-current' : ''}">${idx + 1}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="p-3 border-t border-slate-200 bg-slate-50">
+                <button onclick="confirmSubmitExam()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">Submit Test</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
     }
-  };
-</script>
-<!-- =============================================================================================== -->
+
+    function selectOption(o) { appState.examSession.answers[appState.examSession.currentIndex] = o; appState.examSession.statuses[appState.examSession.currentIndex] = 'answered'; renderApp(); }
+    function clearCurrentResponse() { appState.examSession.answers[appState.examSession.currentIndex] = null; appState.examSession.statuses[appState.examSession.currentIndex] = 'not-answered'; renderApp(); }
+    function jumpToQuestion(idx) { appState.examSession.currentIndex = idx; if (appState.examSession.statuses[idx] === 'not-visited') appState.examSession.statuses[idx] = 'not-answered'; renderApp(); }
+    function prevQuestion() { if (appState.examSession.currentIndex > 0) jumpToQuestion(appState.examSession.currentIndex - 1); }
+    function saveAndNext() {
+      const s = appState.examSession, i = s.currentIndex;
+      s.statuses[i] = s.answers[i] !== null ? 'answered' : 'not-answered';
+      if (i < s.questions.length - 1) jumpToQuestion(i + 1); else renderApp();
+    }
+    function markForReviewAndNext() {
+      const s = appState.examSession, i = s.currentIndex;
+      s.statuses[i] = s.answers[i] !== null ? 'answered-marked' : 'marked';
+      if (i < s.questions.length - 1) jumpToQuestion(i + 1); else renderApp();
+    }
+
+    function confirmSubmitExam() {
+      const s = appState.examSession;
+      const ans = s.answers.filter(a => a !== null).length;
+      openConfirmModal('टेस्ट सबमिट करें?', `<p>आपने <strong>${ans}</strong> प्रश्नों के उत्तर दिए हैं और <strong>${200 - ans}</strong> छोड़े हैं। क्या आप सबमिट करना चाहते हैं?</p>`, submitExamFinal);
+    }
+
+    function submitExamFinal() {
+      if (appState.timerInterval) { clearInterval(appState.timerInterval); appState.timerInterval = null; }
+      const s = appState.examSession;
+      let correct = 0, wrong = 0, skipped = 0;
+      const secStats = DSSSB_CONFIG.sections.map(sec => ({ id: sec.id, name: sec.name, correct: 0, wrong: 0, skipped: 0, score: 0 }));
+
+      s.questions.forEach((q, idx) => {
+        const ua = s.answers[idx];
+        const st = secStats.find(x => x.id === q.sectionId);
+        if (ua === null) { skipped++; st.skipped++; }
+        else if (ua === q.ans) { correct++; st.correct++; st.score += 1; }
+        else { wrong++; st.wrong++; st.score -= 0.25; }
+      });
+
+      const score = Number((correct - wrong * 0.25).toFixed(2));
+      const att = correct + wrong;
+      const accuracy = att > 0 ? Math.round((correct / att) * 100) : 0;
+      const record = {
+        setNum: s.setNum, score, correct, wrong, skipped, accuracy,
+        percentile: score <= 0 ? 12.0 : Math.min(99.8, Number(((score / 200) * 100 + 15).toFixed(1))),
+        timeTakenSec: s.totalDurationSec - s.remainingSec,
+        secStats, answers: s.answers, timestamp: new Date().toLocaleString('hi-IN')
+      };
+
+      const user = getCurrentUser();
+      if (user) {
+        user.attempts = user.attempts || {};
+        user.attempts[s.setNum] = record;
+        saveUserRecord(user);
+      }
+      appState.lastResultSetNum = s.setNum;
+      appState.solutionFilter = 'all';
+      navigateTo('result');
+    }
+
+    function viewSavedResult(setNum) { appState.lastResultSetNum = setNum; appState.solutionFilter = 'all'; navigateTo('result'); }
+
+    function renderResultView() {
+      const user = getCurrentUser();
+      const rec = user?.attempts?.[appState.lastResultSetNum];
+      if (!rec) return `<div class="p-10 text-center font-bold">परिणाम नहीं मिला। <button onclick="navigateTo('dashboard')" class="text-tbBlue underline">वापस जाएं</button></div>`;
+
+      const qs = generateDsssbSet(rec.setNum);
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const filtered = qs.map((q, i) => ({ q, i, ua: rec.answers[i] })).filter(x => {
+        if (appState.solutionFilter === 'correct') return x.ua === x.q.ans;
+        if (appState.solutionFilter === 'wrong') return x.ua !== null && x.ua !== x.q.ans;
+        if (appState.solutionFilter === 'skipped') return x.ua === null;
+        return true;
+      });
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 py-7 fade-in space-y-6">
+          <div class="bg-gradient-to-r from-tbNavy to-sky-900 rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div>
+              <div class="text-xs font-bold text-cyan-300">बिट्टू सर पैड ग्रुप — DSSSB MTS Scorecard</div>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5">DSSSB MTS Full Mock Test — Set ${String(rec.setNum).padStart(2, '0')}</h1>
+            </div>
+            <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">सभी 50 सेट देखें</button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500 font-bold">कुल स्कोर</div><div class="text-2xl font-extrabold text-tbBlue">${rec.score} <span class="text-xs text-slate-400">/ 200</span></div></div>
+            <div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500 font-bold">Accuracy</div><div class="text-2xl font-extrabold text-emerald-600">${rec.accuracy}%</div></div>
+            <div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500 font-bold">सही / गलत / छोड़े</div><div class="text-lg font-extrabold mt-1"><span class="text-emerald-600">${rec.correct}</span> / <span class="text-red-600">${rec.wrong}</span> / <span class="text-slate-400">${rec.skipped}</span></div></div>
+            <div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500 font-bold">समय</div><div class="text-2xl font-extrabold">${formatTime(rec.timeTakenSec)}</div></div>
+            <div class="bg-white p-4 rounded-2xl border col-span-2 lg:col-span-1"><div class="text-xs text-slate-500 font-bold">Percentile</div><div class="text-2xl font-extrabold text-purple-600">${rec.percentile}%ile</div></div>
+          </div>
+
+          <!-- 5-Section Table -->
+          <div class="bg-white rounded-2xl border overflow-x-auto shadow-sm">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 border-b font-bold text-slate-600">
+                <tr><th class="px-4 py-3">सेक्शन</th><th class="px-3 py-3 text-center">सही</th><th class="px-3 py-3 text-center">गलत</th><th class="px-3 py-3 text-center">छोड़े</th><th class="px-3 py-3 text-center">स्कोर</th></tr>
+              </thead>
+              <tbody class="divide-y">
+                ${rec.secStats.map(s => `
+                  <tr><td class="px-4 py-3 font-bold">${s.name}</td><td class="px-3 py-3 text-center text-emerald-600 font-bold">${s.correct}</td><td class="px-3 py-3 text-center text-red-600 font-bold">${s.wrong}</td><td class="px-3 py-3 text-center text-slate-400">${s.skipped}</td><td class="px-3 py-3 text-center font-extrabold">${Number(s.score.toFixed(2))}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Solutions -->
+          <div class="bg-white rounded-2xl border p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b">
+              <h2 class="text-base sm:text-lg font-extrabold">उत्तर और व्याख्या (Solutions)</h2>
+              <div class="flex flex-wrap gap-1.5">
+                ${[['all', 'सभी'], ['correct', 'सही'], ['wrong', 'गलत'], ['skipped', 'छोड़े']].map(([k, l]) => `
+                  <button onclick="appState.solutionFilter='${k}';renderApp();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${appState.solutionFilter === k ? 'bg-tbNavy text-white' : 'bg-slate-100 text-slate-700'}">${l}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${filtered.map(({ q, i, ua }) => `
+                <div class="p-4 rounded-xl border bg-slate-50/50 space-y-2">
+                  <div class="text-xs font-bold text-slate-500">प्रश्न ${i + 1} • ${q.sectionName}</div>
+                  <div class="text-sm font-bold text-slate-900">${q.q}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${q.opts.map((o, oi) => {
+                      let cls = 'bg-white border-slate-200';
+                      if (oi === q.ans) cls = 'bg-emerald-50 border-emerald-500 font-bold text-emerald-900';
+                      else if (oi === ua && ua !== q.ans) cls = 'bg-red-50 border-red-400 font-bold text-red-900';
+                      return `<div class="px-3 py-2 rounded-lg border text-xs ${cls}"><strong>${optLabels[oi]}.</strong> ${o}</div>`;
+                    }).join('')}
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-950"><strong>व्याख्या:</strong> ${q.exp}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHistoryView() {
+      const user = getCurrentUser();
+      const list = Object.values(user?.attempts || {}).reverse();
+      return `
+        <div class="max-w-4xl mx-auto px-4 py-7 fade-in space-y-4">
+          <div class="flex items-center justify-between">
+            <h1 class="text-xl font-extrabold">मेरा टेस्ट इतिहास</h1>
+            <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold">वापस जाएं</button>
+          </div>
+          ${list.length === 0 ? `<div class="bg-white p-10 rounded-2xl border text-center text-sm font-bold text-slate-500">अभी तक कोई टेस्ट नहीं दिया गया है।</div>` : list.map(r => `
+            <div class="bg-white p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-slate-400">${r.timestamp}</div>
+                <div class="font-extrabold">DSSSB MTS — Set ${String(r.setNum).padStart(2, '0')}</div>
+                <div class="text-xs font-bold text-tbBlue">Score: ${r.score}/200 • Accuracy: ${r.accuracy}%</div>
+              </div>
+              <button onclick="viewSavedResult(${r.setNum})" class="px-4 py-2 rounded-xl bg-tbBlue text-white text-xs font-bold">Analysis देखें</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. ADMIN PANEL (PIN: 857987)
+     *************************************************************************/
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      if (appState.adminUnlocked) renderAdminTabBody();
+    }
+    function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+
+    function unlockAdminPanel() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === getSettings().adminPin) {
+        appState.adminUnlocked = true;
+        document.getElementById('admin-pin-gate').classList.add('hidden');
+        document.getElementById('admin-content').classList.remove('hidden');
+        renderAdminTabBody();
+        showToast('एडमिन पैनल अनलॉक हो गया!', 'success');
+      } else {
+        showToast('गलत एडमिन PIN!', 'error');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      appState.adminTab = tab;
+      ['students', 'payment', 'questions'].forEach(t => {
+        const btn = document.getElementById('adm-tab-' + t);
+        btn.className = t === tab
+          ? 'adm-tab px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-tbBlue text-tbBlue whitespace-nowrap'
+          : 'adm-tab px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap';
+      });
+      renderAdminTabBody();
+    }
+
+    function renderAdminTabBody() {
+      const body = document.getElementById('admin-tab-body');
+      if (appState.adminTab === 'students') {
+        const users = Object.values(getAllUsers());
+        body.innerHTML = users.length === 0
+          ? `<p class="text-sm text-slate-500 font-bold text-center py-8">अभी तक कोई छात्र रजिस्टर नहीं हुआ है।</p>`
+          : `<div class="space-y-3">
+              ${users.map(u => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="font-extrabold text-sm text-slate-900">${u.name} <span class="text-[11px] px-2 py-0.5 rounded-full ${u.isPro ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${u.isPro ? 'PRO' : 'FREE'}</span></div>
+                    <div class="text-xs text-slate-500">${u.phone ? '+91 ' + u.phone : u.email} • ${u.createdAt}</div>
+                    ${u.pendingUtr ? `<div class="mt-1 text-xs font-extrabold text-sky-700 bg-sky-50 px-2 py-1 rounded inline-block border border-sky-200">Pending UTR: ${u.pendingUtr}</div>` : ''}
+                  </div>
+                  <div class="flex gap-2">
+                    ${!u.isPro
+                      ? `<button onclick="adminTogglePro('${u.uid}', true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Approve & Unlock</button>`
+                      : `<button onclick="adminTogglePro('${u.uid}', false)" class="px-3.5 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-extrabold">Lock Account</button>`
+                    }
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+      } else if (appState.adminTab === 'payment') {
+        const s = getSettings();
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-bold mb-1">बैच प्राइस (₹)</label><input id="set-price" type="number" value="${s.price}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+            <div><label class="block text-xs font-bold mb-1">UPI ID</label><input id="set-upi" type="text" value="${s.upiId}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+            <div><label class="block text-xs font-bold mb-1">VIP Unlock Code</label><input id="set-vip" type="text" value="${s.vipCode}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold uppercase" /></div>
+            <div><label class="block text-xs font-bold mb-1">WhatsApp नंबर</label><input id="set-wa" type="text" value="${s.whatsapp}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+            <div><label class="block text-xs font-bold mb-1">Telegram यूज़रनेम</label><input id="set-tg" type="text" value="${s.telegram}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+            <div><label class="block text-xs font-bold mb-1">Admin PIN</label><input id="set-pin" type="text" value="${s.adminPin}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-slate-50 border space-y-2">
+              <label class="block text-xs font-extrabold">कस्टम Paytm QR इमेज अपलोड करें (वैकल्पिक):</label>
+              <input type="file" accept="image/*" onchange="handleQrImageUpload(event)" class="text-xs" />
+              ${s.customQrDataUrl ? `<div class="flex items-center gap-3 mt-2"><img src="${s.customQrDataUrl}" class="h-16 rounded border" /><button onclick="removeCustomQr()" class="text-xs font-bold text-red-600 underline">कस्टम QR हटाएं</button></div>` : ''}
+            </div>
+            <div class="sm:col-span-2">
+              <button onclick="saveAdminSettingsForm()" class="px-6 py-2.5 rounded-xl bg-tbBlue hover:bg-sky-700 text-white font-extrabold text-sm shadow">सेटिंग्स सेव करें</button>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">सेट नंबर (1 - 50)</label><input id="adm-q-set" type="number" min="1" max="50" value="1" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" /></div>
+              <div>
+                <label class="block text-xs font-bold mb-1">सेक्शन चुनें</label>
+                <select id="adm-q-sec" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
+                  ${DSSSB_CONFIG.sections.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <textarea id="adm-q-text" rows="7" placeholder="Q: भारत की राजधानी क्या है?\nA: मुंबई\nB: नई दिल्ली\nC: पटना\nD: कोलकाता\nANS: B\nEXP: भारत की राजधानी नई दिल्ली है।" class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
+            <button onclick="saveAdminCustomQuestions()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">प्रश्न सेव करें</button>
+          </div>
+        `;
+      }
+    }
+
+    function adminTogglePro(uid, makePro) {
+      const all = getAllUsers();
+      if (!all[uid]) return;
+      all[uid].isPro = makePro;
+      if (makePro) all[uid].pendingUtr = '';
+      saveUserRecord(all[uid]);
+      renderAdminTabBody();
+      renderNavbarAuth();
+      renderApp();
+      showToast(makePro ? 'छात्र का अकाउंट PRO अनलॉक हो गया!' : 'अकाउंट लॉक कर दिया गया।', 'success');
+    }
+
+    function saveAdminSettingsForm() {
+      const s = getSettings();
+      s.price = Number(document.getElementById('set-price').value) || 99;
+      s.upiId = document.getElementById('set-upi').value.trim() || DEFAULT_SETTINGS.upiId;
+      s.vipCode = document.getElementById('set-vip').value.trim().toUpperCase() || 'BITTU50';
+      s.whatsapp = document.getElementById('set-wa').value.trim() || '8579872838';
+      s.telegram = document.getElementById('set-tg').value.trim() || '@bittusir7';
+      s.adminPin = document.getElementById('set-pin').value.trim() || '857987';
+      saveSettings(s);
+      showToast('सभी पेमेंट और QR सेटिंग्स सेव हो गईं!', 'success');
+      renderApp();
+    }
+
+    function handleQrImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const s = getSettings();
+        s.customQrDataUrl = ev.target.result;
+        saveSettings(s);
+        renderAdminTabBody();
+        showToast('कस्टम QR इमेज अपलोड हो गई!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+    function removeCustomQr() {
+      const s = getSettings();
+      s.customQrDataUrl = '';
+      saveSettings(s);
+      renderAdminTabBody();
+      showToast('कस्टम QR हटा दिया गया (अब ऑटो-जेनरेटेड QR दिखेगा)।', 'info');
+    }
+
+    function saveAdminCustomQuestions() {
+      const setNum = Math.max(1, Math.min(50, parseInt(document.getElementById('adm-q-set').value, 10) || 1));
+      const secId = document.getElementById('adm-q-sec').value;
+      const raw = document.getElementById('adm-q-text').value.trim();
+      if (!raw) return showToast('कृपया प्रश्न पेस्ट करें।', 'error');
+
+      const blocks = raw.split(/\n\s*\n+/);
+      const ansMap = { A: 0, B: 1, C: 2, D: 3 };
+      const parsed = [];
+      for (const blk of blocks) {
+        const lines = blk.split('\n').map(l => l.trim()).filter(Boolean);
+        let q = '', a = '', b = '', c = '', d = '', ans = 0, exp = '';
+        for (const l of lines) {
+          if (/^Q:/i.test(l)) q = l.replace(/^Q:\s*/i, '');
+          else if (/^A:/i.test(l)) a = l.replace(/^A:\s*/i, '');
+          else if (/^B:/i.test(l)) b = l.replace(/^B:\s*/i, '');
+          else if (/^C:/i.test(l)) c = l.replace(/^C:\s*/i, '');
+          else if (/^D:/i.test(l)) d = l.replace(/^D:\s*/i, '');
+          else if (/^ANS:/i.test(l)) ans = ansMap[l.replace(/^ANS:\s*/i, '').trim().toUpperCase()[0]] ?? 0;
+          else if (/^EXP:/i.test(l)) exp = l.replace(/^EXP:\s*/i, '');
+        }
+        if (q && a && b && c && d) parsed.push({ q, opts: [a, b, c, d], ans, exp });
+      }
+      if (parsed.length === 0) return showToast('सही फॉर्मेट में कोई प्रश्न नहीं मिला।', 'error');
+      const store = getCustomQuestionsStore();
+      store[`set_${setNum}_${secId}`] = parsed;
+      saveCustomQuestionsStore(store);
+      showToast(`${parsed.length} प्रश्न Set ${setNum} में सेव हो गए!`, 'success');
+    }
+
+    /*************************************************************************
+     * 10. INIT
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      applyContactSettingsToDom();
+      renderNavbarAuth();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
+```
